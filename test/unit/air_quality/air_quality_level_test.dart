@@ -1,6 +1,10 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
+import 'package:tempo_weather_app/features/weather/presentation/metric_summary.dart';
+import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 void main() {
   test('Europeans get the European scale, everybody else the US one', () {
@@ -29,6 +33,27 @@ void main() {
     }
     expect(AirQualityLevel.moderate.isUnhealthy, isFalse);
     expect(AirQualityLevel.poor.isUnhealthy, isTrue);
+  });
+
+  test('every level of both scales has a name and advice', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      for (final scale in AirQualityScale.values) {
+        final names = {
+          for (final level in AirQualityLevel.values)
+            scale.levelName(level, l10n),
+        };
+        expect(names, hasLength(AirQualityLevel.values.length));
+        for (final level in AirQualityLevel.values) {
+          expect(scale.advice(level, l10n), isNotEmpty);
+        }
+      }
+    }
+    final english = lookupAppLocalizations(const Locale('en'));
+    expect(
+      AirQualityScale.us.advice(.good, english),
+      'Enjoy your usual outdoor activities.',
+    );
   });
 
   test('every level gets the same room', () {

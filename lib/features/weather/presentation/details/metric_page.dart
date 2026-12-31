@@ -138,7 +138,9 @@ class const _Bar({required final Place place, required final Metric metric})
       ],
     );
     return Padding(
-      padding: .fromLTRB(isPage ? 4 : 20, 6, 4, 6),
+      padding: isPage
+          ? const .symmetric(horizontal: 4, vertical: 6)
+          : const .fromSTEB(20, 14, 8, 6),
       child: Row(
         children: [
           if (isPage)

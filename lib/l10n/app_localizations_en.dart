@@ -317,7 +317,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String aqiAdvice(String level) {
+  String aqiEuropeanAdvice(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
       'good': 'Enjoy your usual outdoor activities.',
       'fair': 'Enjoy your usual outdoor activities.',
@@ -326,6 +326,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'veryPoor': 'Consider less intense activities outdoors. If you’re sensitive, cut down on them.',
       'extremelyPoor':
           'Reduce activities outdoors. If you’re sensitive, avoid them.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String aqiUsAdvice(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'good': 'Enjoy your usual outdoor activities.',
+      'fair': 'Fine for most people. If you’re very sensitive, keep activities outdoors shorter and easier.',
+      'moderate': 'Fine for most people. If you’re sensitive, keep activities outdoors short and easy.',
+      'poor': 'Cut down on long or intense activities outdoors. If you’re sensitive, avoid them.',
+      'veryPoor': 'Avoid long or intense activities outdoors. If you’re sensitive, exercise indoors only.',
+      'extremelyPoor':
+          'Avoid all exercise outdoors. If you’re sensitive, stay indoors.',
       'other': '',
     });
     return '$_temp0';

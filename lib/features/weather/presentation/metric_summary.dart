@@ -146,6 +146,12 @@ extension AirQualityScaleText on AirQualityScale {
         .european => l10n.aqiEuropeanLevel(level.name),
         .us => l10n.aqiUsLevel(level.name),
       };
+
+  /// What the agency behind this scale tells people to do.
+  String advice(AirQualityLevel level, AppLocalizations l10n) => switch (this) {
+    .european => l10n.aqiEuropeanAdvice(level.name),
+    .us => l10n.aqiUsAdvice(level.name),
+  };
 }
 
 /// The change over the past three hours, as far as the report reaches back.

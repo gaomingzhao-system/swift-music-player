@@ -65,9 +65,15 @@ void main() {
     );
     expect(tester.getSize(find.byType(PlacesSidebar)).width, 304);
     final daily = tester.getRect(find.byType(DailyCard));
-    final tiles = tester.getRect(find.byType(MetricTiles));
-    expect(tiles.top, daily.top);
-    expect(tiles.left, greaterThan(daily.right));
+    final tiles = find.byType(MetricTiles);
+    final (below, beside) = (
+      tester.getRect(tiles.first),
+      tester.getRect(tiles.last),
+    );
+    expect(below.top, greaterThan(daily.bottom));
+    expect(below.width, daily.width);
+    expect(beside.top, daily.top);
+    expect(beside.left, greaterThan(daily.right));
     await app.close();
   });
 

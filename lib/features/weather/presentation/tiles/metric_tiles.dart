@@ -25,8 +25,9 @@ import 'package:tempo_weather_app/features/weather/presentation/metric_hero.dart
 import 'package:tempo_weather_app/features/weather/presentation/metric_summary.dart';
 import 'package:tempo_weather_app/features/weather/presentation/uv_colors.dart';
 
-/// One tile for every [Metric]. A tap leads to its page.
-class const MetricTiles({
+/// One tile for each of the [metrics]. A tap leads to its page.
+class const MetricTiles(
+  final List<Metric> metrics, {
   required final Place place,
   required final WeatherReport report,
   required final DateTime now,
@@ -40,7 +41,7 @@ class const MetricTiles({
     );
     return BentoGrid(
       tiles: [
-        for (final metric in Metric.values)
+        for (final metric in metrics)
           BentoTile(
             span: metric == .precipitation || metric == .sunAndMoon ? 2 : 1,
             child: Reveal(

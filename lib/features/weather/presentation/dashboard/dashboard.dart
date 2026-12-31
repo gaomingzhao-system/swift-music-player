@@ -14,6 +14,7 @@ import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
 import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_notifier.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
+import 'package:tempo_weather_app/features/weather/domain/metric.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/attribution_footer.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/briefing_card.dart';
@@ -201,7 +202,8 @@ class const _Cards({
     final now = report.localTime(ref.watch(currentMinuteProvider));
     final hourly = HourlyCard(place: place, report: report, now: now);
     final daily = DailyCard(report: report, now: now);
-    final tiles = MetricTiles(place: place, report: report, now: now);
+    MetricTiles tiles(List<Metric> metrics) =>
+        .new(metrics, place: place, report: report, now: now);
     final cards = isWide
         ? [
             hourly,
@@ -209,12 +211,26 @@ class const _Cards({
               crossAxisAlignment: .start,
               spacing: _gap,
               children: [
-                Expanded(child: daily),
-                Expanded(child: tiles),
+                // With the sun below the days, both columns are about as high.
+                Expanded(
+                  child: Column(
+                    spacing: _gap,
+                    children: [
+                      daily,
+                      tiles([.sunAndMoon]),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: tiles([
+                    for (final metric in Metric.values)
+                      if (metric != .sunAndMoon) metric,
+                  ]),
+                ),
               ],
             ),
           ]
-        : [BriefingCard(place: place), hourly, daily, tiles];
+        : [BriefingCard(place: place), hourly, daily, tiles(Metric.values)];
     return SliverList.separated(
       itemCount: cards.length + 1,
       separatorBuilder: (_, _) => const SizedBox(height: _gap),

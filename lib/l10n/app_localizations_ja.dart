@@ -313,7 +313,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String aqiAdvice(String level) {
+  String aqiEuropeanAdvice(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
       'good': '普段どおり屋外で過ごせます。',
       'fair': '普段どおり屋外で過ごせます。',
@@ -321,6 +321,20 @@ class AppLocalizationsJa extends AppLocalizations {
       'poor': '目やのどに症状があるときは、屋外での激しい運動を控えめにしましょう。',
       'veryPoor': '屋外での激しい運動は控えめに。敏感な人は屋外での活動を減らしましょう。',
       'extremelyPoor': '屋外での活動を減らしましょう。敏感な人は避けてください。',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String aqiUsAdvice(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'good': '普段どおり屋外で過ごせます。',
+      'fair': 'ほとんどの人には問題ありません。特に敏感な人は、屋外での活動を短めにして無理をしないようにしましょう。',
+      'moderate': 'ほとんどの人には問題ありません。敏感な人は、屋外での活動を短時間の軽いものにしましょう。',
+      'poor': '屋外での長時間の活動や激しい運動は控えめに。敏感な人は避けましょう。',
+      'veryPoor': '屋外での長時間の活動や激しい運動は避けましょう。敏感な人は、運動を屋内だけにしてください。',
+      'extremelyPoor': '屋外での運動はすべて避けてください。敏感な人は屋内で過ごしましょう。',
       'other': '',
     });
     return '$_temp0';

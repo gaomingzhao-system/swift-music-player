@@ -508,11 +508,17 @@ abstract class AppLocalizations {
   /// **'{level, select, good{Good} fair{Moderate} moderate{Unhealthy for sensitive groups} poor{Unhealthy} veryPoor{Very unhealthy} extremelyPoor{Hazardous} other{Unknown}}'**
   String aqiUsLevel(String level);
 
-  /// No description provided for @aqiAdvice.
+  /// No description provided for @aqiEuropeanAdvice.
   ///
   /// In en, this message translates to:
   /// **'{level, select, good{Enjoy your usual outdoor activities.} fair{Enjoy your usual outdoor activities.} moderate{Fine for most people. If you’re sensitive, take it easier when you notice symptoms.} poor{Consider less intense activities outdoors if your eyes or throat feel sore.} veryPoor{Consider less intense activities outdoors. If you’re sensitive, cut down on them.} extremelyPoor{Reduce activities outdoors. If you’re sensitive, avoid them.} other{}}'**
-  String aqiAdvice(String level);
+  String aqiEuropeanAdvice(String level);
+
+  /// No description provided for @aqiUsAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'{level, select, good{Enjoy your usual outdoor activities.} fair{Fine for most people. If you’re very sensitive, keep activities outdoors shorter and easier.} moderate{Fine for most people. If you’re sensitive, keep activities outdoors short and easy.} poor{Cut down on long or intense activities outdoors. If you’re sensitive, avoid them.} veryPoor{Avoid long or intense activities outdoors. If you’re sensitive, exercise indoors only.} extremelyPoor{Avoid all exercise outdoors. If you’re sensitive, stay indoors.} other{}}'**
+  String aqiUsAdvice(String level);
 
   /// No description provided for @pollutants.
   ///

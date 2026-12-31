@@ -277,11 +277,8 @@ class const MetricDetails({
         final index? => l10n.uvAdvice(UvLevel.of(index).name),
         null => null,
       },
-      // The advice was written for the European levels.
-      .airQuality => switch (air?.europeanAqi) {
-        final index? => l10n.aqiAdvice(
-          AirQualityScale.european.levelOf(index).name,
-        ),
+      .airQuality => switch (air == null ? null : airScale.indexOf(air)) {
+        final index? => airScale.advice(airScale.levelOf(index), l10n),
         null => null,
       },
       _ => null,
