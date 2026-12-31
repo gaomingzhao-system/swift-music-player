@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:tempo_weather_app/core/network/result.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
-import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/core/storage/key_value_store.dart';
 import 'package:tempo_weather_app/features/air_quality/data/open_meteo_air_quality_repository.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';

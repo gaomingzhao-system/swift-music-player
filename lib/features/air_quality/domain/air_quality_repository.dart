@@ -1,5 +1,5 @@
 import 'package:tempo_weather_app/core/network/result.dart';
-import 'package:tempo_weather_app/core/storage/json_cache.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 

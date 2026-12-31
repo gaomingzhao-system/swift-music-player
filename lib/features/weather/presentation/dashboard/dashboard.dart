@@ -4,9 +4,9 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoSliverRefreshControl;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
-import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/failure_text.dart';
 import 'package:tempo_weather_app/core/ui/haptics.dart';

@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart' show protected;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
-import 'package:tempo_weather_app/core/storage/json_cache.dart';
 
 /// Shows the last known data at once and replaces it with new data.
 ///

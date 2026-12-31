@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/storage/json_cache.dart';
 
 import '../../support/memory_store.dart';

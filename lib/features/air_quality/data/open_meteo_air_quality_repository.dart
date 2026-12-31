@@ -3,6 +3,7 @@ import 'package:tempo_weather_app/core/network/cached_endpoint.dart';
 import 'package:tempo_weather_app/core/network/open_meteo_client.dart';
 import 'package:tempo_weather_app/core/network/open_meteo_endpoints.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/features/air_quality/data/air_quality_dto.dart';

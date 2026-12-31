@@ -1,10 +1,8 @@
 import 'package:tempo_weather_app/core/network/open_meteo_client.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/core/storage/json_cache.dart';
-
-/// Where a request is made for, and the name its response is stored under.
-typedef Spot = ({String id, double latitude, double longitude});
 
 /// One API address whose last response per spot is kept for offline use.
 ///

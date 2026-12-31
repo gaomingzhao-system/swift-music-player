@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:tempo_weather_app/core/network/cached_endpoint.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 
 part 'place.freezed.dart';
 part 'place.g.dart';

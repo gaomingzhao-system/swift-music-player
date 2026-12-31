@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/network/stale_while_revalidate.dart';
-import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/weather/data/open_meteo_weather_repository.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
