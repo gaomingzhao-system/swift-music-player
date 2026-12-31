@@ -1,0 +1,38 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocationUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo shows the weather where you are. Your approximate position is sent to Open-Meteo, which provides the forecast."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在地の天気を表示するために使用します。おおよその位置は、予報を提供するOpen-Meteoに送信されます。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo shows the weather where you are. Your approximate position is sent to Open-Meteo, which provides the forecast."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在地の天気を表示するために使用します。おおよその位置は、予報を提供するOpen-Meteoに送信されます。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,16 @@
+// The app hands the weather to its widget through an App Group, which macOS grants only to apps that
+// a development team has signed. Without a team the app still builds and runs on this Mac, but the
+// widget stays empty.
+//
+// Choose a team in Xcode for both Runner and TempoWeatherWidget, or enter its ID here.
+DEVELOPMENT_TEAM =
+
+// Without a team, $(IDENTITY_$(DEVELOPMENT_TEAM)) is the setting IDENTITY_; with a team, there is no
+// such setting and the default applies. The targets choose their entitlements in the same way.
+CODE_SIGN_IDENTITY = $(IDENTITY_$(DEVELOPMENT_TEAM):default=$(TEAM_IDENTITY))
+IDENTITY_ = -
+TEAM_IDENTITY = Apple Development
+ENTITLEMENTS_ = Local
+
+// Lets Xcode register the App Group for the team.
+REGISTER_APP_GROUPS = YES

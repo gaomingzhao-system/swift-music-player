@@ -2,13 +2,20 @@ import Cocoa
 import FlutterMacOS
 
 class MainFlutterWindow: NSWindow {
-  override func awakeFromNib() {
-    let flutterViewController = FlutterViewController()
-    let windowFrame = self.frame
-    self.contentViewController = flutterViewController
-    self.setFrame(windowFrame, display: true)
+  private(set) var bridge: MacosBridge?
 
-    RegisterGeneratedPlugins(registry: flutterViewController)
+  override func awakeFromNib() {
+    let controller = FlutterViewController()
+    contentViewController = controller
+    RegisterGeneratedPlugins(registry: controller)
+    bridge = MacosBridge(messenger: controller.engine.binaryMessenger)
+
+    contentMinSize = NSSize(width: 360, height: 480)
+    setContentSize(NSSize(width: 1280, height: 800))
+    center()
+    setFrameUsingName("main")
+    setFrameAutosaveName("main")
+    tabbingMode = .disallowed
 
     super.awakeFromNib()
   }
