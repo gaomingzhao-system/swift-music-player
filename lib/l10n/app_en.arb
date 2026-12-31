@@ -1,0 +1,346 @@
+{
+  "@@locale": "en",
+  "appTitle": "Tempo Weather App",
+  "appName": "Tempo",
+
+  "actionDone": "Done",
+  "actionCancel": "Cancel",
+  "actionClose": "Close",
+  "actionEdit": "Edit",
+  "actionDelete": "Delete",
+  "actionUndo": "Undo",
+  "actionRetry": "Try again",
+  "actionRefresh": "Refresh",
+  "actionSearch": "Search",
+  "actionOpenSettings": "Open settings",
+  "actionShowDetails": "Show details",
+
+  "navPlaces": "Places",
+  "navSettings": "Settings",
+
+  "currentLocation": "Current location",
+  "now": "Now",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "feelsLike": "Feels like {temperature}",
+  "@feelsLike": {"placeholders": {"temperature": {"type": "String"}}},
+  "highLow": "H:{high} L:{low}",
+  "@highLow": {
+    "description": "Today's highest and lowest temperature, very short.",
+    "placeholders": {"high": {"type": "String"}, "low": {"type": "String"}}
+  },
+  "high": "High",
+  "low": "Low",
+  "highLowSpoken": "High {high}, low {low}",
+  "@highLowSpoken": {
+    "description": "Read aloud instead of highLow.",
+    "placeholders": {"high": {"type": "String"}, "low": {"type": "String"}}
+  },
+  "chanceSpoken": "{percent} chance of precipitation",
+  "@chanceSpoken": {"placeholders": {"percent": {"type": "String"}}},
+
+  "condition": "{condition, select, clear{Sunny} mostlyClear{Mostly sunny} partlyCloudy{Partly cloudy} overcast{Overcast} fog{Fog} rimeFog{Freezing fog} lightDrizzle{Light drizzle} drizzle{Drizzle} heavyDrizzle{Heavy drizzle} lightFreezingDrizzle{Light freezing drizzle} freezingDrizzle{Freezing drizzle} lightRain{Light rain} rain{Rain} heavyRain{Heavy rain} lightFreezingRain{Light freezing rain} freezingRain{Freezing rain} lightSnow{Light snow} snow{Snow} heavySnow{Heavy snow} snowGrains{Snow grains} lightShowers{Light showers} showers{Showers} heavyShowers{Heavy showers} lightSnowShowers{Light snow showers} snowShowers{Snow showers} thunderstorm{Thunderstorm} thunderstormWithHail{Thunderstorm with hail} heavyThunderstorm{Heavy thunderstorm} heavyThunderstormWithHail{Heavy thunderstorm with hail} other{Unknown}}",
+  "@condition": {
+    "description": "The name of a WeatherCondition.",
+    "placeholders": {"condition": {"type": "String"}}
+  },
+  "conditionClearNight": "Clear",
+  "conditionMostlyClearNight": "Mostly clear",
+
+  "updatedJustNow": "Updated just now",
+  "updatedMinutesAgo": "{minutes, plural, =1{Updated 1 minute ago} other{Updated {minutes} minutes ago}}",
+  "@updatedMinutesAgo": {"placeholders": {"minutes": {"type": "int"}}},
+  "updatedHoursAgo": "{hours, plural, =1{Updated 1 hour ago} other{Updated {hours} hours ago}}",
+  "@updatedHoursAgo": {"placeholders": {"hours": {"type": "int"}}},
+  "updatedDaysAgo": "{days, plural, =1{Updated yesterday} other{Updated {days} days ago}}",
+  "@updatedDaysAgo": {"placeholders": {"days": {"type": "int"}}},
+  "updating": "Updating…",
+  "showingSavedForecast": "Showing the saved forecast",
+
+  "failureUnreachable": "Can’t reach the weather service",
+  "failureUnreachableHint": "Check your internet connection.",
+  "failureRateLimited": "Too many requests",
+  "failureRateLimitedHint": "The free weather service has reached its limit. Try again later.",
+  "failureServer": "The weather service has a problem",
+  "failureServerHint": "It usually recovers within a few minutes.",
+  "failureMalformed": "The answer can’t be read",
+  "failureMalformedHint": "If you’re on a public Wi-Fi, you may have to sign in first.",
+
+  "hourlyTitle": "Next 48 hours",
+  "dailyTitle": "16-day forecast",
+  "backToNow": "Back to now",
+  "hourSpoken": "{time}: {temperature}, {condition}, {chance}",
+  "@hourSpoken": {
+    "description": "Read aloud for one hour of the forecast.",
+    "placeholders": {
+      "time": {"type": "String"},
+      "temperature": {"type": "String"},
+      "condition": {"type": "String"},
+      "chance": {"type": "String"}
+    }
+  },
+
+  "briefingTitle": "Briefing",
+  "briefingSource": "Written on this device",
+
+  "airQuality": "Air quality",
+  "wind": "Wind",
+  "precipitation": "Precipitation",
+  "uvIndex": "UV index",
+  "sunAndMoon": "Sun & moon",
+  "atmosphere": "Atmosphere",
+  "cloudCover": "Cloud cover",
+  "humidity": "Humidity",
+  "dewPoint": "Dew point",
+  "pressure": "Pressure",
+  "visibility": "Visibility",
+  "temperature": "Temperature",
+  "gusts": "Gusts",
+  "direction": "Direction",
+  "chanceOfPrecipitation": "Chance of precipitation",
+
+  "aqiEuropean": "European index",
+  "aqiUs": "US index",
+  "aqiEuropeanLevel": "{level, select, good{Good} fair{Fair} moderate{Moderate} poor{Poor} veryPoor{Very poor} extremelyPoor{Extremely poor} other{Unknown}}",
+  "@aqiEuropeanLevel": {"placeholders": {"level": {"type": "String"}}},
+  "aqiUsLevel": "{level, select, good{Good} fair{Moderate} moderate{Unhealthy for sensitive groups} poor{Unhealthy} veryPoor{Very unhealthy} extremelyPoor{Hazardous} other{Unknown}}",
+  "@aqiUsLevel": {"placeholders": {"level": {"type": "String"}}},
+  "aqiAdvice": "{level, select, good{Enjoy your usual outdoor activities.} fair{Enjoy your usual outdoor activities.} moderate{Fine for most people. If you’re sensitive, take it easier when you notice symptoms.} poor{Consider less intense activities outdoors if your eyes or throat feel sore.} veryPoor{Consider less intense activities outdoors. If you’re sensitive, cut down on them.} extremelyPoor{Reduce activities outdoors. If you’re sensitive, avoid them.} other{}}",
+  "@aqiAdvice": {"placeholders": {"level": {"type": "String"}}},
+  "aqiTrend": "Next 5 days",
+  "pollutants": "Pollutants",
+  "pollutantName": "{pollutant, select, pm25{Fine particles} pm10{Coarse particles} ozone{Ozone} nitrogenDioxide{Nitrogen dioxide} sulphurDioxide{Sulphur dioxide} carbonMonoxide{Carbon monoxide} dust{Desert dust} other{}}",
+  "@pollutantName": {"placeholders": {"pollutant": {"type": "String"}}},
+  "airQualityMissing": "No air quality data for this place",
+
+  "beaufort": "{force, select, f0{Calm} f1{Light air} f2{Light breeze} f3{Gentle breeze} f4{Moderate breeze} f5{Fresh breeze} f6{Strong breeze} f7{Near gale} f8{Gale} f9{Strong gale} f10{Storm} f11{Violent storm} f12{Hurricane force} other{}}",
+  "@beaufort": {
+    "description": "The name of a wind force on the Beaufort scale, f0 to f12.",
+    "placeholders": {"force": {"type": "String"}}
+  },
+  "compassPoint": "{point, select, n{N} nne{NNE} ne{NE} ene{ENE} e{E} ese{ESE} se{SE} sse{SSE} s{S} ssw{SSW} sw{SW} wsw{WSW} w{W} wnw{WNW} nw{NW} nnw{NNW} other{}}",
+  "@compassPoint": {"placeholders": {"point": {"type": "String"}}},
+  "windFrom": "From {direction}",
+  "@windFrom": {
+    "description": "Where the wind comes from, for example From NNE.",
+    "placeholders": {"direction": {"type": "String"}}
+  },
+  "windSummary": "{speed} from {direction}, gusts up to {gusts}",
+  "@windSummary": {
+    "placeholders": {
+      "speed": {"type": "String"},
+      "direction": {"type": "String"},
+      "gusts": {"type": "String"}
+    }
+  },
+
+  "rain": "Rain",
+  "showers": "Showers",
+  "snowfall": "Snowfall",
+  "precipitationToday": "Expected today",
+  "precipitationDry24h": "None expected in the next 24 hours",
+  "precipitationStartsAt": "Starts around {time}",
+  "@precipitationStartsAt": {"placeholders": {"time": {"type": "String"}}},
+  "precipitationEndsAt": "Ends around {time}",
+  "@precipitationEndsAt": {"placeholders": {"time": {"type": "String"}}},
+  "precipitationGoesOn": "Continues for the next 24 hours",
+  "precipitationHours": "{hours, plural, =0{No wet hours} =1{1 wet hour} other{{hours} wet hours}}",
+  "@precipitationHours": {"placeholders": {"hours": {"type": "int"}}},
+
+  "uvLevel": "{level, select, low{Low} moderate{Moderate} high{High} veryHigh{Very high} extreme{Extreme} other{}}",
+  "@uvLevel": {"placeholders": {"level": {"type": "String"}}},
+  "uvAdvice": "{level, select, low{No protection needed.} moderate{Seek shade around midday. Wear a shirt, sunscreen and a hat.} high{Seek shade around midday. Wear a shirt, sunscreen and a hat.} veryHigh{Avoid being outside around midday. Shirt, sunscreen and a hat are a must.} extreme{Avoid being outside around midday. Shirt, sunscreen and a hat are a must.} other{}}",
+  "@uvAdvice": {"placeholders": {"level": {"type": "String"}}},
+  "uvPeak": "Peaks at {value} around {time}",
+  "@uvPeak": {
+    "placeholders": {"value": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "uvClearSky": "With a clear sky",
+  "uvToday": "Highest today",
+
+  "sunrise": "Sunrise",
+  "sunset": "Sunset",
+  "moonrise": "Moonrise",
+  "moonset": "Moonset",
+  "daylight": "Daylight",
+  "sunshine": "Sunshine",
+  "sunriseAt": "Sunrise {time}",
+  "@sunriseAt": {"placeholders": {"time": {"type": "String"}}},
+  "sunsetAt": "Sunset {time}",
+  "@sunsetAt": {"placeholders": {"time": {"type": "String"}}},
+  "polarDay": "The sun doesn’t set today",
+  "polarNight": "The sun doesn’t rise today",
+  "moonPhase": "{phase, select, newMoon{New moon} waxingCrescent{Waxing crescent} firstQuarter{First quarter} waxingGibbous{Waxing gibbous} fullMoon{Full moon} waningGibbous{Waning gibbous} lastQuarter{Last quarter} waningCrescent{Waning crescent} other{}}",
+  "@moonPhase": {"placeholders": {"phase": {"type": "String"}}},
+  "moonPhaseLabel": "Moon phase",
+
+  "pressureTrend": "{trend, select, rising{Rising} falling{Falling} steady{Steady} other{}}",
+  "@pressureTrend": {"placeholders": {"trend": {"type": "String"}}},
+  "pressureAtSurface": "At ground level",
+  "visibilityLevel": "{level, select, dense{Dense fog} foggy{Foggy} hazy{Hazy} fair{Fair} clear{Clear view} other{}}",
+  "@visibilityLevel": {"placeholders": {"level": {"type": "String"}}},
+  "comfort": "{level, select, dry{Dry air} pleasant{Pleasant} humid{A little humid} sticky{Humid} oppressive{Oppressively humid} other{}}",
+  "@comfort": {
+    "description": "How the air feels, judging by the dew point.",
+    "placeholders": {"level": {"type": "String"}}
+  },
+  "dewPointIs": "Dew point {temperature}",
+  "@dewPointIs": {"placeholders": {"temperature": {"type": "String"}}},
+  "cloudLow": "Low clouds",
+  "cloudMid": "Mid-level clouds",
+  "cloudHigh": "High clouds",
+  "cloudLowHint": "Up to 3 km",
+  "cloudMidHint": "3 to 8 km",
+  "cloudHighHint": "Above 8 km",
+
+  "duration": "{hours} h {minutes} min",
+  "@duration": {
+    "placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
+
+  "chartHint": "Drag to explore",
+  "showTable": "Show as table",
+  "showChart": "Show as chart",
+  "tableTime": "Time",
+
+  "searchHint": "Search for a city",
+  "searchNoResults": "Nothing found for “{query}”",
+  "@searchNoResults": {"placeholders": {"query": {"type": "String"}}},
+  "searchNoResultsHint": "Check the spelling or try a bigger city nearby.",
+  "searchFailed": "The search didn’t work",
+  "savedPlaces": "Saved places",
+  "placeAdded": "Added",
+  "addPlace": "Add {place}",
+  "@addPlace": {"placeholders": {"place": {"type": "String"}}},
+  "deletePlace": "Delete {place}",
+  "@deletePlace": {"placeholders": {"place": {"type": "String"}}},
+  "placeDeleted": "{place} deleted",
+  "@placeDeleted": {"placeholders": {"place": {"type": "String"}}},
+  "movePlace": "Reorder {place}",
+  "@movePlace": {"placeholders": {"place": {"type": "String"}}},
+  "noSavedPlaces": "No saved places yet",
+
+  "useMyLocation": "Use my location",
+  "useMyLocationHint": "Always shows the weather where you are",
+  "locating": "Finding your location…",
+  "locationDenied": "Location access is off",
+  "locationDeniedHint": "Allow access to see the weather where you are, or search for a city instead.",
+  "locationDeniedForeverHint": "You can allow it in the system settings, or search for a city instead.",
+  "locationTurnedOff": "Location services are turned off",
+  "locationTurnedOffHint": "Turn them on in the system settings, or search for a city instead.",
+  "locationUnavailable": "Your location can’t be found",
+  "locationUnavailableHint": "Try again later, or search for a city instead.",
+  "allowAccess": "Allow access",
+  "stopUsingLocation": "Stop using my location",
+
+  "welcomeTitle": "Good to see you",
+  "welcomeBody": "Where would you like to see the weather?",
+  "welcomePrivacy": "No account, no tracking. To look up a forecast, only the coordinates of a place are sent to Open-Meteo, and your own location is rounded to about 1 km.",
+
+  "settingsUnits": "Units",
+  "unitSystem": "{system, select, metric{Metric} imperial{Imperial} custom{Custom} other{}}",
+  "@unitSystem": {"placeholders": {"system": {"type": "String"}}},
+  "settingsWindSpeed": "Wind speed",
+  "settingsAppearance": "Appearance",
+  "settingsTheme": "Theme",
+  "themeMode": "{mode, select, system{System} light{Light} dark{Dark} other{}}",
+  "@themeMode": {"placeholders": {"mode": {"type": "String"}}},
+  "settingsLanguage": "Language",
+  "languageSystem": "System",
+  "settingsUpdates": "Updates",
+  "settingsRefresh": "Refresh automatically",
+  "settingsRefreshHint": "While the app is open",
+  "refreshInterval": "{interval, select, quarterHour{Every 15 minutes} halfHour{Every 30 minutes} hour{Every hour} manual{Off} other{}}",
+  "@refreshInterval": {"placeholders": {"interval": {"type": "String"}}},
+  "settingsStorage": "Storage",
+  "clearCache": "Clear saved forecasts",
+  "clearCacheHint": "Your places and settings stay as they are.",
+  "clearCacheConfirm": "Clear saved forecasts?",
+  "clearCacheConfirmHint": "They are downloaded again the next time you’re online.",
+  "clearCacheAction": "Clear",
+  "cacheCleared": "Saved forecasts cleared",
+  "settingsAbout": "About",
+  "version": "Version {version}",
+  "@version": {"placeholders": {"version": {"type": "String"}}},
+  "attribution": "Weather data by Open-Meteo.com",
+  "attributionHint": "Licensed under CC BY 4.0. Forecasts, air quality and places come from national weather services, Copernicus and GeoNames.",
+  "openSourceLicences": "Open-source licences",
+  "linkFailed": "The link can’t be opened",
+
+  "menuView": "View",
+  "menuPlaces": "Places",
+  "menuSettings": "Settings…",
+  "menuSearch": "Search…",
+  "menuPreviousPlace": "Previous place",
+  "menuNextPlace": "Next place",
+
+  "insightConditionNow": "{condition} and {temperature} right now.",
+  "@insightConditionNow": {
+    "placeholders": {
+      "condition": {"type": "String"},
+      "temperature": {"type": "String"}
+    }
+  },
+  "insightRainStarts": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} expected from around {time}.",
+  "@insightRainStarts": {
+    "placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "insightRainEnds": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} should ease off around {time}.",
+  "@insightRainEnds": {
+    "placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "insightRainAllDay": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} on and off for the next 24 hours.",
+  "@insightRainAllDay": {"placeholders": {"kind": {"type": "String"}}},
+  "insightDry": "Dry for the next 24 hours.",
+  "insightWarmer": "Tomorrow will be {degrees} warmer.",
+  "@insightWarmer": {"placeholders": {"degrees": {"type": "String"}}},
+  "insightColder": "Tomorrow will be {degrees} colder.",
+  "@insightColder": {"placeholders": {"degrees": {"type": "String"}}},
+  "insightSameTomorrow": "Tomorrow will feel much the same.",
+  "insightGusts": "Gusts reach {speed} around {time}.",
+  "@insightGusts": {
+    "placeholders": {"speed": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "insightIce": "Watch out for icy roads.",
+  "insightFog": "Fog makes it hard to see far.",
+  "insightHeat": "It will feel like {temperature}. Drink enough and stay in the shade.",
+  "@insightHeat": {"placeholders": {"temperature": {"type": "String"}}},
+  "insightCold": "It will feel like {temperature}. Dress warmly.",
+  "@insightCold": {"placeholders": {"temperature": {"type": "String"}}},
+  "insightUv": "UV peaks at {value} around {time}.",
+  "@insightUv": {
+    "placeholders": {"value": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "insightAir": "Air quality is {level}.",
+  "@insightAir": {
+    "description": "The level is one of the air quality levels, in lower case.",
+    "placeholders": {"level": {"type": "String"}}
+  },
+
+  "carNoPlaces": "Add a place on your phone first",
+  "carNoPlacesHint": "Open Tempo and choose a city or use your location.",
+  "carNotLoaded": "No forecast yet",
+  "carDryNext3h": "Dry for the next 3 hours",
+  "carWetNext3h": "{condition} likely around {time} ({chance})",
+  "@carWetNext3h": {
+    "placeholders": {
+      "condition": {"type": "String"},
+      "time": {"type": "String"},
+      "chance": {"type": "String"}
+    }
+  },
+  "carDrivingCalm": "Good driving conditions",
+  "carDrivingGusts": "Gusts up to {speed}. Mind bridges and high vehicles.",
+  "@carDrivingGusts": {"placeholders": {"speed": {"type": "String"}}},
+  "carDrivingLowVisibility": "Visibility only {distance}",
+  "@carDrivingLowVisibility": {"placeholders": {"distance": {"type": "String"}}},
+  "carDrivingIce": "Roads may be icy",
+  "carDriving": "Driving conditions",
+  "carNow": "Right now",
+
+  "routeNotFound": "There’s nothing here",
+  "routeNotFoundHint": "The link may be out of date.",
+  "routeNotFoundAction": "Go to the weather"
+}
