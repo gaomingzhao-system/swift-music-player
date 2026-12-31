@@ -8,6 +8,7 @@ part 'geolocator_device_locator.g.dart';
 
 final class const GeolocatorDeviceLocator() implements DeviceLocator {
   static const _timeLimit = Duration(seconds: 15);
+  static const _lastKnownTimeLimit = Duration(seconds: 3);
 
   @override
   Future<DeviceFix> locate({required bool mayAsk}) async {
@@ -53,8 +54,12 @@ final class const GeolocatorDeviceLocator() implements DeviceLocator {
         ),
       ).timeout(_timeLimit);
     } on TimeoutException {
-      // Yesterday's position still makes a better forecast than none.
-      return await Geolocator.getLastKnownPosition() ?? (throw const _NoFix());
+      // Yesterday's position still makes a better forecast than none. A Linux
+      // system without a location service never answers this question either.
+      final last = await Geolocator.getLastKnownPosition().timeout(
+        _lastKnownTimeLimit,
+      );
+      return last ?? (throw const _NoFix());
     }
   }
 
