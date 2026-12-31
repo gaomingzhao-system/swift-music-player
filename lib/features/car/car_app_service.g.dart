@@ -60,7 +60,7 @@ final class CarAppServiceProvider
   }
 }
 
-String _$carAppServiceHash() => r'3e8c311186d31338d78e24e4cf52809ce509179b';
+String _$carAppServiceHash() => r'6063fee50b9b837f05082c4ce311dc1a07ba9829';
 
 /// Runs the app on the display of a car.
 ///

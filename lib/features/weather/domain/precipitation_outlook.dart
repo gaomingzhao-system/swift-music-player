@@ -5,45 +5,91 @@ import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 /// What falls, reduced to what people prepare for.
 enum PrecipitationKind { rain, snow, storm, ice }
 
+/// A time in which something falls. A single dry hour in between is a pause,
+/// not the end.
+final class const PrecipitationSpell({
+  /// The start of the first hour. It may have begun already.
+  required final DateTime start,
+
+  /// When it is over, or null if no end is in sight.
+  required final DateTime? end,
+  required final PrecipitationKind kind,
+
+  /// The highest chance of any hour, in percent.
+  required final double probability,
+
+  /// Everything that falls, in millimetres.
+  required final double amount,
+}) {
+  factory _of(List<HourlyForecast> hours, {required DateTime? end}) {
+    final conditions = hours.map((hour) => hour.condition);
+    return PrecipitationSpell(
+      start: hours.first.time,
+      end: end,
+      kind: switch (conditions) {
+        _ when conditions.any((condition) => condition.isThunder) => .storm,
+        _ when conditions.any((condition) => condition.isFreezing) => .ice,
+        _ when conditions.any((condition) => condition.isSnow) => .snow,
+        _ => .rain,
+      },
+      probability: hours
+          .map((hour) => hour.precipitationProbability ?? 0)
+          .reduce(math.max),
+      amount: hours.fold(0, (sum, hour) => sum + (hour.precipitation ?? 0)),
+    );
+  }
+}
+
+extension PrecipitationSpells on WeatherReport {
+  /// The spells of the next [hours], from the wall clock time [now].
+  List<PrecipitationSpell> precipitationSpells(DateTime now, {int hours = 24}) {
+    final ahead = hoursFrom(now, count: hours);
+    bool isWet(int i) => switch (i) {
+      _ when i >= ahead.length => false,
+      // What is reported beats what was forecast for the same hour.
+      0 => conditionsAt(now).condition.isWet,
+      _ => ahead[i].isWet,
+    };
+    final spells = <PrecipitationSpell>[];
+    var end = 0;
+    for (var start = 0; start < ahead.length; start = end + 1) {
+      end = start;
+      while (isWet(end) || (end > start && isWet(end + 1))) {
+        end++;
+      }
+      if (end == start) continue;
+      spells.add(
+        PrecipitationSpell._of(
+          ahead.sublist(start, end),
+          end: end < ahead.length ? ahead[end].time : null,
+        ),
+      );
+    }
+    return spells;
+  }
+}
+
 /// Whether and when something falls from the sky within the next hours.
 sealed class const PrecipitationOutlook() {
   /// Looks [hours] ahead from the wall clock time [now].
-  factory of(WeatherReport report, DateTime now, {int hours = 24}) {
-    final ahead = report.hoursFrom(now, count: hours);
-    final isWet = [
-      for (final (i, hour) in ahead.indexed)
-        // What is reported beats what was forecast for the same hour.
-        if (i == 0) report.conditionsAt(now).condition.isWet else hour.isWet,
-    ];
-    final start = isWet.indexOf(true);
-    if (start < 0) return const DryAhead();
-
-    // A single dry hour in between is a pause, not the end.
-    var end = start;
-    while (end < ahead.length &&
-        (isWet[end] || (end + 1 < ahead.length && isWet[end + 1]))) {
-      end++;
-    }
-    final spell = ahead.sublist(start, end);
-    final kind = _kindOf(spell);
-    final probability = spell
-        .map((hour) => hour.precipitationProbability ?? 0)
-        .reduce(math.max);
-    if (start > 0) {
-      return WetFrom(ahead[start].time, kind: kind, probability: probability);
-    }
-    return end < ahead.length
-        ? WetUntil(ahead[end].time, kind: kind, probability: probability)
-        : WetThroughout(kind: kind, probability: probability);
-  }
-
-  static PrecipitationKind _kindOf(List<HourlyForecast> spell) {
-    final conditions = spell.map((hour) => hour.condition);
-    if (conditions.any((condition) => condition.isThunder)) return .storm;
-    if (conditions.any((condition) => condition.isFreezing)) return .ice;
-    if (conditions.any((condition) => condition.isSnow)) return .snow;
-    return .rain;
-  }
+  factory of(WeatherReport report, DateTime now, {int hours = 24}) =>
+      switch (report.precipitationSpells(now, hours: hours)) {
+        [
+          PrecipitationSpell(
+            :final start,
+            :final end,
+            :final kind,
+            :final probability,
+          ),
+          ...,
+        ] =>
+          start.isAfter(now)
+              ? WetFrom(start, kind: kind, probability: probability)
+              : end != null
+              ? WetUntil(end, kind: kind, probability: probability)
+              : WetThroughout(kind: kind, probability: probability),
+        _ => const DryAhead(),
+      };
 }
 
 /// Nothing is expected.

@@ -178,9 +178,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updating => '更新中…';
 
   @override
-  String get showingSavedForecast => '保存済みの予報を表示中';
-
-  @override
   String get failureUnreachable => '気象サービスに接続できません';
 
   @override
@@ -247,9 +244,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sunAndMoon => '太陽と月';
-
-  @override
-  String get atmosphere => '大気';
 
   @override
   String get cloudCover => '雲量';
@@ -333,9 +327,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get aqiTrend => '5日間の推移';
-
-  @override
   String get pollutants => '汚染物質';
 
   @override
@@ -407,11 +398,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String windSummary(String speed, String direction, String gusts) {
-    return '$directionの風 $speed、最大瞬間風速 $gusts';
-  }
-
-  @override
   String get rain => '雨';
 
   @override
@@ -419,9 +405,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get snowfall => '降雪';
-
-  @override
-  String get precipitationToday => '今日の予想';
 
   @override
   String get precipitationDry24h => '今後24時間、降水の予想はありません';
@@ -619,9 +602,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get chartHint => 'ドラッグして確認';
-
-  @override
   String get showTable => '表で表示';
 
   @override
@@ -651,11 +631,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get placeAdded => '追加済み';
 
   @override
-  String addPlace(String place) {
-    return '$placeを追加';
-  }
-
-  @override
   String deletePlace(String place) {
     return '$placeを削除';
   }
@@ -669,9 +644,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String movePlace(String place) {
     return '$placeを並べ替え';
   }
-
-  @override
-  String get noSavedPlaces => '保存した地点はまだありません';
 
   @override
   String get useMyLocation => '現在地を使用';
@@ -842,11 +814,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get menuNextPlace => '次の地点';
-
-  @override
-  String insightConditionNow(String condition, String temperature) {
-    return '現在は$condition、$temperatureです。';
-  }
 
   @override
   String insightRainStarts(String kind, String time) {

@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
+import 'package:tempo_weather_app/features/weather/domain/precipitation_outlook.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 
 part 'weather_context_snapshot.freezed.dart';
@@ -20,54 +24,90 @@ sealed class const WeatherContextSnapshot._() with _$WeatherContextSnapshot {
     AirQuality? airQuality,
   }) = _WeatherContextSnapshot;
 
-  /// Describes the weather to a language model.
+  /// Describes the weather to a language model, as JSON.
   ///
-  /// Short lines of plain facts in metric units, with everything a small model
-  /// on a phone needs and nothing it could trip over. Coordinates are left
-  /// out: they say nothing about the weather, only where the user is.
+  /// Keys carry the units and values are rounded, so that a small model on a
+  /// phone has nothing to convert and little to read. What is unknown is left
+  /// out. So are the coordinates: they say nothing about the weather, only
+  /// where the user is.
   String toPromptContext() {
     final hours = report.hoursFrom(now, count: 24);
-    return [
-      if (place.name.isNotEmpty) 'place: ${place.name}',
-      'answer language: $languageCode',
-      'local time: ${_time(now)}',
-      _describeNow(report.conditionsAt(now)),
-      if (airQuality?.europeanAqi case final index?)
-        'air quality index (European, 0 is best): ${index.round()}',
-      for (final (i, day) in report.daysFrom(now).take(2).indexed)
-        _describeDay(i == 0 ? 'today' : 'tomorrow', day),
-      'next 24 hours (time, condition, °C, chance of precipitation in %):',
-      for (final (i, hour) in hours.indexed)
-        // Every third hour says enough and keeps the prompt short.
-        if (i % 3 == 0) _describeHour(hour),
-    ].join('\n');
+    final gusty = [...hours.where((hour) => hour.windGusts != null)]
+      ..sort((a, b) => b.windGusts!.compareTo(a.windGusts!));
+    final days = report.daysFrom(now);
+    return jsonEncode({
+      'answer_language': languageCode,
+      if (place.name.isNotEmpty) 'place': place.name,
+      'local_time': _time(now),
+      'now': _describeNow(report.conditionsAt(now)),
+      'air_quality': ?_describeAir(),
+      'next_24_hours': [
+        for (final (i, hour) in hours.indexed)
+          // Every third hour says enough.
+          if (i % 3 == 0) _describeHour(hour),
+      ],
+      'precipitation_windows': [
+        for (final spell in report.precipitationSpells(now))
+          _describeSpell(spell),
+      ],
+      if (gusty.firstOrNull case final hour?)
+        'strongest_gusts': {
+          'time': _time(hour.time),
+          'speed_kmh': hour.windGusts!.round(),
+        },
+      'today': ?_describeDay(days.elementAtOrNull(0)),
+      'tomorrow': ?_describeDay(days.elementAtOrNull(1)),
+    });
   }
 
-  static String _describeNow(CurrentConditions conditions) => [
-    'now: ${conditions.condition.name}',
-    '${conditions.temperature.round()} °C',
-    ?_value('feels like', conditions.apparentTemperature, ' °C'),
-    ?_value('wind', conditions.windSpeed, ' km/h'),
-    ?_value('gusts', conditions.windGusts, ' km/h'),
-    ?_value('humidity', conditions.humidity, ' %'),
-  ].join(', ');
+  static Map<String, Object> _describeNow(CurrentConditions conditions) => {
+    'condition': conditions.condition.name,
+    'temperature_c': conditions.temperature.round(),
+    'feels_like_c': ?conditions.apparentTemperature?.round(),
+    'humidity_percent': ?conditions.humidity?.round(),
+    'wind_kmh': ?conditions.windSpeed?.round(),
+    'gusts_kmh': ?conditions.windGusts?.round(),
+  };
 
-  static String _describeDay(String name, DailyForecast day) => [
-    '$name: ${day.condition.name}',
-    '${day.low.round()} to ${day.high.round()} °C',
-    ?_value('precipitation', day.precipitation, ' mm'),
-    ?_value('UV index up to', day.uvIndex, ''),
-  ].join(', ');
+  Map<String, Object>? _describeAir() {
+    final scale = AirQualityScale.forCountry(place.countryCode);
+    final index = airQuality == null ? null : scale.indexOf(airQuality!);
+    return index == null
+        ? null
+        : {
+            '${scale.name}_index': index.round(),
+            'level': scale.levelOf(index).name,
+          };
+  }
 
-  static String _describeHour(HourlyForecast hour) => [
-    _time(hour.time),
-    hour.condition.name,
-    hour.temperature.round(),
-    hour.precipitationProbability?.round() ?? '-',
-  ].join(' ');
+  static Map<String, Object> _describeHour(HourlyForecast hour) => {
+    'time': _time(hour.time),
+    'condition': hour.condition.name,
+    'temperature_c': hour.temperature.round(),
+    'precipitation_chance_percent': ?hour.precipitationProbability?.round(),
+  };
 
-  static String? _value(String name, double? value, String unit) =>
-      value == null ? null : '$name ${value.round()}$unit';
+  static Map<String, Object> _describeSpell(PrecipitationSpell spell) => {
+    'kind': spell.kind.name,
+    'from': _time(spell.start),
+    // Without an end it goes on for longer than a day.
+    if (spell.end case final end?) 'until': _time(end),
+    'chance_percent': spell.probability.round(),
+    'amount_mm': _tenths(spell.amount),
+  };
+
+  static Map<String, Object>? _describeDay(DailyForecast? day) => day == null
+      ? null
+      : {
+          'condition': day.condition.name,
+          'low_c': day.low.round(),
+          'high_c': day.high.round(),
+          if (day.precipitation case final amount?)
+            'precipitation_mm': _tenths(amount),
+          'uv_index': ?day.uvIndex?.round(),
+        };
+
+  static double _tenths(double value) => (value * 10).round() / 10;
 
   static String _time(DateTime time) => time.toIso8601String().substring(0, 16);
 }

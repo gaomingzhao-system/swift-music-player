@@ -180,9 +180,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updating => 'Updating…';
 
   @override
-  String get showingSavedForecast => 'Showing the saved forecast';
-
-  @override
   String get failureUnreachable => 'Can’t reach the weather service';
 
   @override
@@ -251,9 +248,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sunAndMoon => 'Sun & moon';
-
-  @override
-  String get atmosphere => 'Atmosphere';
 
   @override
   String get cloudCover => 'Cloud cover';
@@ -338,9 +332,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aqiTrend => 'Next 5 days';
-
-  @override
   String get pollutants => 'Pollutants';
 
   @override
@@ -412,11 +403,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String windSummary(String speed, String direction, String gusts) {
-    return '$speed from $direction, gusts up to $gusts';
-  }
-
-  @override
   String get rain => 'Rain';
 
   @override
@@ -424,9 +410,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get snowfall => 'Snowfall';
-
-  @override
-  String get precipitationToday => 'Expected today';
 
   @override
   String get precipitationDry24h => 'None expected in the next 24 hours';
@@ -626,9 +609,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chartHint => 'Drag to explore';
-
-  @override
   String get showTable => 'Show as table';
 
   @override
@@ -659,11 +639,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeAdded => 'Added';
 
   @override
-  String addPlace(String place) {
-    return 'Add $place';
-  }
-
-  @override
   String deletePlace(String place) {
     return 'Delete $place';
   }
@@ -677,9 +652,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String movePlace(String place) {
     return 'Reorder $place';
   }
-
-  @override
-  String get noSavedPlaces => 'No saved places yet';
 
   @override
   String get useMyLocation => 'Use my location';
@@ -855,11 +827,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuNextPlace => 'Next place';
-
-  @override
-  String insightConditionNow(String condition, String temperature) {
-    return '$condition and $temperature right now.';
-  }
 
   @override
   String insightRainStarts(String kind, String time) {

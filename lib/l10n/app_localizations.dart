@@ -299,12 +299,6 @@ abstract class AppLocalizations {
   /// **'Updating…'**
   String get updating;
 
-  /// No description provided for @showingSavedForecast.
-  ///
-  /// In en, this message translates to:
-  /// **'Showing the saved forecast'**
-  String get showingSavedForecast;
-
   /// No description provided for @failureUnreachable.
   ///
   /// In en, this message translates to:
@@ -424,12 +418,6 @@ abstract class AppLocalizations {
   /// **'Sun & moon'**
   String get sunAndMoon;
 
-  /// No description provided for @atmosphere.
-  ///
-  /// In en, this message translates to:
-  /// **'Atmosphere'**
-  String get atmosphere;
-
   /// No description provided for @cloudCover.
   ///
   /// In en, this message translates to:
@@ -526,12 +514,6 @@ abstract class AppLocalizations {
   /// **'{level, select, good{Enjoy your usual outdoor activities.} fair{Enjoy your usual outdoor activities.} moderate{Fine for most people. If you’re sensitive, take it easier when you notice symptoms.} poor{Consider less intense activities outdoors if your eyes or throat feel sore.} veryPoor{Consider less intense activities outdoors. If you’re sensitive, cut down on them.} extremelyPoor{Reduce activities outdoors. If you’re sensitive, avoid them.} other{}}'**
   String aqiAdvice(String level);
 
-  /// No description provided for @aqiTrend.
-  ///
-  /// In en, this message translates to:
-  /// **'Next 5 days'**
-  String get aqiTrend;
-
   /// No description provided for @pollutants.
   ///
   /// In en, this message translates to:
@@ -568,12 +550,6 @@ abstract class AppLocalizations {
   /// **'From {direction}'**
   String windFrom(String direction);
 
-  /// No description provided for @windSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'{speed} from {direction}, gusts up to {gusts}'**
-  String windSummary(String speed, String direction, String gusts);
-
   /// No description provided for @rain.
   ///
   /// In en, this message translates to:
@@ -591,12 +567,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snowfall'**
   String get snowfall;
-
-  /// No description provided for @precipitationToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Expected today'**
-  String get precipitationToday;
 
   /// No description provided for @precipitationDry24h.
   ///
@@ -814,12 +784,6 @@ abstract class AppLocalizations {
   /// **'{minutes} min'**
   String durationMinutes(int minutes);
 
-  /// No description provided for @chartHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag to explore'**
-  String get chartHint;
-
   /// No description provided for @showTable.
   ///
   /// In en, this message translates to:
@@ -874,12 +838,6 @@ abstract class AppLocalizations {
   /// **'Added'**
   String get placeAdded;
 
-  /// No description provided for @addPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Add {place}'**
-  String addPlace(String place);
-
   /// No description provided for @deletePlace.
   ///
   /// In en, this message translates to:
@@ -897,12 +855,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reorder {place}'**
   String movePlace(String place);
-
-  /// No description provided for @noSavedPlaces.
-  ///
-  /// In en, this message translates to:
-  /// **'No saved places yet'**
-  String get noSavedPlaces;
 
   /// No description provided for @useMyLocation.
   ///
@@ -1185,12 +1137,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next place'**
   String get menuNextPlace;
-
-  /// No description provided for @insightConditionNow.
-  ///
-  /// In en, this message translates to:
-  /// **'{condition} and {temperature} right now.'**
-  String insightConditionNow(String condition, String temperature);
 
   /// No description provided for @insightRainStarts.
   ///

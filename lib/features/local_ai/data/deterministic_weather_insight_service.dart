@@ -8,6 +8,7 @@ import 'package:tempo_weather_app/features/settings/presentation/locale_provider
 import 'package:tempo_weather_app/features/weather/domain/precipitation_outlook.dart';
 import 'package:tempo_weather_app/features/weather/domain/scales.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
+import 'package:tempo_weather_app/features/weather/presentation/metric_summary.dart';
 
 part 'deterministic_weather_insight_service.g.dart';
 
@@ -51,7 +52,7 @@ final class const DeterministicWeatherInsightService(
   /// The most important hazard of the next 24 hours, if there is any.
   String? _warning(WeatherContextSnapshot snapshot) {
     final l10n = _format.l10n;
-    final WeatherContextSnapshot(:report, :now, :airQuality) = snapshot;
+    final WeatherContextSnapshot(:place, :report, :now, :airQuality) = snapshot;
     final hours = report.hoursFrom(now, count: 24);
     if (hours.isEmpty) return null;
 
@@ -77,11 +78,12 @@ final class const DeterministicWeatherInsightService(
       }
     }
 
-    if (airQuality?.europeanAqi case final index?) {
-      final level = AirQualityScale.european.levelOf(index);
-      if (level.isUnhealthy) {
-        return l10n.insightAir(l10n.aqiEuropeanLevel(level.name));
-      }
+    // The scale that the tile about the air shows as well.
+    final scale = AirQualityScale.forCountry(place.countryCode);
+    final index = airQuality == null ? null : scale.indexOf(airQuality);
+    if (index != null && scale.levelOf(index).isUnhealthy) {
+      final level = scale.levelName(scale.levelOf(index), l10n);
+      return l10n.insightAir(level.toLowerCase());
     }
 
     final sunniest = _highest(hours, (hour) => hour.uvIndex);

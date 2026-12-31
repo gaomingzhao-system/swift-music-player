@@ -60,7 +60,6 @@
   "updatedDaysAgo": "{days, plural, =1{Updated yesterday} other{Updated {days} days ago}}",
   "@updatedDaysAgo": {"placeholders": {"days": {"type": "int"}}},
   "updating": "Updating…",
-  "showingSavedForecast": "Showing the saved forecast",
 
   "failureUnreachable": "Can’t reach the weather service",
   "failureUnreachableHint": "Check your internet connection.",
@@ -95,7 +94,6 @@
   "precipitation": "Precipitation",
   "uvIndex": "UV index",
   "sunAndMoon": "Sun & moon",
-  "atmosphere": "Atmosphere",
   "cloudCover": "Cloud cover",
   "humidity": "Humidity",
   "dewPoint": "Dew point",
@@ -116,7 +114,6 @@
   "@aqiUsLevel": {"placeholders": {"level": {"type": "String"}}},
   "aqiAdvice": "{level, select, good{Enjoy your usual outdoor activities.} fair{Enjoy your usual outdoor activities.} moderate{Fine for most people. If you’re sensitive, take it easier when you notice symptoms.} poor{Consider less intense activities outdoors if your eyes or throat feel sore.} veryPoor{Consider less intense activities outdoors. If you’re sensitive, cut down on them.} extremelyPoor{Reduce activities outdoors. If you’re sensitive, avoid them.} other{}}",
   "@aqiAdvice": {"placeholders": {"level": {"type": "String"}}},
-  "aqiTrend": "Next 5 days",
   "pollutants": "Pollutants",
   "pollutantName": "{pollutant, select, pm25{Fine particles} pm10{Coarse particles} ozone{Ozone} nitrogenDioxide{Nitrogen dioxide} sulphurDioxide{Sulphur dioxide} carbonMonoxide{Carbon monoxide} dust{Desert dust} other{}}",
   "@pollutantName": {"placeholders": {"pollutant": {"type": "String"}}},
@@ -134,19 +131,10 @@
     "description": "Where the wind comes from, for example From NNE.",
     "placeholders": {"direction": {"type": "String"}}
   },
-  "windSummary": "{speed} from {direction}, gusts up to {gusts}",
-  "@windSummary": {
-    "placeholders": {
-      "speed": {"type": "String"},
-      "direction": {"type": "String"},
-      "gusts": {"type": "String"}
-    }
-  },
 
   "rain": "Rain",
   "showers": "Showers",
   "snowfall": "Snowfall",
-  "precipitationToday": "Expected today",
   "precipitationDry24h": "None expected in the next 24 hours",
   "precipitationStartsAt": "Starts around {time}",
   "@precipitationStartsAt": {"placeholders": {"time": {"type": "String"}}},
@@ -211,7 +199,6 @@
   "durationMinutes": "{minutes} min",
   "@durationMinutes": {"placeholders": {"minutes": {"type": "int"}}},
 
-  "chartHint": "Drag to explore",
   "showTable": "Show as table",
   "showChart": "Show as chart",
   "tableTime": "Time",
@@ -223,15 +210,12 @@
   "searchFailed": "The search didn’t work",
   "savedPlaces": "Saved places",
   "placeAdded": "Added",
-  "addPlace": "Add {place}",
-  "@addPlace": {"placeholders": {"place": {"type": "String"}}},
   "deletePlace": "Delete {place}",
   "@deletePlace": {"placeholders": {"place": {"type": "String"}}},
   "placeDeleted": "{place} deleted",
   "@placeDeleted": {"placeholders": {"place": {"type": "String"}}},
   "movePlace": "Reorder {place}",
   "@movePlace": {"placeholders": {"place": {"type": "String"}}},
-  "noSavedPlaces": "No saved places yet",
 
   "useMyLocation": "Use my location",
   "useMyLocationHint": "Always shows the weather where you are",
@@ -288,13 +272,6 @@
   "menuPreviousPlace": "Previous place",
   "menuNextPlace": "Next place",
 
-  "insightConditionNow": "{condition} and {temperature} right now.",
-  "@insightConditionNow": {
-    "placeholders": {
-      "condition": {"type": "String"},
-      "temperature": {"type": "String"}
-    }
-  },
   "insightRainStarts": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} expected from around {time}.",
   "@insightRainStarts": {
     "placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}
