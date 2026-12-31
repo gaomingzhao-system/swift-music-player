@@ -22,6 +22,9 @@ class const SunArc({
   required final Color horizon,
   required final Color sun,
 
+  /// The sun while it is below the horizon.
+  required final Color sunBelow,
+
   /// The surface behind the chart, used to ring the sun.
   required final Color surface,
   super.key,
@@ -80,11 +83,8 @@ class _SunArcPainter({required final SunArc arc}) extends CustomPainter {
       ..drawCircle(at, _sunRadius + 2, Paint()..color = arc.surface)
       ..drawCircle(
         at,
-        _sunRadius - (isUp ? 0 : 1),
-        Paint()
-          ..color = isUp ? arc.sun : arc.nightLine
-          ..style = isUp ? .fill : .stroke
-          ..strokeWidth = 2,
+        _sunRadius,
+        Paint()..color = isUp ? arc.sun : arc.sunBelow,
       );
   }
 
@@ -98,6 +98,7 @@ class _SunArcPainter({required final SunArc arc}) extends CustomPainter {
         old.nightLine != arc.nightLine ||
         old.horizon != arc.horizon ||
         old.sun != arc.sun ||
+        old.sunBelow != arc.sunBelow ||
         old.surface != arc.surface;
   }
 }

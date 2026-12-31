@@ -204,10 +204,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you’re on a public Wi-Fi, you may have to sign in first.';
 
   @override
-  String get hourlyTitle => 'Next 48 hours';
+  String hourlyTitle(int hours) {
+    return 'Next $hours hours';
+  }
 
   @override
-  String get dailyTitle => '16-day forecast';
+  String dailyTitle(int days) {
+    return '$days-day forecast';
+  }
 
   @override
   String get backToNow => 'Back to now';
@@ -263,6 +267,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get temperature => 'Temperature';
+
+  @override
+  String get windForce => 'Wind force';
+
+  @override
+  String get gustsStrongest => 'Strongest gusts';
 
   @override
   String get gusts => 'Gusts';
@@ -422,6 +432,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String precipitationPossibleFrom(String time) {
+    return 'Possible from around $time';
+  }
+
+  @override
   String precipitationEndsAt(String time) {
     return 'Ends around $time';
   }
@@ -562,7 +577,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String comfort(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
-      'dry': 'Dry air',
+      'dry': 'Little moisture in the air',
       'pleasant': 'Pleasant',
       'humid': 'A little humid',
       'sticky': 'Humid',
@@ -715,6 +730,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsUnits => 'Units';
 
   @override
+  String get settingsUnitSystem => 'Measurement system';
+
+  @override
   String unitSystem(String system) {
     String _temp0 = intl.Intl.selectLogic(system, {
       'metric': 'Metric',
@@ -848,6 +866,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'other': 'Rain',
     });
     return '$_temp0 expected from around $time.';
+  }
+
+  @override
+  String insightRainPossible(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': 'Rain',
+      'snow': 'Snow',
+      'storm': 'Thunderstorms',
+      'ice': 'Freezing rain',
+      'other': 'Rain',
+    });
+    return '$_temp0 possible from around $time.';
   }
 
   @override

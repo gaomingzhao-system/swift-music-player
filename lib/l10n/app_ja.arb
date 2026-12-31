@@ -49,8 +49,8 @@
   "failureMalformed": "データを読み取れません",
   "failureMalformedHint": "公衆Wi-Fiをご利用の場合は、先にログインが必要なことがあります。",
 
-  "hourlyTitle": "48時間予報",
-  "dailyTitle": "16日間予報",
+  "hourlyTitle": "{hours}時間予報",
+  "dailyTitle": "{days}日間予報",
   "backToNow": "現在に戻る",
   "hourSpoken": "{time}、{temperature}、{condition}、{chance}",
 
@@ -69,6 +69,8 @@
   "pressure": "気圧",
   "visibility": "視程",
   "temperature": "気温",
+  "windForce": "風力",
+  "gustsStrongest": "この日の最大瞬間風速",
   "gusts": "最大瞬間風速",
   "direction": "風向",
   "chanceOfPrecipitation": "降水確率",
@@ -94,6 +96,7 @@
   "precipitationToday": "今日の予想",
   "precipitationDry24h": "今後24時間、降水の予想はありません",
   "precipitationStartsAt": "{time}ごろから",
+  "precipitationPossibleFrom": "{time}ごろから可能性あり",
   "precipitationEndsAt": "{time}ごろまで",
   "precipitationGoesOn": "今後24時間続く見込み",
   "precipitationHours": "{hours, plural, =0{降水なし} other{降水 {hours}時間}}",
@@ -120,7 +123,7 @@
   "pressureTrend": "{trend, select, rising{上昇中} falling{下降中} steady{安定} other{}}",
   "pressureAtSurface": "地上気圧",
   "visibilityLevel": "{level, select, dense{濃い霧} foggy{霧} hazy{かすみ} fair{良好} clear{見通しが良い} other{}}",
-  "comfort": "{level, select, dry{乾燥} pleasant{快適} humid{やや湿っぽい} sticky{蒸し暑い} oppressive{非常に蒸し暑い} other{}}",
+  "comfort": "{level, select, dry{空気中の水分は少なめ} pleasant{快適} humid{やや湿っぽい} sticky{蒸し暑い} oppressive{非常に蒸し暑い} other{}}",
   "dewPointIs": "露点温度 {temperature}",
   "cloudLow": "下層雲",
   "cloudMid": "中層雲",
@@ -167,6 +170,7 @@
   "welcomePrivacy": "アカウントもトラッキングもありません。予報の取得時にOpen-Meteoへ送信されるのは地点の座標だけで、現在地は約1km単位に丸められます。",
 
   "settingsUnits": "単位",
+  "settingsUnitSystem": "単位系",
   "unitSystem": "{system, select, metric{メートル法} imperial{ヤード・ポンド法} custom{カスタム} other{}}",
   "settingsWindSpeed": "風速",
   "settingsAppearance": "外観",
@@ -201,6 +205,7 @@
 
   "insightConditionNow": "現在は{condition}、{temperature}です。",
   "insightRainStarts": "{time}ごろから{kind, select, rain{雨} snow{雪} storm{雷雨} ice{着氷性の雨} other{雨}}になりそうです。",
+  "insightRainPossible": "{time}ごろから{kind, select, rain{雨} snow{雪} storm{雷雨} ice{着氷性の雨} other{雨}}の可能性があります。",
   "insightRainEnds": "{kind, select, rain{雨} snow{雪} storm{雷雨} ice{着氷性の雨} other{雨}}は{time}ごろに弱まりそうです。",
   "insightRainAllDay": "今後24時間は断続的に{kind, select, rain{雨} snow{雪} storm{雷雨} ice{着氷性の雨} other{雨}}の見込みです。",
   "insightDry": "今後24時間は降水の心配はなさそうです。",

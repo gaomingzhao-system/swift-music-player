@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:tempo_weather_app/core/formatting/units.dart';
+import 'package:tempo_weather_app/core/wmo/weather_condition.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 /// A number and its unit, for layouts that set them apart.
@@ -101,6 +102,14 @@ class const WeatherFormat({
   /// The index the way it is reported: a whole number.
   String uvIndex(double value) => _number(value, decimals: 0);
 
+  /// The name of [condition]. The sun does not shine at night.
+  String condition(WeatherCondition condition, {required bool isDay}) =>
+      switch (condition) {
+        .clear when !isDay => l10n.conditionClearNight,
+        .mostlyClear when !isDay => l10n.conditionMostlyClearNight,
+        _ => l10n.condition(condition.name),
+      };
+
   /// The nearest of the sixteen compass points, for example `NNE`.
   String compassPoint(double degrees) =>
       l10n.compassPoint(_points[(degrees / 22.5).round() % _points.length]);
@@ -116,9 +125,20 @@ class const WeatherFormat({
       ? DateFormat.Hm(_locale).format(time)
       : DateFormat.jm(_locale).format(time);
 
-  /// `Wed` or `水`, unless it is today.
+  /// `Wed` or `水`.
+  String weekdayName(DateTime date) => DateFormat.E(_locale).format(date);
+
+  /// The [weekdayName], unless it is today.
   String weekday(DateTime date, {required DateTime now}) =>
-      _isSameDay(date, now) ? l10n.today : DateFormat.E(_locale).format(date);
+      _isSameDay(date, now) ? l10n.today : weekdayName(date);
+
+  /// `Wednesday 3:05 PM` or `水曜日 15:05`.
+  String weekdayAndTime(DateTime time) =>
+      '${DateFormat.EEEE(_locale).format(time)} ${this.time(time)}';
+
+  /// `Wednesday 3 PM` or `水曜日 15時`.
+  String dayAndHour(DateTime time) =>
+      '${DateFormat.EEEE(_locale).format(time)} ${hour(time)}';
 
   /// `Wednesday, December 30` or `12月30日水曜日`.
   String fullDate(DateTime date) => DateFormat.MMMMEEEEd(_locale).format(date);
@@ -135,6 +155,23 @@ class const WeatherFormat({
     Duration(inDays: < 1) => l10n.updatedHoursAgo(ago.inHours),
     _ => l10n.updatedDaysAgo(ago.inDays),
   };
+
+  /// A concentration in µg/m³. Small ones deserve a decimal.
+  String concentration(double value) =>
+      _number(value, decimals: value < 9.95 ? 1 : 0);
+
+  /// A round number, such as those on the axis of a chart.
+  String number(double value) {
+    final hundredths = (value * 100).round();
+    return _number(
+      value,
+      decimals: hundredths % 100 == 0
+          ? 0
+          : hundredths % 10 == 0
+          ? 1
+          : 2,
+    );
+  }
 
   String _number(double value, {required int decimals}) {
     final text = value.toStringAsFixed(decimals);

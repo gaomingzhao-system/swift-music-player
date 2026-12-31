@@ -194,6 +194,14 @@ sealed class const DailyForecast._() with _$DailyForecast {
       time.month == date.month &&
       time.day == date.day;
 
+  /// The middle between sunrise and sunset as a fraction of the day.
+  double get solarNoon {
+    final (rise, set) = (sunrise, sunset);
+    if (rise == null || set == null) return 0.5;
+    final noon = rise.add(set.difference(rise) ~/ 2);
+    return noon.difference(date).inSeconds / Duration.secondsPerDay;
+  }
+
   /// Whether the sun is low enough at [time] to colour the sky.
   bool isGoldenHour(DateTime time) {
     const span = Duration(minutes: 50);

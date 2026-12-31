@@ -1,0 +1,226 @@
+import 'dart:math' as math;
+
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoSliverRefreshControl;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tempo_weather_app/core/platform/clock.dart';
+import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
+import 'package:tempo_weather_app/core/storage/json_cache.dart';
+import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/failure_text.dart';
+import 'package:tempo_weather_app/core/ui/haptics.dart';
+import 'package:tempo_weather_app/core/ui/message_view.dart';
+import 'package:tempo_weather_app/core/ui/reveal.dart';
+import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_notifier.dart';
+import 'package:tempo_weather_app/features/locations/domain/place.dart';
+import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/attribution_footer.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/briefing_card.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/collapsed_summary.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/current_summary.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/daily_card.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashboard_skeleton.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/hourly_card.dart';
+import 'package:tempo_weather_app/features/weather/presentation/tiles/metric_tiles.dart';
+import 'package:tempo_weather_app/features/weather/presentation/weather_notifier.dart';
+import 'package:tempo_weather_app/l10n/app_localizations.dart';
+
+/// Everything about the weather at one [place], in one scrolling page.
+class const Dashboard({
+  required final Place place,
+
+  /// Room to leave for a bar that floats over the end of the page.
+  final double bottomInset = 0,
+  super.key,
+}) extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<Dashboard> createState() => _DashboardState();
+}
+
+class _DashboardState extends ConsumerState<Dashboard> {
+  final ScrollController _scroll = .new();
+  final GlobalKey _summary = .new();
+
+  Place get _place => widget.place;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    await (
+      ref.read(weatherProvider(_place).notifier).refresh(),
+      ref.read(airQualityProvider(_place).notifier).refresh(),
+    ).wait;
+    Haptics.bump();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final weather = ref.watch(weatherProvider(_place));
+    if (weather.value case final snapshot?) return _forecast(snapshot);
+    if (weather case AsyncError(:final error)) {
+      final l10n = AppLocalizations.of(context);
+      final (title, hint) = failureText(error, l10n);
+      return MessageView(
+        icon: AppIcons.offline,
+        title: title,
+        message: hint,
+        action: l10n.actionRetry,
+        onAction: _refresh,
+      );
+    }
+    return const DashboardSkeleton();
+  }
+
+  Widget _forecast(Snapshot<WeatherReport> snapshot) => LayoutBuilder(
+    builder: (context, constraints) {
+      final layout = _Layout.of(constraints.maxWidth);
+      final page = Stack(
+        children: [
+          RevealScope(
+            child: CustomScrollView(
+              controller: _scroll,
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                if (isApple && !isDesktop)
+                  CupertinoSliverRefreshControl(onRefresh: _refresh),
+                SliverSafeArea(
+                  bottom: false,
+                  minimum: .fromLTRB(
+                    layout.margin,
+                    isDesktop ? 20 : 12,
+                    layout.margin,
+                    0,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: _Header(
+                      key: _summary,
+                      place: _place,
+                      isWide: layout.isWide,
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: .fromLTRB(
+                    layout.margin,
+                    16,
+                    layout.margin,
+                    24 +
+                        widget.bottomInset +
+                        MediaQuery.viewPaddingOf(context).bottom,
+                  ),
+                  sliver: _Cards(
+                    place: _place,
+                    report: snapshot.data,
+                    isWide: layout.isWide,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          CollapsedSummary(
+            place: _place,
+            scroll: _scroll,
+            summary: _summary,
+            margin: layout.margin,
+          ),
+        ],
+      );
+      return _hasRefreshIndicator
+          ? RefreshIndicator(
+              onRefresh: _refresh,
+              edgeOffset: MediaQuery.paddingOf(context).top,
+              child: page,
+            )
+          : page;
+    },
+  );
+}
+
+/// Pulling down spins a wheel on Android. iOS has its own control inside the
+/// list, and nobody pulls with a mouse.
+bool get _hasRefreshIndicator => !isApple && !isDesktop;
+
+/// How the page uses its width.
+class const _Layout({
+  required final double margin,
+
+  /// Whether the days and the tiles stand side by side.
+  required final bool isWide,
+}) {
+  factory of(double width) {
+    final isWide = width >= 760;
+    final gutter = isWide ? 24.0 : 16.0;
+    return _Layout(
+      isWide: isWide,
+      margin: math.max(gutter, (width - _maxWidth) / 2),
+    );
+  }
+
+  static const _maxWidth = 1180.0;
+}
+
+/// The present weather, with the briefing beside it where there is room.
+class const _Header({
+  required final Place place,
+  required final bool isWide,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final summary = Reveal(
+      order: 0,
+      child: CurrentSummary(place: place, isLarge: isWide),
+    );
+    if (!isWide) return summary;
+    return Row(
+      spacing: 12,
+      children: [
+        Expanded(child: summary),
+        Expanded(
+          child: Reveal(order: 1, child: BriefingCard(place: place)),
+        ),
+      ],
+    );
+  }
+}
+
+class const _Cards({
+  required final Place place,
+  required final WeatherReport report,
+  required final bool isWide,
+}) extends ConsumerWidget {
+  static const _gap = 12.0;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final now = report.localTime(ref.watch(currentMinuteProvider));
+    final hourly = HourlyCard(place: place, report: report, now: now);
+    final daily = DailyCard(report: report, now: now);
+    final tiles = MetricTiles(place: place, report: report, now: now);
+    final cards = isWide
+        ? [
+            hourly,
+            Row(
+              crossAxisAlignment: .start,
+              spacing: _gap,
+              children: [
+                Expanded(child: daily),
+                Expanded(child: tiles),
+              ],
+            ),
+          ]
+        : [BriefingCard(place: place), hourly, daily, tiles];
+    return SliverList.separated(
+      itemCount: cards.length + 1,
+      separatorBuilder: (_, _) => const SizedBox(height: _gap),
+      itemBuilder: (context, index) => index < cards.length
+          ? Reveal(order: index + 2, child: cards[index])
+          : const AttributionFooter(),
+    );
+  }
+}

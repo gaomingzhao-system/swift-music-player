@@ -350,14 +350,14 @@ abstract class AppLocalizations {
   /// No description provided for @hourlyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Next 48 hours'**
-  String get hourlyTitle;
+  /// **'Next {hours} hours'**
+  String hourlyTitle(int hours);
 
   /// No description provided for @dailyTitle.
   ///
   /// In en, this message translates to:
-  /// **'16-day forecast'**
-  String get dailyTitle;
+  /// **'{days}-day forecast'**
+  String dailyTitle(int days);
 
   /// No description provided for @backToNow.
   ///
@@ -459,6 +459,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Temperature'**
   String get temperature;
+
+  /// No description provided for @windForce.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind force'**
+  String get windForce;
+
+  /// No description provided for @gustsStrongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Strongest gusts'**
+  String get gustsStrongest;
 
   /// No description provided for @gusts.
   ///
@@ -591,6 +603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Starts around {time}'**
   String precipitationStartsAt(String time);
+
+  /// No description provided for @precipitationPossibleFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible from around {time}'**
+  String precipitationPossibleFrom(String time);
 
   /// No description provided for @precipitationEndsAt.
   ///
@@ -733,7 +751,7 @@ abstract class AppLocalizations {
   /// How the air feels, judging by the dew point.
   ///
   /// In en, this message translates to:
-  /// **'{level, select, dry{Dry air} pleasant{Pleasant} humid{A little humid} sticky{Humid} oppressive{Oppressively humid} other{}}'**
+  /// **'{level, select, dry{Little moisture in the air} pleasant{Pleasant} humid{A little humid} sticky{Humid} oppressive{Oppressively humid} other{}}'**
   String comfort(String level);
 
   /// No description provided for @dewPointIs.
@@ -976,6 +994,12 @@ abstract class AppLocalizations {
   /// **'Units'**
   String get settingsUnits;
 
+  /// No description provided for @settingsUnitSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement system'**
+  String get settingsUnitSystem;
+
   /// No description provided for @unitSystem.
   ///
   /// In en, this message translates to:
@@ -1167,6 +1191,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} expected from around {time}.'**
   String insightRainStarts(String kind, String time);
+
+  /// No description provided for @insightRainPossible.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} possible from around {time}.'**
+  String insightRainPossible(String kind, String time);
 
   /// No description provided for @insightRainEnds.
   ///

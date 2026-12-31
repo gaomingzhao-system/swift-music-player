@@ -66,8 +66,10 @@
   "failureMalformed": "The answer can’t be read",
   "failureMalformedHint": "If you’re on a public Wi-Fi, you may have to sign in first.",
 
-  "hourlyTitle": "Next 48 hours",
-  "dailyTitle": "16-day forecast",
+  "hourlyTitle": "Next {hours} hours",
+  "@hourlyTitle": {"placeholders": {"hours": {"type": "int"}}},
+  "dailyTitle": "{days}-day forecast",
+  "@dailyTitle": {"placeholders": {"days": {"type": "int"}}},
   "backToNow": "Back to now",
   "hourSpoken": "{time}: {temperature}, {condition}, {chance}",
   "@hourSpoken": {
@@ -95,6 +97,8 @@
   "pressure": "Pressure",
   "visibility": "Visibility",
   "temperature": "Temperature",
+  "windForce": "Wind force",
+  "gustsStrongest": "Strongest gusts",
   "gusts": "Gusts",
   "direction": "Direction",
   "chanceOfPrecipitation": "Chance of precipitation",
@@ -141,6 +145,8 @@
   "precipitationDry24h": "None expected in the next 24 hours",
   "precipitationStartsAt": "Starts around {time}",
   "@precipitationStartsAt": {"placeholders": {"time": {"type": "String"}}},
+  "precipitationPossibleFrom": "Possible from around {time}",
+  "@precipitationPossibleFrom": {"placeholders": {"time": {"type": "String"}}},
   "precipitationEndsAt": "Ends around {time}",
   "@precipitationEndsAt": {"placeholders": {"time": {"type": "String"}}},
   "precipitationGoesOn": "Continues for the next 24 hours",
@@ -179,7 +185,7 @@
   "pressureAtSurface": "At ground level",
   "visibilityLevel": "{level, select, dense{Dense fog} foggy{Foggy} hazy{Hazy} fair{Fair} clear{Clear view} other{}}",
   "@visibilityLevel": {"placeholders": {"level": {"type": "String"}}},
-  "comfort": "{level, select, dry{Dry air} pleasant{Pleasant} humid{A little humid} sticky{Humid} oppressive{Oppressively humid} other{}}",
+  "comfort": "{level, select, dry{Little moisture in the air} pleasant{Pleasant} humid{A little humid} sticky{Humid} oppressive{Oppressively humid} other{}}",
   "@comfort": {
     "description": "How the air feels, judging by the dew point.",
     "placeholders": {"level": {"type": "String"}}
@@ -240,6 +246,7 @@
   "welcomePrivacy": "No account, no tracking. To look up a forecast, only the coordinates of a place are sent to Open-Meteo, and your own location is rounded to about 1 km.",
 
   "settingsUnits": "Units",
+  "settingsUnitSystem": "Measurement system",
   "unitSystem": "{system, select, metric{Metric} imperial{Imperial} custom{Custom} other{}}",
   "@unitSystem": {"placeholders": {"system": {"type": "String"}}},
   "settingsWindSpeed": "Wind speed",
@@ -285,6 +292,10 @@
   },
   "insightRainStarts": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} expected from around {time}.",
   "@insightRainStarts": {
+    "placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}
+  },
+  "insightRainPossible": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} possible from around {time}.",
+  "@insightRainPossible": {
     "placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}
   },
   "insightRainEnds": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} should ease off around {time}.",

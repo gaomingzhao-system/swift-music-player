@@ -200,10 +200,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failureMalformedHint => '公衆Wi-Fiをご利用の場合は、先にログインが必要なことがあります。';
 
   @override
-  String get hourlyTitle => '48時間予報';
+  String hourlyTitle(int hours) {
+    return '$hours時間予報';
+  }
 
   @override
-  String get dailyTitle => '16日間予報';
+  String dailyTitle(int days) {
+    return '$days日間予報';
+  }
 
   @override
   String get backToNow => '現在に戻る';
@@ -259,6 +263,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get temperature => '気温';
+
+  @override
+  String get windForce => '風力';
+
+  @override
+  String get gustsStrongest => 'この日の最大瞬間風速';
 
   @override
   String get gusts => '最大瞬間風速';
@@ -417,6 +427,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String precipitationPossibleFrom(String time) {
+    return '$timeごろから可能性あり';
+  }
+
+  @override
   String precipitationEndsAt(String time) {
     return '$timeごろまで';
   }
@@ -555,7 +570,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String comfort(String level) {
     String _temp0 = intl.Intl.selectLogic(level, {
-      'dry': '乾燥',
+      'dry': '空気中の水分は少なめ',
       'pleasant': '快適',
       'humid': 'やや湿っぽい',
       'sticky': '蒸し暑い',
@@ -703,6 +718,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsUnits => '単位';
 
   @override
+  String get settingsUnitSystem => '単位系';
+
+  @override
   String unitSystem(String system) {
     String _temp0 = intl.Intl.selectLogic(system, {
       'metric': 'メートル法',
@@ -835,6 +853,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'other': '雨',
     });
     return '$timeごろから$_temp0になりそうです。';
+  }
+
+  @override
+  String insightRainPossible(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': '雨',
+      'snow': '雪',
+      'storm': '雷雨',
+      'ice': '着氷性の雨',
+      'other': '雨',
+    });
+    return '$timeごろから$_temp0の可能性があります。';
   }
 
   @override
