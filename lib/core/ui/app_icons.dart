@@ -16,7 +16,9 @@ abstract final class AppIcons {
       isApple ? CupertinoIcons.xmark : Icons.close_rounded;
   static IconData get back =>
       isApple ? CupertinoIcons.chevron_back : Icons.arrow_back_rounded;
-  static IconData get forward =>
+  static IconData get previous =>
+      isApple ? CupertinoIcons.chevron_back : Icons.chevron_left_rounded;
+  static IconData get next =>
       isApple ? CupertinoIcons.chevron_forward : Icons.chevron_right_rounded;
   static IconData get expand =>
       isApple ? CupertinoIcons.chevron_down : Icons.expand_more_rounded;

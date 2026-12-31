@@ -155,7 +155,7 @@ class const SettingsPage({super.key}) extends ConsumerWidget {
               ),
               SettingsRow(
                 title: l10n.openSourceLicences,
-                icon: AppIcons.forward,
+                icon: AppIcons.next,
                 onTap: () => showLicensePage(
                   context: context,
                   applicationName: l10n.appTitle,

@@ -98,8 +98,8 @@ class const _PageButtons({
               hasContent && position!.pixels >= position.maxScrollExtent;
           return Row(
             children: [
-              _button(context, AppIcons.back, atStart ? null : -1),
-              _button(context, AppIcons.forward, atEnd ? null : 1),
+              _button(context, AppIcons.previous, atStart ? null : -1),
+              _button(context, AppIcons.next, atEnd ? null : 1),
             ],
           );
         },
