@@ -950,37 +950,63 @@ class AppLocalizationsJa extends AppLocalizations {
   String get carNoPlacesHint => 'Tempoを開き、都市を選ぶか現在地を使用してください。';
 
   @override
-  String get carNotLoaded => '予報はまだありません';
+  String get carNextHours => '今後3時間';
 
   @override
-  String get carDryNext3h => '今後3時間は降水なし';
-
-  @override
-  String carWetNext3h(String condition, String time, String chance) {
-    return '$timeごろ$conditionの可能性（$chance）';
+  String carNext3h(String percent) {
+    return '今後3時間で$percent';
   }
 
   @override
-  String get carDrivingCalm => '運転に支障のない天気です';
+  String get carDry => '雨や雪の予報はありません';
 
   @override
-  String carDrivingGusts(String speed) {
-    return '最大瞬間風速$speed。橋や背の高い車に注意。';
+  String carWetFrom(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': '雨',
+      'snow': '雪',
+      'storm': '雷雨',
+      'ice': '着氷性の雨',
+      'other': '雨',
+    });
+    return '$timeごろから$_temp0';
   }
 
   @override
-  String carDrivingLowVisibility(String distance) {
-    return '視程は$distance';
+  String carWetUntil(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': '雨',
+      'snow': '雪',
+      'storm': '雷雨',
+      'ice': '着氷性の雨',
+      'other': '雨',
+    });
+    return '$timeごろまで$_temp0';
   }
 
   @override
-  String get carDrivingIce => '路面が凍結している可能性があります';
+  String carWetThroughout(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': '雨',
+      'snow': '雪',
+      'storm': '雷雨',
+      'ice': '着氷性の雨',
+      'other': '雨',
+    });
+    return '$_temp0が続きます';
+  }
 
   @override
-  String get carDriving => '運転への影響';
+  String get carDriving => '風と視程';
 
   @override
-  String get carNow => '現在';
+  String get carDrivingIce => '路面凍結のおそれ';
+
+  @override
+  String get carDrivingLowVisibility => '視界不良';
+
+  @override
+  String get carDrivingGusts => '突風に注意';
 
   @override
   String get routeNotFound => 'ここには何もありません';

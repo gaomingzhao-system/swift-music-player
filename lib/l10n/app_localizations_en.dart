@@ -964,37 +964,63 @@ class AppLocalizationsEn extends AppLocalizations {
       'Open Tempo and choose a city or use your location.';
 
   @override
-  String get carNotLoaded => 'No forecast yet';
+  String get carNextHours => 'Next 3 hours';
 
   @override
-  String get carDryNext3h => 'Dry for the next 3 hours';
-
-  @override
-  String carWetNext3h(String condition, String time, String chance) {
-    return '$condition likely around $time ($chance)';
+  String carNext3h(String percent) {
+    return '$percent in the next 3 hours';
   }
 
   @override
-  String get carDrivingCalm => 'Good driving conditions';
+  String get carDry => 'No rain or snow expected';
 
   @override
-  String carDrivingGusts(String speed) {
-    return 'Gusts up to $speed. Mind bridges and high vehicles.';
+  String carWetFrom(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': 'Rain',
+      'snow': 'Snow',
+      'storm': 'Thunderstorms',
+      'ice': 'Freezing rain',
+      'other': 'Rain',
+    });
+    return '$_temp0 from around $time';
   }
 
   @override
-  String carDrivingLowVisibility(String distance) {
-    return 'Visibility only $distance';
+  String carWetUntil(String kind, String time) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': 'Rain',
+      'snow': 'Snow',
+      'storm': 'Thunderstorms',
+      'ice': 'Freezing rain',
+      'other': 'Rain',
+    });
+    return '$_temp0 until around $time';
   }
+
+  @override
+  String carWetThroughout(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'rain': 'Rain',
+      'snow': 'Snow',
+      'storm': 'Thunderstorms',
+      'ice': 'Freezing rain',
+      'other': 'Rain',
+    });
+    return '$_temp0 throughout';
+  }
+
+  @override
+  String get carDriving => 'Wind and visibility';
 
   @override
   String get carDrivingIce => 'Roads may be icy';
 
   @override
-  String get carDriving => 'Driving conditions';
+  String get carDrivingLowVisibility => 'Poor visibility';
 
   @override
-  String get carNow => 'Right now';
+  String get carDrivingGusts => 'Strong gusts';
 
   @override
   String get routeNotFound => 'There’s nothing here';

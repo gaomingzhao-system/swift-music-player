@@ -17,7 +17,18 @@ class const GlyphSpec({
   final GlyphFall fall = .none,
   final bool bolt = false,
   final bool mist = false,
-});
+}) {
+  /// Lists the parts, for example `sun-cloud-rain`.
+  String get name => [
+    if (sun) 'sun',
+    if (moon) 'moon',
+    if (cloud) 'cloud',
+    if (secondCloud) 'cloud',
+    if (fall != .none) fall.name,
+    if (bolt) 'bolt',
+    if (mist) 'mist',
+  ].join('-');
+}
 
 /// Draws a [GlyphSpec] in a 100 x 100 design space scaled to the canvas.
 ///

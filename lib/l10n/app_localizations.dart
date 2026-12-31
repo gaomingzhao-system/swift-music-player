@@ -1294,41 +1294,47 @@ abstract class AppLocalizations {
   /// **'Open Tempo and choose a city or use your location.'**
   String get carNoPlacesHint;
 
-  /// No description provided for @carNotLoaded.
+  /// No description provided for @carNextHours.
   ///
   /// In en, this message translates to:
-  /// **'No forecast yet'**
-  String get carNotLoaded;
+  /// **'Next 3 hours'**
+  String get carNextHours;
 
-  /// No description provided for @carDryNext3h.
+  /// No description provided for @carNext3h.
   ///
   /// In en, this message translates to:
-  /// **'Dry for the next 3 hours'**
-  String get carDryNext3h;
+  /// **'{percent} in the next 3 hours'**
+  String carNext3h(String percent);
 
-  /// No description provided for @carWetNext3h.
+  /// No description provided for @carDry.
   ///
   /// In en, this message translates to:
-  /// **'{condition} likely around {time} ({chance})'**
-  String carWetNext3h(String condition, String time, String chance);
+  /// **'No rain or snow expected'**
+  String get carDry;
 
-  /// No description provided for @carDrivingCalm.
+  /// No description provided for @carWetFrom.
   ///
   /// In en, this message translates to:
-  /// **'Good driving conditions'**
-  String get carDrivingCalm;
+  /// **'{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} from around {time}'**
+  String carWetFrom(String kind, String time);
 
-  /// No description provided for @carDrivingGusts.
+  /// No description provided for @carWetUntil.
   ///
   /// In en, this message translates to:
-  /// **'Gusts up to {speed}. Mind bridges and high vehicles.'**
-  String carDrivingGusts(String speed);
+  /// **'{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} until around {time}'**
+  String carWetUntil(String kind, String time);
 
-  /// No description provided for @carDrivingLowVisibility.
+  /// No description provided for @carWetThroughout.
   ///
   /// In en, this message translates to:
-  /// **'Visibility only {distance}'**
-  String carDrivingLowVisibility(String distance);
+  /// **'{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} throughout'**
+  String carWetThroughout(String kind);
+
+  /// No description provided for @carDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind and visibility'**
+  String get carDriving;
 
   /// No description provided for @carDrivingIce.
   ///
@@ -1336,17 +1342,17 @@ abstract class AppLocalizations {
   /// **'Roads may be icy'**
   String get carDrivingIce;
 
-  /// No description provided for @carDriving.
+  /// No description provided for @carDrivingLowVisibility.
   ///
   /// In en, this message translates to:
-  /// **'Driving conditions'**
-  String get carDriving;
+  /// **'Poor visibility'**
+  String get carDrivingLowVisibility;
 
-  /// No description provided for @carNow.
+  /// No description provided for @carDrivingGusts.
   ///
   /// In en, this message translates to:
-  /// **'Right now'**
-  String get carNow;
+  /// **'Strong gusts'**
+  String get carDrivingGusts;
 
   /// No description provided for @routeNotFound.
   ///

@@ -337,24 +337,20 @@
 
   "carNoPlaces": "Add a place on your phone first",
   "carNoPlacesHint": "Open Tempo and choose a city or use your location.",
-  "carNotLoaded": "No forecast yet",
-  "carDryNext3h": "Dry for the next 3 hours",
-  "carWetNext3h": "{condition} likely around {time} ({chance})",
-  "@carWetNext3h": {
-    "placeholders": {
-      "condition": {"type": "String"},
-      "time": {"type": "String"},
-      "chance": {"type": "String"}
-    }
-  },
-  "carDrivingCalm": "Good driving conditions",
-  "carDrivingGusts": "Gusts up to {speed}. Mind bridges and high vehicles.",
-  "@carDrivingGusts": {"placeholders": {"speed": {"type": "String"}}},
-  "carDrivingLowVisibility": "Visibility only {distance}",
-  "@carDrivingLowVisibility": {"placeholders": {"distance": {"type": "String"}}},
+  "carNextHours": "Next 3 hours",
+  "carNext3h": "{percent} in the next 3 hours",
+  "@carNext3h": {"placeholders": {"percent": {"type": "String"}}},
+  "carDry": "No rain or snow expected",
+  "carWetFrom": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} from around {time}",
+  "@carWetFrom": {"placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}},
+  "carWetUntil": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} until around {time}",
+  "@carWetUntil": {"placeholders": {"kind": {"type": "String"}, "time": {"type": "String"}}},
+  "carWetThroughout": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} throughout",
+  "@carWetThroughout": {"placeholders": {"kind": {"type": "String"}}},
+  "carDriving": "Wind and visibility",
   "carDrivingIce": "Roads may be icy",
-  "carDriving": "Driving conditions",
-  "carNow": "Right now",
+  "carDrivingLowVisibility": "Poor visibility",
+  "carDrivingGusts": "Strong gusts",
 
   "routeNotFound": "There’s nothing here",
   "routeNotFoundHint": "The link may be out of date.",

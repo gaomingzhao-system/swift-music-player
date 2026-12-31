@@ -12,6 +12,7 @@ import 'package:tempo_weather_app/core/platform/macos_bridge.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/features/air_quality/data/open_meteo_air_quality_repository.dart';
+import 'package:tempo_weather_app/features/car/car_app_service.dart';
 import 'package:tempo_weather_app/features/locations/data/places_document.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
@@ -64,10 +65,11 @@ Future<void> bootstrap() async {
   );
 }
 
-/// Starts what runs without a window: a phone in a pocket still has to serve
-/// the widgets on its home screen.
+/// Starts what runs without a window: a phone in a pocket still serves the
+/// widgets on its home screen and the display of a car.
 void _startServices(ProviderContainer container) {
   if (isWidgetSupported) container.listen(weatherWidgetSyncProvider, (_, _) {});
+  if (isCarSupported) container.listen(carAppServiceProvider, (_, _) {});
   if (defaultTargetPlatform == .macOS) {
     unawaited(
       const MacosBridge().listenToLinks(

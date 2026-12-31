@@ -5,12 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:tempo_weather_app/core/network/api_failure.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
-import 'package:tempo_weather_app/core/platform/clock.dart';
-import 'package:tempo_weather_app/core/storage/key_value_store.dart';
-import 'package:tempo_weather_app/features/air_quality/data/open_meteo_air_quality_repository.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
 import 'package:tempo_weather_app/features/settings/presentation/settings_notifier.dart';
-import 'package:tempo_weather_app/features/weather/data/open_meteo_weather_repository.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_repository.dart';
 import 'package:tempo_weather_app/features/weather/presentation/weather_notifier.dart';
 import 'package:tempo_weather_app/features/widgets/home_screen_widgets.dart';
@@ -18,8 +14,7 @@ import 'package:tempo_weather_app/features/widgets/weather_widget_sync.dart';
 
 import '../../support/fakes.dart';
 import '../../support/fixtures.dart';
-import '../../support/memory_store.dart';
-import '../../support/test_app.dart';
+import '../../support/test_scope.dart';
 
 final class _FakeWidgets implements HomeScreenWidgets {
   final List<Map<String, Object?>?> shown = [];
@@ -43,26 +38,11 @@ void main() {
 
   Future<void> start({WeatherRepository? weather}) async {
     widgets = _FakeWidgets();
-    scope = ProviderContainer.test(
-      retry: (_, _) => null,
-      overrides: [
-        keyValueStoreProvider.overrideWithValue(MemoryStore()),
-        clockProvider.overrideWithValue(() => captured),
-        homeScreenWidgetsProvider.overrideWithValue(widgets),
-        initialSettingsProvider.overrideWithValue(
-          const .new(language: .english),
-        ),
-        initialPlacesProvider.overrideWithValue(
-          const .new(cities: [tokyo, tromso]),
-        ),
-        weatherRepositoryProvider.overrideWithValue(
-          weather ?? FixtureWeather(weatherOf),
-        ),
-        airQualityRepositoryProvider.overrideWithValue(
-          FixtureAirQuality((_) => airQualityOfTokyo()),
-        ),
-      ],
+    scope = testScope(
+      weather: weather,
+      overrides: [homeScreenWidgetsProvider.overrideWithValue(widgets)],
     )..listen(weatherWidgetSyncProvider, (_, _) {});
+    addTearDown(scope.dispose);
     await settle();
   }
 
