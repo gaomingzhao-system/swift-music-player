@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/motion.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/ui/glyph/condition_icon.dart';
+import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/presentation/place_name.dart';
@@ -71,8 +72,8 @@ class const CollapsedSummary({
           child: Container(
             height: height,
             padding: .fromLTRB(margin, top, margin, _edge),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
+            decoration: GradientDecoration(
+              LinearGradient(
                 begin: .topCenter,
                 end: .bottomCenter,
                 stops: [0, 1 - _edge / height, 1],

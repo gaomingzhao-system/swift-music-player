@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:tempo_weather_app/app/theme/motion.dart';
+import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
 import 'package:tempo_weather_app/core/wmo/sky_mood.dart';
 
 /// What happens in the sky: stars, drifting clouds, rain and snow.
@@ -111,16 +112,23 @@ class _SkyPainter({
     final radius =
         size.shortestSide * 0.95 * (1 + 0.03 * math.sin(t * math.pi / 5));
     final centre = Offset(size.width * 0.86, size.height * 0.06);
-    canvas.drawCircle(
-      centre,
-      radius,
-      Paint()
-        ..shader = ui.Gradient.radial(centre, radius, [
-          color.withValues(alpha: isDark ? 0.16 : 0.75),
-          color.withValues(alpha: 0),
-        ]),
-    );
+    _glow(canvas, centre, radius, color, alpha: isDark ? 0.16 : 0.75);
   }
+
+  /// Light around [centre] that fades out towards [radius].
+  static void _glow(
+    Canvas canvas,
+    Offset centre,
+    double radius,
+    Color color, {
+    required double alpha,
+  }) => canvas.fillRect(
+    .fromCircle(center: centre, radius: radius),
+    ui.Gradient.radial(centre, radius, [
+      color.withValues(alpha: alpha),
+      color.withValues(alpha: 0),
+    ]),
+  );
 
   void _stars(Canvas canvas, Size size, double t, {required int count}) {
     final paint = Paint();
@@ -150,17 +158,9 @@ class _SkyPainter({
       canvas
         ..save()
         ..translate(centre.dx, centre.dy)
-        ..scale(1, 0.34)
-        ..drawCircle(
-          .zero,
-          width / 2,
-          Paint()
-            ..shader = ui.Gradient.radial(.zero, width / 2, [
-              _white.withValues(alpha: alpha),
-              _white.withValues(alpha: 0),
-            ]),
-        )
-        ..restore();
+        ..scale(1, 0.34);
+      _glow(canvas, .zero, width / 2, _white, alpha: alpha);
+      canvas.restore();
     }
   }
 
@@ -175,17 +175,9 @@ class _SkyPainter({
       canvas
         ..save()
         ..translate(centre.dx, centre.dy)
-        ..scale(1, 0.12)
-        ..drawCircle(
-          .zero,
-          radius,
-          Paint()
-            ..shader = ui.Gradient.radial(.zero, radius, [
-              _white.withValues(alpha: isDark ? 0.07 : 0.55),
-              _white.withValues(alpha: 0),
-            ]),
-        )
-        ..restore();
+        ..scale(1, 0.12);
+      _glow(canvas, .zero, radius, _white, alpha: isDark ? 0.07 : 0.55);
+      canvas.restore();
     }
   }
 

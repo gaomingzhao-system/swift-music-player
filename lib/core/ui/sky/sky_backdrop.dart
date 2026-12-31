@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Easing, Theme;
 import 'package:tempo_weather_app/app/theme/motion.dart';
 import 'package:tempo_weather_app/app/theme/sky_palette.dart';
+import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_effects.dart';
 import 'package:tempo_weather_app/core/wmo/sky_mood.dart';
 
@@ -26,8 +27,8 @@ class const SkyBackdrop({
       builder: (context, palette, child) => Sky(
         palette: palette,
         child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
+          decoration: GradientDecoration(
+            LinearGradient(
               begin: .topCenter,
               end: .bottomCenter,
               colors: [palette.zenith, palette.horizon],

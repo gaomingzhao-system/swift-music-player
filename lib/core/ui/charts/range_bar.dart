@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:tempo_weather_app/core/ui/charts/heat_ramp.dart';
+import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
 
 /// A day's temperature span, placed on the span of the whole forecast.
 ///
@@ -74,11 +75,10 @@ class _RangeBarPainter({
       (left, right) = (middle - bar.thickness / 2, middle + bar.thickness / 2);
     }
     final fill = Rect.fromLTRB(left, top, right, top + bar.thickness);
-    canvas.drawRRect(
+    canvas.fillRRect(
       .fromRectAndRadius(fill, radius),
-      Paint()
-        ..shader = LinearGradient(colors: HeatRamp.between(bar.low, bar.high))
-            .createShader(fill),
+      LinearGradient(colors: HeatRamp.between(bar.low, bar.high))
+          .createShader(fill),
     );
 
     if (bar.marker case final marker?) {

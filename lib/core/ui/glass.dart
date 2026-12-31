@@ -16,18 +16,32 @@ class const Glass({
     final colors = TempoColors.of(context);
     final isOpaque = MediaQuery.highContrastOf(context);
     final surface = Theme.of(context).colorScheme.surface;
-    return ClipRSuperellipse(
-      borderRadius: borderRadius,
-      child: BackdropFilter(
-        enabled: !isOpaque,
-        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-        child: Material(
-          color: isOpaque ? surface : surface.withValues(alpha: 0.55),
-          shape: RoundedSuperellipseBorder(
-            borderRadius: borderRadius,
-            side: BorderSide(color: colors.cardBorder),
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: RoundedSuperellipseBorder(borderRadius: borderRadius),
+        // Sets the bar apart from cards that are as light as the bar itself.
+        shadows: const [
+          BoxShadow(
+            color: Color(0x40000000),
+            blurRadius: 18,
+            offset: .new(0, 3),
+            blurStyle: .outer,
           ),
-          child: child,
+        ],
+      ),
+      child: ClipRSuperellipse(
+        borderRadius: borderRadius,
+        child: BackdropFilter(
+          enabled: !isOpaque,
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          child: Material(
+            color: isOpaque ? surface : surface.withValues(alpha: 0.55),
+            shape: RoundedSuperellipseBorder(
+              borderRadius: borderRadius,
+              side: BorderSide(color: colors.cardBorder),
+            ),
+            child: child,
+          ),
         ),
       ),
     );

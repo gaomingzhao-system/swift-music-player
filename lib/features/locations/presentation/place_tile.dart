@@ -5,6 +5,7 @@ import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/formatting/weather_format.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/glyph/condition_icon.dart';
+import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/presentation/device_location_notifier.dart';
 import 'package:tempo_weather_app/features/locations/presentation/location_problem_text.dart';
@@ -67,8 +68,8 @@ class const PlaceTile({
         clipBehavior: .antiAlias,
         child: Ink(
           decoration: hasSky
-              ? BoxDecoration(
-                  gradient: LinearGradient(
+              ? GradientDecoration(
+                  LinearGradient(
                     begin: .topLeft,
                     end: .bottomRight,
                     colors: [palette.zenith, palette.horizon],
