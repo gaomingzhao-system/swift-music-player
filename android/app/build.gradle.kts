@@ -52,8 +52,7 @@ flutter {
 }
 
 dependencies {
-    // The version flutter_carplay is compiled against.
-    implementation("androidx.car.app:app:1.7.0")
+    implementation("androidx.car.app:app:1.8.0")
     implementation("androidx.glance:glance-appwidget:1.2.0")
 
     testImplementation("junit:junit:4.13.2")
