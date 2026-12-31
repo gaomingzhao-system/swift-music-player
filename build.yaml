@@ -1,0 +1,24 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          # Dart 3 patterns replace the generated `when` and `map` methods.
+          map: false
+          when: false
+      json_serializable:
+        options:
+          field_rename: snake
+          explicit_to_json: true
+          checked: true
+      go_router_builder:
+        options:
+          # A route that can never match is a bug, not a warning.
+          duplicate_route_paths: error
+      source_gen:combining_builder:
+        options:
+          # Lints off, compile errors still reported by `dart analyze`.
+          ignore_for_file:
+            - type=lint
+          preamble: |
+            // coverage:ignore-file

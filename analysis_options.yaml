@@ -1,0 +1,20 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - .agents/**
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
+    - lib/l10n/app_localizations*.dart
+    - "**/*.freezed.dart"
+    - "**/*.g.dart"
+
+linter:
+  rules:
+    # Tempo is an application, not a published package: comments explain intent
+    # where it is not obvious instead of restating every public member.
+    public_member_api_docs: false
