@@ -1,0 +1,101 @@
+package com.example.tempoweather.widget
+
+import com.example.tempoweather.widget.WeatherSnapshot.AirQuality
+import com.example.tempoweather.widget.WeatherSnapshot.Hour
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+/** The JSON is the one the Dart tests check their side of the contract with. */
+class WeatherSnapshotTest {
+    private val snapshot =
+        checkNotNull(
+            WeatherSnapshot.parse(File("../../test/fixtures/widget_snapshot.json").readText()),
+        )
+    private val hours = snapshot.hours
+
+    @Test
+    fun `reads what the app writes`() {
+        assertEquals("geo-1850147", snapshot.placeId)
+        assertEquals("Tokyo", snapshot.city)
+        assertEquals("tempoweather://app/weather/geo-1850147", snapshot.link)
+        assertEquals("Updated 9:50\u202fAM", snapshot.updatedLabel)
+        assertEquals(AirQuality(index = 97, label = "Moderate"), snapshot.airQuality)
+        assertEquals(48, hours.size)
+        assertEquals(
+            Hour(
+                time = 1_798_678_200_000,
+                label = "Now",
+                temperature = "5°",
+                highLow = "H:9° L:2°",
+                conditionCode = 0,
+                condition = "Sunny",
+                isDay = true,
+                precipitationProbability = 0,
+                precipitationNext3h = 0,
+                spoken = "Tokyo, Sunny, 5°, Feels like 2°, High 9°, low 2°, " +
+                    "0% chance of precipitation",
+            ),
+            hours.first(),
+        )
+    }
+
+    @Test
+    fun `starts with the reported weather`() {
+        val updatedAt = hours[0].time
+
+        assertEquals(hours.subList(0, 6), snapshot.hoursFrom(updatedAt).take(6))
+        assertEquals(hours[1].time, snapshot.nextChange(updatedAt))
+    }
+
+    @Test
+    fun `moves on when the next hour begins`() {
+        val nextHour = hours[1].time
+
+        assertEquals(hours[0], snapshot.hoursFrom(nextHour - 1).first())
+        assertEquals(hours.subList(1, 7), snapshot.hoursFrom(nextHour).take(6))
+        assertEquals(hours[2].time, snapshot.nextChange(nextHour))
+    }
+
+    @Test
+    fun `runs out one hour after the last hour has begun`() {
+        val last = hours.last()
+        val end = last.time + 3_600_000
+
+        assertEquals(listOf(last), snapshot.hoursFrom(end - 1))
+        assertEquals(end, snapshot.nextChange(end - 1))
+        assertEquals(emptyList<Hour>(), snapshot.hoursFrom(end))
+        assertNull(snapshot.nextChange(end))
+    }
+
+    @Test
+    fun `starts with the first hour if the clock is behind`() {
+        assertEquals(hours, snapshot.hoursFrom(hours[0].time - 1))
+    }
+
+    @Test
+    fun `reads missing values as null`() {
+        val hour = """{"time": 0, "label": "", "temperature": "", "highLow": null,
+            "conditionCode": 0, "condition": "", "isDay": true, "precipitationProbability": null,
+            "precipitationNext3h": null, "spoken": ""}"""
+        val sparse = checkNotNull(
+            WeatherSnapshot.parse(
+                """{"placeId": "", "city": "", "link": "", "updatedLabel": "", "airQuality": null,
+                    "hours": [$hour]}""",
+            ),
+        )
+
+        assertNull(sparse.airQuality)
+        assertNull(sparse.hours.single().highLow)
+        assertNull(sparse.hours.single().precipitationProbability)
+        assertNull(sparse.hours.single().precipitationNext3h)
+    }
+
+    @Test
+    fun `is null without a forecast it can read`() {
+        assertNull(WeatherSnapshot.parse(null))
+        assertNull(WeatherSnapshot.parse("no JSON"))
+        assertNull(WeatherSnapshot.parse("""{"city": "Tokyo"}"""))
+    }
+}

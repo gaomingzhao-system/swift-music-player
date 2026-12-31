@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The surface colour of the palette the app takes from the system. -->
+    <color name="window_background">@android:color/system_surface_light</color>
+    <bool name="window_has_dark_icons">true</bool>
+</resources>

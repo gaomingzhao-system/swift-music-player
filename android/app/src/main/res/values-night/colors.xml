@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="weather_sun">#FFC55C</color>
+    <color name="weather_moon">#D6DCF7</color>
+    <color name="weather_cloud">#D5DEEA</color>
+    <color name="weather_cloud_shade">#9AA9BD</color>
+    <color name="weather_rain">#6DB4FF</color>
+    <color name="weather_snow">#BFE3FF</color>
+    <color name="weather_bolt">#FFC94D</color>
+    <color name="weather_mist">#A9B6C8</color>
+</resources>
