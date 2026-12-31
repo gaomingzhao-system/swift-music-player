@@ -95,7 +95,7 @@ void main() {
         ),
         CarRow(
           title: 'Wind and visibility',
-          detail: 'Gusts 21 km/h · Visibility 45 km',
+          detail: 'Gusts 21\u00a0km/h · Visibility 45\u00a0km',
           image: 'assets/car/wind.png',
           opensPlaceId: 'geo-1850147',
         ),
@@ -144,7 +144,7 @@ void main() {
 
     for (final (danger, report) in [
       (
-        'Strong gusts · Gusts 75 km/h',
+        'Strong gusts · Gusts 75\u00a0km/h',
         _tokyoWith(current: (current) => current.copyWith(windGusts: 75)),
       ),
       (
@@ -242,7 +242,7 @@ void main() {
         title: 'Chance of precipitation',
         detail: '0% in the next 3 hours',
       ),
-      CarRow(title: 'Gusts', detail: '21 km/h'),
+      CarRow(title: 'Gusts', detail: '21\u00a0km/h'),
       CarRow(title: 'Air quality', detail: '97 · Moderate'),
     ]);
   });

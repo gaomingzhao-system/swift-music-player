@@ -144,7 +144,7 @@ void main() {
         (hour) => hour.copyWith(condition: .freezingRain),
       ),
       (
-        'Gusts reach 75 km/h around 14:00.',
+        'Gusts reach 75\u00a0km/h around 14:00.',
         (hour) => hour.copyWith(windGusts: 75),
       ),
       (

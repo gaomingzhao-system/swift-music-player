@@ -51,7 +51,7 @@ class const PollutantsCard({
     return _Row(
       title: l10n.pollutantName(pollutant.name),
       formula: pollutant.formula,
-      value: '${format.concentration(concentration)} µg/m³',
+      value: '${format.concentration(concentration)}\u00a0µg/m³',
       level: level == null ? null : l10n.aqiEuropeanLevel(level.name),
       color: level == null ? null : AirQualityScale.european.colorOf(level),
     );

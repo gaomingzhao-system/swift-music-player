@@ -37,29 +37,29 @@ void main() {
   test('wind', () {
     String wind(WindSpeedUnit unit, double kmh) =>
         _format(units: UnitSet(windSpeed: unit)).windSpeed(kmh).text;
-    expect(wind(.kmh, 36.4), '36 km/h');
-    expect(wind(.mph, 100), '62 mph');
-    expect(wind(.kn, 100), '54 kn');
-    expect(wind(.ms, 9), '2.5 m/s');
-    expect(wind(.ms, 35.9), '10 m/s', reason: 'never 10.0');
-    expect(wind(.ms, 72), '20 m/s');
+    expect(wind(.kmh, 36.4), '36\u00a0km/h');
+    expect(wind(.mph, 100), '62\u00a0mph');
+    expect(wind(.kn, 100), '54\u00a0kn');
+    expect(wind(.ms, 9), '2.5\u00a0m/s');
+    expect(wind(.ms, 35.9), '10\u00a0m/s', reason: 'never 10.0');
+    expect(wind(.ms, 72), '20\u00a0m/s');
   });
 
   test('precipitation and snow', () {
-    expect(metric.precipitation(0).text, '0.0 mm');
-    expect(metric.precipitation(6.44).text, '6.4 mm');
-    expect(metric.precipitation(9.97).text, '10 mm');
-    expect(imperial.precipitation(6.4).text, '0.25 in');
-    expect(metric.snowfall(3.21).text, '3.2 cm');
-    expect(imperial.snowfall(25.4).text, '10 in');
+    expect(metric.precipitation(0).text, '0.0\u00a0mm');
+    expect(metric.precipitation(6.44).text, '6.4\u00a0mm');
+    expect(metric.precipitation(9.97).text, '10\u00a0mm');
+    expect(imperial.precipitation(6.4).text, '0.25\u00a0in');
+    expect(metric.snowfall(3.21).text, '3.2\u00a0cm');
+    expect(imperial.snowfall(25.4).text, '10\u00a0in');
   });
 
   test('pressure, visibility and percentages', () {
-    expect(metric.pressure(1019.5).text, '1020 hPa');
-    expect(imperial.pressure(1013.25).text, '29.92 inHg');
-    expect(metric.distance(400).text, '0.4 km');
-    expect(metric.distance(44720).text, '45 km');
-    expect(imperial.distance(16093.44).text, '10 mi');
+    expect(metric.pressure(1019.5).text, '1020\u00a0hPa');
+    expect(imperial.pressure(1013.25).text, '29.92\u00a0inHg');
+    expect(metric.distance(400).text, '0.4\u00a0km');
+    expect(metric.distance(44720).text, '45\u00a0km');
+    expect(imperial.distance(16093.44).text, '10\u00a0mi');
     expect(metric.percent(61.7), '62%');
   });
 

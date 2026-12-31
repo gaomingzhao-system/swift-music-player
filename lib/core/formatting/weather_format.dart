@@ -7,7 +7,8 @@ import 'package:tempo_weather_app/l10n/app_localizations.dart';
 typedef Quantity = ({String value, String unit});
 
 extension QuantityX on Quantity {
-  String get text => unit.isEmpty ? value : '$value $unit';
+  /// Both in one piece that is never broken into two lines.
+  String get text => unit.isEmpty ? value : '$value\u00a0$unit';
 }
 
 /// Turns metric values and wall clock times into what the user reads.

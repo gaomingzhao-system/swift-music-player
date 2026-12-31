@@ -34,7 +34,7 @@ const _place = CarPage(
   sections: [
     CarSection(
       title: '',
-      rows: [CarRow(title: 'Gusts', detail: '21 km/h')],
+      rows: [CarRow(title: 'Gusts', detail: '21\u00a0km/h')],
     ),
   ],
 );

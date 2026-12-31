@@ -165,7 +165,7 @@
 
   "settingsUnits": "単位",
   "settingsUnitSystem": "単位系",
-  "unitSystem": "{system, select, metric{メートル法} imperial{ヤード・ポンド法} custom{カスタム} other{}}",
+  "unitSystem": "{system, select, metric{メートル法} imperial{米国式} custom{カスタム} other{}}",
   "settingsWindSpeed": "風速",
   "settingsAppearance": "外観",
   "settingsTheme": "テーマ",

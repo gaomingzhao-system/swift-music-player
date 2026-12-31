@@ -715,7 +715,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String unitSystem(String system) {
     String _temp0 = intl.Intl.selectLogic(system, {
       'metric': 'メートル法',
-      'imperial': 'ヤード・ポンド法',
+      'imperial': '米国式',
       'custom': 'カスタム',
       'other': '',
     });
