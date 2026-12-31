@@ -5,7 +5,6 @@ import 'package:tempo_weather_app/core/network/result.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
-import 'package:tempo_weather_app/features/weather/presentation/dashboard/daily_card.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashboard_skeleton.dart';
 
 import '../support/fakes.dart';
@@ -144,10 +143,8 @@ void main() {
       size: TestApp.tablet,
       places: _onlyTokyo,
     );
-    // 1 January 2027 is a Friday. There is another one next week.
-    final friday = find
-        .descendant(of: find.byType(DailyCard), matching: find.text('Fri'))
-        .first;
+    // The one after it is called Fri 8.
+    final friday = find.text('Fri 1');
     expect(find.text('Moon phase'), findsNothing);
     await tester.tap(friday);
     await app.settle();

@@ -172,8 +172,22 @@ class const _Overview({
     );
     final chance = day.precipitationProbability ?? 0;
 
-    final name = Text(
-      format.weekday(day.date, now: now),
+    final name = Text.rich(
+      TextSpan(
+        text: format.weekday(day.date, now: now),
+        children: [
+          // Sixteen days hold every weekday at least twice.
+          if (!day.isSameDay(now))
+            TextSpan(
+              text: ' ${day.date.day}',
+              style: TextStyle(
+                color: colors.inkSecondary,
+                fontWeight: .w500,
+                fontFeatures: const [.tabularFigures()],
+              ),
+            ),
+        ],
+      ),
       maxLines: 1,
       style: text.bodyLarge?.copyWith(color: colors.ink, fontWeight: .w600),
     );
@@ -259,7 +273,7 @@ class const _Overview({
         }
         return Row(
           children: [
-            SizedBox(width: 54 * scale, child: name),
+            SizedBox(width: 62 * scale, child: name),
             ...weather,
             SizedBox(width: 40 * scale, child: low),
             barBetween,
