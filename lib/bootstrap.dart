@@ -6,7 +6,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:tempo_weather_app/app/app.dart';
+import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/core/network/retry_policy.dart';
+import 'package:tempo_weather_app/core/platform/macos_bridge.dart';
+import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/features/air_quality/data/open_meteo_air_quality_repository.dart';
 import 'package:tempo_weather_app/features/locations/data/places_document.dart';
@@ -15,6 +18,7 @@ import 'package:tempo_weather_app/features/locations/presentation/saved_places_n
 import 'package:tempo_weather_app/features/settings/data/settings_document.dart';
 import 'package:tempo_weather_app/features/settings/presentation/settings_notifier.dart';
 import 'package:tempo_weather_app/features/weather/data/open_meteo_weather_repository.dart';
+import 'package:tempo_weather_app/features/widgets/weather_widget_sync.dart';
 
 /// Reads what is on disk and starts the app.
 ///
@@ -43,19 +47,32 @@ Future<void> bootstrap() async {
     ).wait;
   }
 
-  runApp(
-    ProviderScope(
-      retry: retryPolicy,
-      overrides: [
-        initialSettingsProvider.overrideWithValue(
-          settings ??
-              .forRegion(PlatformDispatcher.instance.locale.countryCode),
-        ),
-        initialPlacesProvider.overrideWithValue(places ?? const SavedPlaces()),
-        // Holds the forecasts that were just read.
-        jsonCacheProvider.overrideWithValue(storage.read(jsonCacheProvider)),
-      ],
-      child: const TempoApp(),
-    ),
+  final container = ProviderContainer(
+    retry: retryPolicy,
+    overrides: [
+      initialSettingsProvider.overrideWithValue(
+        settings ?? .forRegion(PlatformDispatcher.instance.locale.countryCode),
+      ),
+      initialPlacesProvider.overrideWithValue(places ?? const SavedPlaces()),
+      // Holds the forecasts that were just read.
+      jsonCacheProvider.overrideWithValue(storage.read(jsonCacheProvider)),
+    ],
   );
+  _startServices(container);
+  runApp(
+    UncontrolledProviderScope(container: container, child: const TempoApp()),
+  );
+}
+
+/// Starts what runs without a window: a phone in a pocket still has to serve
+/// the widgets on its home screen.
+void _startServices(ProviderContainer container) {
+  if (isWidgetSupported) container.listen(weatherWidgetSyncProvider, (_, _) {});
+  if (defaultTargetPlatform == .macOS) {
+    unawaited(
+      const MacosBridge().listenToLinks(
+        (link) => container.read(routerProvider).go(link.path),
+      ),
+    );
+  }
 }

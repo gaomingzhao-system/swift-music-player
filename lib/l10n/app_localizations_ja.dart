@@ -136,6 +136,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get conditionMostlyClearNight => '晴れ';
 
   @override
+  String updatedAt(String time) {
+    return '$time更新';
+  }
+
+  @override
   String get updatedJustNow => 'たった今更新';
 
   @override

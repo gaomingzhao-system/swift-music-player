@@ -136,6 +136,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get conditionMostlyClearNight => 'Mostly clear';
 
   @override
+  String updatedAt(String time) {
+    return 'Updated $time';
+  }
+
+  @override
   String get updatedJustNow => 'Updated just now';
 
   @override

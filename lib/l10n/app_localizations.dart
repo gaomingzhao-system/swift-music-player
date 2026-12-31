@@ -263,6 +263,12 @@ abstract class AppLocalizations {
   /// **'Mostly clear'**
   String get conditionMostlyClearNight;
 
+  /// On widgets, which cannot count the minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String updatedAt(String time);
+
   /// No description provided for @updatedJustNow.
   ///
   /// In en, this message translates to:
