@@ -73,7 +73,7 @@ void _startServices(ProviderContainer container) {
   if (defaultTargetPlatform == .macOS) {
     unawaited(
       const MacosBridge().listenToLinks(
-        (link) => container.read(routerProvider).go(link.path),
+        (link) => container.read(routerProvider).go('$link'),
       ),
     );
   }

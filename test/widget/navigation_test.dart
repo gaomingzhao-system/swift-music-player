@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show EditableText, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/locations/presentation/places_page.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
@@ -36,6 +37,12 @@ void main() {
       (
         'is another place if the one in the link is gone',
         'tempoweather://app/weather/geo-1',
+        _both,
+        '/weather/${tromso.id}',
+      ),
+      (
+        'is the selected place if the link names none',
+        'tempoweather://app',
         _both,
         '/weather/${tromso.id}',
       ),
@@ -84,6 +91,20 @@ void main() {
       tromso,
       reason: 'The next start shows the same place.',
     );
+    await app.close();
+  });
+
+  testWidgets('a link opens a place on macOS, where the app passes it on', (
+    tester,
+  ) async {
+    final app = await TestApp.pump(tester, platform: .macOS);
+    final router = app.scope.read(routerProvider)
+      ..go('tempoweather://app/weather/${tromso.id}/wind');
+    await app.settle();
+    expect(app.location, '/weather/${tromso.id}/wind');
+    router.go('tempoweather://app');
+    await app.settle();
+    expect(app.location, '/weather/${tromso.id}');
     await app.close();
   });
 
