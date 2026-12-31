@@ -4,13 +4,17 @@ import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/app/app.dart';
+import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_repository.dart';
 import 'package:tempo_weather_app/features/locations/domain/device_locator.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/domain/place_namer.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/settings/domain/app_settings.dart';
+import 'package:tempo_weather_app/features/settings/presentation/locale_provider.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_repository.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashboard.dart';
+import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 import 'fakes.dart';
 import 'fixtures.dart';
@@ -33,22 +37,27 @@ final class TestApp._(
     PlaceName? deviceName,
     List<Place> found = const [],
     String? location,
+    double textScale = 1,
+    FakeAccessibilityFeatures? accessibility,
+    bool settle = true,
   }) async {
     debugDefaultTargetPlatformOverride = platform;
     tester.view
       ..physicalSize = size
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    if (accessibility != null) {
+      tester.platformDispatcher.accessibilityFeaturesTestValue = accessibility;
+    }
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
     // Plugins are not there to answer.
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('io.flutter.plugins/dynamic_color'),
       (_) async => null,
     );
     if (location != null) {
-      tester.binding.platformDispatcher.defaultRouteNameTestValue = location;
-      addTearDown(
-        tester.binding.platformDispatcher.clearDefaultRouteNameTestValue,
-      );
+      tester.platformDispatcher.defaultRouteNameTestValue = location;
     }
     final scope = testScope(
       places: places,
@@ -63,13 +72,39 @@ final class TestApp._(
       UncontrolledProviderScope(container: scope, child: const TempoApp()),
     );
     final app = TestApp._(tester, scope);
-    await app.settle();
+    if (settle) await app.settle();
     return app;
   }
 
   static const phone = Size(390, 844);
   static const tablet = Size(820, 1180);
   static const desktop = Size(1440, 900);
+
+  AppLocalizations get l10n => scope.read(appLocalizationsProvider);
+
+  /// The address of the page on top.
+  String get location => scope.read(routerProvider).state.uri.toString();
+
+  /// The forecast for [place]. On phones, its neighbours are built as well, but
+  /// only found with `skipOffstage: false`.
+  Finder dashboard(Place place, {bool skipOffstage = true}) =>
+      find.byWidgetPredicate(
+        (widget) => widget is Dashboard && widget.place.id == place.id,
+        skipOffstage: skipOffstage,
+      );
+
+  /// [finder] within the forecast for [place].
+  Finder on(Place place, Finder finder) => find.descendant(
+    of: dashboard(place, skipOffstage: finder.skipOffstage),
+    matching: finder,
+    skipOffstage: finder.skipOffstage,
+  );
+
+  /// Changes the size of the window, like dragging its corner does.
+  Future<void> resize(Size size) async {
+    tester.view.physicalSize = size;
+    await settle();
+  }
 
   /// Waits until the transitions are over.
   ///

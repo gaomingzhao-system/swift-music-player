@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tempo_weather_app/app/router/close_on_escape.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
@@ -20,38 +21,40 @@ class const SheetScaffold({
     return ScaffoldMessenger(
       child: Scaffold(
         backgroundColor: theme.colorScheme.surfaceContainerLow,
-        body: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            Padding(
-              padding: const .fromSTEB(20, 14, 8, 6),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      headingLevel: 1,
-                      namesRoute: true,
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: .ellipsis,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: .w700,
+        body: CloseOnEscape(
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              Padding(
+                padding: const .fromSTEB(20, 14, 8, 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        headingLevel: 1,
+                        namesRoute: true,
+                        child: Text(
+                          title,
+                          maxLines: 1,
+                          overflow: .ellipsis,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: .w700,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  ...actions,
-                  IconButton(
-                    onPressed: context.close,
-                    tooltip: AppLocalizations.of(context).actionClose,
-                    icon: Icon(AppIcons.close, size: 20),
-                  ),
-                ],
+                    ...actions,
+                    IconButton(
+                      onPressed: context.close,
+                      tooltip: AppLocalizations.of(context).actionClose,
+                      icon: Icon(AppIcons.close, size: 20),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            Expanded(child: body),
-          ],
+              Expanded(child: body),
+            ],
+          ),
         ),
       ),
     );

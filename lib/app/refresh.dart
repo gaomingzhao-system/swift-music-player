@@ -8,13 +8,13 @@ import 'package:tempo_weather_app/features/locations/presentation/saved_places_n
 import 'package:tempo_weather_app/features/weather/presentation/weather_refresher.dart';
 
 extension RefreshWeather on WidgetRef {
-  /// Requests new data for the selected place and waits until it is there.
+  /// Requests new data for everything on the screen and waits until it is
+  /// there.
   Future<void> refreshWeather() =>
-      read(weatherRefresherProvider)
-          .refresh([?read(savedPlacesProvider).selected]);
+      read(weatherRefresherProvider).refresh(read(savedPlacesProvider).all);
 }
 
-/// Keeps the forecast on screen up to date while the app is open, and looks
+/// Keeps what is on the screen up to date while the app is open, and looks
 /// where the device is whenever the user comes back.
 class const AutoRefresh({required final Widget child, super.key})
     extends ConsumerStatefulWidget {
@@ -52,9 +52,9 @@ class _AutoRefreshState extends ConsumerState<AutoRefresh> {
   @override
   Widget build(BuildContext context) {
     ref.listen(currentMinuteProvider, (_, now) {
-      ref.read(weatherRefresherProvider).refreshOld([
-        ?ref.read(savedPlacesProvider).selected,
-      ], now: now);
+      ref
+          .read(weatherRefresherProvider)
+          .refreshOld(ref.read(savedPlacesProvider).all, now: now);
     });
     return widget.child;
   }

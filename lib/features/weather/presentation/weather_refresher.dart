@@ -9,6 +9,9 @@ import 'package:tempo_weather_app/features/weather/presentation/weather_notifier
 part 'weather_refresher.g.dart';
 
 /// Gets new data for places, on the screen of the phone and of a car alike.
+///
+/// Data that nothing shows at the moment is left alone. It is looked after
+/// once it appears.
 final class WeatherRefresher(final Ref _ref) {
   /// The pause after a refresh that failed.
   static const _patience = Duration(minutes: 5);
@@ -19,8 +22,10 @@ final class WeatherRefresher(final Ref _ref) {
   /// Requests new data for [places] and waits until it is there.
   Future<void> refresh(Iterable<Place> places) => [
     for (final place in places) ...[
-      _ref.read(weatherProvider(place).notifier).refresh(),
-      _ref.read(airQualityProvider(place).notifier).refresh(),
+      if (_ref.read(weatherProvider(place).exists))
+        _ref.read(weatherProvider(place).notifier).refresh(),
+      if (_ref.read(airQualityProvider(place).exists))
+        _ref.read(airQualityProvider(place).notifier).refresh(),
     ],
   ].wait;
 
@@ -30,7 +35,9 @@ final class WeatherRefresher(final Ref _ref) {
     final maxAge = _ref.read(settingsProvider).refreshInterval.duration;
     if (maxAge == null) return;
     final old = places.where((place) {
-      final fetchedAt = _ref.read(weatherProvider(place)).value?.fetchedAt;
+      final weather = weatherProvider(place);
+      if (!_ref.read(weather.exists)) return false;
+      final fetchedAt = _ref.read(weather).value?.fetchedAt;
       if (fetchedAt == null || now.difference(fetchedAt) < maxAge) return false;
       final last = _attempts[place.id];
       return last == null || now.difference(last) >= _patience;

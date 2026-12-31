@@ -46,6 +46,8 @@ class _RangeBarPainter({
 }) extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
+    // Large text may leave no room between the two temperatures.
+    if (size.width < bar.thickness * 2) return;
     if (direction == .rtl) {
       canvas
         ..translate(size.width, 0)

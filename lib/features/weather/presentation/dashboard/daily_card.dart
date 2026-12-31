@@ -195,37 +195,29 @@ class const _Overview({
               ),
       ),
     ];
-    final range = [
-      SizedBox(
-        width: 40 * scale,
-        child: Text(
-          format.temperature(day.low),
-          textAlign: .end,
-          style: number?.copyWith(color: colors.inkSecondary),
-        ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: RangeBar(
-          low: day.low,
-          high: day.high,
-          scaleLow: scaleLow,
-          scaleHigh: scaleHigh,
-          marker: current?.temperature,
-          track: colors.track,
-          markerRing: Theme.of(context).colorScheme.surface,
-          markerFill: colors.ink,
-        ),
-      ),
-      SizedBox(
-        width: 44 * scale,
-        child: Text(
-          format.temperature(day.high),
-          textAlign: .end,
-          style: number,
-        ),
-      ),
-    ];
+    final low = Text(
+      format.temperature(day.low),
+      textAlign: .end,
+      style: number?.copyWith(color: colors.inkSecondary),
+    );
+    final high = Text(
+      format.temperature(day.high),
+      textAlign: .end,
+      style: number,
+    );
+    final bar = RangeBar(
+      low: day.low,
+      high: day.high,
+      scaleLow: scaleLow,
+      scaleHigh: scaleHigh,
+      marker: current?.temperature,
+      track: colors.track,
+      markerRing: Theme.of(context).colorScheme.surface,
+      markerFill: colors.ink,
+    );
+    final barBetween = Expanded(
+      child: Padding(padding: const .symmetric(horizontal: 10), child: bar),
+    );
     final chevron = Padding(
       padding: const .only(left: 6),
       child: RotationTransition(
@@ -236,18 +228,32 @@ class const _Overview({
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Large text needs a second line.
-        if (constraints.maxWidth / scale < 260) {
+        // Large text needs a second line, or even a third one.
+        final room = constraints.maxWidth / scale;
+        if (room < 260) {
           return Column(
+            crossAxisAlignment: .stretch,
             children: [
               Row(
                 children: [
-                  Expanded(child: name),
-                  ...weather,
+                  Expanded(
+                    child: Wrap(
+                      alignment: .spaceBetween,
+                      crossAxisAlignment: .center,
+                      children: [
+                        name,
+                        Row(mainAxisSize: .min, children: weather),
+                      ],
+                    ),
+                  ),
                   chevron,
                 ],
               ),
-              Row(children: range),
+              if (room < 120) ...[
+                bar,
+                Wrap(alignment: .spaceBetween, children: [low, high]),
+              ] else
+                Row(children: [low, barBetween, high]),
             ],
           );
         }
@@ -255,7 +261,9 @@ class const _Overview({
           children: [
             SizedBox(width: 54 * scale, child: name),
             ...weather,
-            ...range,
+            SizedBox(width: 40 * scale, child: low),
+            barBetween,
+            SizedBox(width: 34 * scale, child: high),
             chevron,
           ],
         );

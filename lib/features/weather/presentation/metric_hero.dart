@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/motion.dart';
+import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/features/weather/domain/metric.dart';
 
 /// The part of a metric that flies from its tile to its page.
@@ -20,9 +21,13 @@ class const MetricHero({
       tag: (placeId, metric),
       // The page follows the finger when swiping back.
       transitionOnUserGestures: true,
-      child: Material(
-        type: .transparency,
-        child: FittedBox(alignment: alignment, child: child),
+      // On the way, it is above both pages and has to bring its own sky.
+      child: Sky(
+        palette: Sky.of(context),
+        child: Material(
+          type: .transparency,
+          child: FittedBox(alignment: alignment, child: child),
+        ),
       ),
     ),
   );

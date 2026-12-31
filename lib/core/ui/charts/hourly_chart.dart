@@ -282,11 +282,16 @@ class const _PanelView({
                           color: series.color,
                         ),
                       ),
-                    if (hasKey || hasTitle) Text(series.label, style: label),
-                    Text(switch (series.values.elementAtOrNull(picked)) {
-                      final now? => panel.format(now),
-                      null => '–',
-                    }, style: value),
+                    if (hasKey || hasTitle)
+                      Flexible(child: Text(series.label, style: label)),
+                    Flexible(
+                      child: Text(switch (series.values.elementAtOrNull(
+                        picked,
+                      )) {
+                        final now? => panel.format(now),
+                        null => '–',
+                      }, style: value),
+                    ),
                   ],
                 ),
             ],

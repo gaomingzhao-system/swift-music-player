@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tempo_weather_app/app/router/close_on_escape.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
@@ -47,32 +48,37 @@ class const MetricPage({
 
     final weather = ref.watch(weatherProvider(place));
     final mood = ref.watch(weatherNowProvider(place))?.mood;
-    return SkyBackdrop(
-      mood: mood ?? .partlyDay,
-      hasEffects: false,
-      child: SafeArea(
-        bottom: false,
-        child: Column(
-          crossAxisAlignment: .stretch,
-          children: [
-            _Bar(place: place, metric: metric),
-            Expanded(
-              child: switch (weather) {
-                AsyncValue(:final value?) => _Body(
-                  place: place,
-                  metric: metric,
-                  report: value.data,
-                ),
-                AsyncError(:final error) => _failure(
-                  context,
-                  ref,
-                  error,
-                  place,
-                ),
-                _ => const Center(child: CircularProgressIndicator.adaptive()),
-              },
-            ),
-          ],
+    return CloseOnEscape(
+      autofocus: true,
+      child: SkyBackdrop(
+        mood: mood ?? .partlyDay,
+        hasEffects: false,
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            children: [
+              _Bar(place: place, metric: metric),
+              Expanded(
+                child: switch (weather) {
+                  AsyncValue(:final value?) => _Body(
+                    place: place,
+                    metric: metric,
+                    report: value.data,
+                  ),
+                  AsyncError(:final error) => _failure(
+                    context,
+                    ref,
+                    error,
+                    place,
+                  ),
+                  _ => const Center(
+                    child: CircularProgressIndicator.adaptive(),
+                  ),
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
