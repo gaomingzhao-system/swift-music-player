@@ -26,8 +26,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1280, 720);
-  if (!window.Create(L"Tempo Weather App", origin, size)) {
+  // Wide enough for the sidebar and two columns. The window finds its place,
+  // or the one it had last time, before it is shown.
+  Win32Window::Size size(1280, 800);
+  if (!window.Create(L"Tempo", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

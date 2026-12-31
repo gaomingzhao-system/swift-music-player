@@ -8,7 +8,7 @@
 
 #include "win32_window.h"
 
-// A window that does nothing but host a Flutter view.
+// A window that hosts a Flutter view and remembers its place on the screen.
 class FlutterWindow : public Win32Window {
  public:
   // Creates a new FlutterWindow hosting a Flutter view running |project|.
@@ -23,6 +23,16 @@ class FlutterWindow : public Win32Window {
                          LPARAM const lparam) noexcept override;
 
  private:
+  // Moves the window to where it was when the app was last closed, or to the
+  // middle of the screen.
+  void RestorePlacement();
+
+  // Remembers where the window is.
+  void SavePlacement();
+
+  // How to show the window once Flutter has drawn something.
+  int show_command_ = SW_SHOWNORMAL;
+
   // The project to run.
   flutter::DartProject project_;
 
