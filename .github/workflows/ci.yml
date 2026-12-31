@@ -76,6 +76,12 @@ jobs:
       - name: Build for macOS
         run: flutter build macos --debug
 
+      - name: Test the logic of the widget
+        run: >
+          xcodebuild test -quiet
+          -workspace macos/Runner.xcworkspace -scheme Runner
+          -destination platform=macOS -derivedDataPath build/macos
+
       - name: Both apps contain their widgets
         run: |
           test -d build/ios/iphonesimulator/Runner.app/PlugIns/TempoWeatherWidget.appex
