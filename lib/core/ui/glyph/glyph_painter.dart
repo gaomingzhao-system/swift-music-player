@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/animation.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:tempo_weather_app/core/ui/glyph/glyph_palette.dart';
 
@@ -32,21 +32,22 @@ class const GlyphSpec({
 
 /// Draws a [GlyphSpec] in a 100 x 100 design space scaled to the canvas.
 ///
-/// The progress animation runs from 0 to 1 and loops seamlessly. Zero is the
-/// resting frame used wherever the glyph does not animate, so every part must
-/// be visible there.
+/// The clock counts seconds and moves the parts in a loop without a seam. Zero
+/// is the frame of a glyph that doesn't move, so every part must be visible
+/// there.
 class GlyphPainter({
   required final GlyphSpec spec,
   required final GlyphPalette palette,
-  final Animation<double>? _progress,
+  final ValueListenable<double>? _clock,
 }) extends CustomPainter {
-  this : super(repaint: _progress);
+  this : super(repaint: _clock);
 
   static const double _tau = 2 * math.pi;
+  static const _secondsPerLoop = 6;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final t = _progress?.value ?? 0;
+    final t = (_clock?.value ?? 0) / _secondsPerLoop % 1;
     final scale = size.shortestSide / 100;
     canvas
       ..save()
@@ -219,7 +220,7 @@ class GlyphPainter({
         _ => 2,
       };
       final phase = (t * cycles + index * 0.37) % 1;
-      final resting = _progress == null || t == 0;
+      final resting = t == 0;
       final fallen = resting ? (index.isEven ? 0.38 : 0.58) : phase;
       final alpha = resting
           ? 1.0
@@ -323,5 +324,5 @@ class GlyphPainter({
   bool shouldRepaint(GlyphPainter oldDelegate) =>
       oldDelegate.spec != spec ||
       oldDelegate.palette != palette ||
-      oldDelegate._progress != _progress;
+      oldDelegate._clock != _clock;
 }

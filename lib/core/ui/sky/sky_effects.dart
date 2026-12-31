@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/scheduler.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Theme;
 import 'package:tempo_weather_app/app/theme/motion.dart';
+import 'package:tempo_weather_app/core/ui/ambient_clock.dart';
 import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
 import 'package:tempo_weather_app/core/wmo/sky_mood.dart';
 
@@ -12,45 +13,21 @@ import 'package:tempo_weather_app/core/wmo/sky_mood.dart';
 ///
 /// Everything is faint and thins out towards the bottom, where the cards are.
 class const SkyEffects({required final SkyMood mood, super.key})
-    extends StatefulWidget {
-  @override
-  State<SkyEffects> createState() => _SkyEffectsState();
-}
-
-class _SkyEffectsState extends State<SkyEffects>
-    with SingleTickerProviderStateMixin {
-  final ValueNotifier<double> _seconds = .new(0);
-  late final Ticker _ticker = createTicker(
-    (elapsed) => _seconds.value =
-        elapsed.inMicroseconds / Duration.microsecondsPerSecond,
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final moves = !prefersReducedMotion(context);
-    if (moves == _ticker.isActive) return;
-    moves ? _ticker.start() : _ticker.stop();
-  }
-
-  @override
-  void dispose() {
-    _ticker.dispose();
-    _seconds.dispose();
-    super.dispose();
-  }
-
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: RepaintBoundary(
       child: CustomPaint(
         size: .infinite,
         painter: _SkyPainter(
-          mood: widget.mood,
+          mood: mood,
           isDark: Theme.brightnessOf(context) == .dark,
           // Rain that hangs in the air would look like scratches.
           hasFall: !prefersReducedMotion(context),
-          seconds: _seconds,
+          clock: AmbientClock.of(
+            context,
+            isFast: mood == .rain || mood == .storm,
+          ),
         ),
       ),
     ),
@@ -61,15 +38,15 @@ class _SkyPainter({
   required final SkyMood mood,
   required final bool isDark,
   required final bool hasFall,
-  required final ValueNotifier<double> _seconds,
+  required final ValueListenable<double> _clock,
 }) extends CustomPainter {
-  this : super(repaint: _seconds);
+  this : super(repaint: _clock);
 
   static const _white = Color(0xFFFFFFFF);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final t = _seconds.value;
+    final t = _clock.value;
     switch (mood) {
       case .clearDay:
         _sunlight(canvas, size, t, const Color(0xFFFFF3C4));
@@ -219,5 +196,6 @@ class _SkyPainter({
   bool shouldRepaint(_SkyPainter oldDelegate) =>
       mood != oldDelegate.mood ||
       isDark != oldDelegate.isDark ||
-      hasFall != oldDelegate.hasFall;
+      hasFall != oldDelegate.hasFall ||
+      _clock != oldDelegate._clock;
 }
