@@ -69,20 +69,43 @@ void main() {
       expect(ref.read(savedPlacesProvider).selected, tromso);
     });
 
-    test('take their forecasts with them, and can be brought back', () async {
+    test('come back with their forecasts', () async {
       const before = SavedPlaces(cities: [tokyo, tromso]);
       final ref = container(places: before);
       final cache = ref.read(jsonCacheProvider);
-      for (final place in before.cities) {
-        await cache.write('forecast/${place.id}', {}, captured);
-      }
-      final places = ref.read(savedPlacesProvider.notifier)..remove(tokyo.id);
-      await pumpEventQueue();
-      expect(cache.peek('forecast/${tokyo.id}'), isNull);
-      expect(cache.peek('forecast/${tromso.id}'), isNotNull);
-
-      places.restore(tokyo, before: before);
+      await cache.write('forecast/${tokyo.id}', {}, captured);
+      final places = ref.read(savedPlacesProvider.notifier)
+        ..remove(tokyo.id)
+        ..restore(tokyo, before: before);
       expect(ref.read(savedPlacesProvider), before);
+
+      await places.forgetRemoved(tokyo.id);
+      expect(cache.peek('forecast/${tokyo.id}'), isNotNull);
+    });
+
+    test('leave nothing behind once they are gone for good', () async {
+      final osaka = tokyo.copyWith(id: 'geo-1853909', name: 'Osaka');
+      final ref = container(
+        places: SavedPlaces(cities: [tokyo, tromso, osaka]),
+      );
+      final cache = ref.read(jsonCacheProvider);
+      for (final place in [tokyo, tromso, osaka]) {
+        await cache.write('forecast/${place.id}', {}, captured);
+        await cache.write('air_quality/${place.id}', {}, captured);
+      }
+      Set<String> stored() => {
+        for (final key in store.values.keys)
+          if (key.startsWith('cache/')) key.split('/').last,
+      };
+      final places = ref.read(savedPlacesProvider.notifier)
+        ..remove(tokyo.id)
+        ..remove(tromso.id);
+      await places.forgetRemoved(tokyo.id);
+      expect(stored(), {tromso.id, osaka.id});
+
+      // What the app does when it starts.
+      await places.forgetRemoved();
+      expect(stored(), {osaka.id});
     });
   });
 

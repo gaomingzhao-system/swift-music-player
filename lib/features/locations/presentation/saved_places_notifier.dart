@@ -34,13 +34,17 @@ class SavedPlacesNotifier extends _$SavedPlacesNotifier {
     select(all[(all.indexOf(selected) + offset) % all.length].id);
   }
 
-  /// Removes the place with [id] together with its stored forecasts.
-  void remove(String id) {
-    _store(state.without(id));
-    unawaited(
-      ref.read(jsonCacheProvider).removeWhere((key) => key.endsWith('/$id')),
-    );
-  }
+  /// Takes the place with [id] off the list. Its forecasts stay stored until
+  /// [forgetRemoved], in case somebody wants it back.
+  void remove(String id) => _store(state.without(id));
+
+  /// Deletes what is stored about places that are not on the list: about the
+  /// one with [id], or about all of them.
+  Future<void> forgetRemoved([String? id]) =>
+      ref.read(jsonCacheProvider).removeWhere((key) {
+        final owner = key.split('/').last;
+        return (id == null || owner == id) && state.byId(owner) == null;
+      });
 
   /// Brings back a [place] that was removed from the list [before].
   void restore(Place place, {required SavedPlaces before}) =>

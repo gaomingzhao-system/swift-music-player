@@ -95,7 +95,7 @@ final class SavedPlacesNotifierProvider
 }
 
 String _$savedPlacesNotifierHash() =>
-    r'17cfaabd772c8d7486787b95cf9570ea86be8eae';
+    r'd7453cc64099566d962f6f747009be26b7e8b03f';
 
 /// The places the user follows, stored whenever they change.
 

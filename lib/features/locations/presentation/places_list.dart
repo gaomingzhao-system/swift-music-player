@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
@@ -116,20 +118,20 @@ class const PlacesList({
     final notifier = ref.read(savedPlacesProvider.notifier);
     final before = ref.read(savedPlacesProvider);
     notifier.remove(place.id);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.placeDeleted(place.displayName(l10n))),
-          action: SnackBarAction(
-            label: l10n.actionUndo,
-            onPressed: () => notifier.restore(place, before: before),
-          ),
-          duration: const Duration(seconds: 6),
-          // With a screen reader it takes a while to get there.
-          persist: MediaQuery.accessibleNavigationOf(context),
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    final offer = messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.placeDeleted(place.displayName(l10n))),
+        action: SnackBarAction(
+          label: l10n.actionUndo,
+          onPressed: () => notifier.restore(place, before: before),
         ),
-      );
+        duration: const Duration(seconds: 6),
+        // With a screen reader it takes a while to get there.
+        persist: MediaQuery.accessibleNavigationOf(context),
+      ),
+    );
+    unawaited(offer.closed.then((_) => notifier.forgetRemoved(place.id)));
   }
 }
 

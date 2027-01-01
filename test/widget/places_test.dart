@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter/widgets.dart' show EditableText;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tempo_weather_app/core/storage/json_cache.dart';
 import 'package:tempo_weather_app/features/locations/data/geolocator_device_locator.dart';
 import 'package:tempo_weather_app/features/locations/domain/device_locator.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
@@ -53,16 +54,23 @@ void main() {
             accessibleNavigation: hasScreenReader,
           ),
         );
+        // What is stored about the place has to last as long as the offer.
+        final cache = app.scope.read(jsonCacheProvider);
+        await cache.write('forecast/${tromso.id}', {}, captured);
+        bool isStored() => cache.peek('forecast/${tromso.id}') != null;
+
         await tester.fling(_tile(tromso), const Offset(-300, 0), 1200);
         await app.settle();
         await app.settle();
         expect(find.text('Undo'), findsOneWidget);
+        expect(isStored(), isTrue);
         await tester.pump(const Duration(seconds: 10));
         await app.settle();
         expect(
           find.text('Undo'),
           hasScreenReader ? findsOneWidget : findsNothing,
         );
+        expect(isStored(), hasScreenReader);
         await app.close();
       }
     });

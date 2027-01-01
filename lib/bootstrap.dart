@@ -59,6 +59,10 @@ Future<void> bootstrap() async {
       jsonCacheProvider.overrideWithValue(storage.read(jsonCacheProvider)),
     ],
   );
+  if (places != null) {
+    // The app may have been closed before it came to that.
+    unawaited(container.read(savedPlacesProvider.notifier).forgetRemoved());
+  }
   _startServices(container);
   runApp(
     UncontrolledProviderScope(container: container, child: const TempoApp()),
