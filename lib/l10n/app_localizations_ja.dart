@@ -437,6 +437,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get snowfall => '降雪';
 
   @override
+  String get precipitationToday => '今日の合計';
+
+  @override
   String get precipitationDry24h => '今後24時間、降水の予想はありません';
 
   @override
@@ -503,7 +506,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get uvClearSky => '快晴の場合';
 
   @override
-  String get uvToday => '今日の最大';
+  String get uvHighest => '一日の最大';
 
   @override
   String get sunrise => '日の出';

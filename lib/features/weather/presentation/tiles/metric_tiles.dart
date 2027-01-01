@@ -230,6 +230,8 @@ class const _MetricTile({
         if (current.windGusts case final gusts?)
           '${l10n.gusts} ${format.windSpeed(gusts).text}',
       ].join(' · '),
+      // The bars and the caption look ahead, the amount does not.
+      .precipitation => l10n.precipitationToday,
       .uvIndex => _uvPeak,
       .humidity => switch (report.hourAt(now)?.dewPoint) {
         final dewPoint? => l10n.dewPointIs(format.temperature(dewPoint)),

@@ -598,6 +598,12 @@ abstract class AppLocalizations {
   /// **'Snowfall'**
   String get snowfall;
 
+  /// No description provided for @precipitationToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Total for today'**
+  String get precipitationToday;
+
   /// No description provided for @precipitationDry24h.
   ///
   /// In en, this message translates to:
@@ -658,11 +664,11 @@ abstract class AppLocalizations {
   /// **'With a clear sky'**
   String get uvClearSky;
 
-  /// No description provided for @uvToday.
+  /// No description provided for @uvHighest.
   ///
   /// In en, this message translates to:
-  /// **'Highest today'**
-  String get uvToday;
+  /// **'Highest of the day'**
+  String get uvHighest;
 
   /// No description provided for @sunrise.
   ///

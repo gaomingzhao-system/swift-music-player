@@ -226,7 +226,7 @@ class const MetricDetails({
         }),
       ],
       .uvIndex => [
-        ?fact(AppIcons.uv, l10n.uvToday, switch (day.uvIndex) {
+        ?fact(AppIcons.uv, l10n.uvHighest, switch (day.uvIndex) {
           final index? =>
             '${format.uvIndex(index)} · '
                 '${l10n.uvLevel(UvLevel.of(index).name)}',

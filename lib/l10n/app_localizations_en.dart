@@ -443,6 +443,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get snowfall => 'Snowfall';
 
   @override
+  String get precipitationToday => 'Total for today';
+
+  @override
   String get precipitationDry24h => 'None expected in the next 24 hours';
 
   @override
@@ -511,7 +514,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uvClearSky => 'With a clear sky';
 
   @override
-  String get uvToday => 'Highest today';
+  String get uvHighest => 'Highest of the day';
 
   @override
   String get sunrise => 'Sunrise';

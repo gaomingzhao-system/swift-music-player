@@ -95,6 +95,7 @@
   "rain": "雨",
   "showers": "にわか雨",
   "snowfall": "降雪",
+  "precipitationToday": "今日の合計",
   "precipitationDry24h": "今後24時間、降水の予想はありません",
   "precipitationStartsAt": "{time}ごろから",
   "precipitationPossibleFrom": "{time}ごろから可能性あり",
@@ -106,7 +107,7 @@
   "uvAdvice": "{level, select, low{安心して屋外で過ごせます。} moderate{日中は日陰を利用し、長袖シャツ、日焼け止め、帽子を活用しましょう。} high{日中は日陰を利用し、長袖シャツ、日焼け止め、帽子を活用しましょう。} veryHigh{日中の外出はできるだけ控えましょう。長袖シャツ、日焼け止め、帽子は必須です。} extreme{日中の外出はできるだけ控えましょう。長袖シャツ、日焼け止め、帽子は必須です。} other{}}",
   "uvPeak": "ピークは{time}ごろ、{value}",
   "uvClearSky": "快晴の場合",
-  "uvToday": "今日の最大",
+  "uvHighest": "一日の最大",
 
   "sunrise": "日の出",
   "sunset": "日の入り",
