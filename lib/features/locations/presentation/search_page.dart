@@ -276,7 +276,7 @@ class const _ResultRow({
       shape: RoundedSuperellipseBorder(borderRadius: .circular(14)),
       selected: isHighlighted,
       selectedTileColor: theme.colorScheme.secondaryContainer,
-      selectedColor: theme.colorScheme.onSecondaryContainer,
+      selectedColor: theme.colorScheme.onSurface,
       leading: place.isDeviceLocation ? Icon(AppIcons.device) : null,
       title: Text(place.displayName(l10n)),
       subtitle: place.context.isEmpty ? null : Text(place.context),
