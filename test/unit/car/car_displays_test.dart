@@ -216,6 +216,20 @@ void main() {
     });
   }
 
+  test('CarPlay: there is no A to Z index next to the sections', () async {
+    await connect(
+      TargetPlatform.iOS,
+      'com.oguzhnatly.flutter_carplay',
+      CarPlayDisplay.new,
+    );
+    await showOverview(_overview);
+    const section = ['rootTemplate', 'sections', 0];
+    expect(
+      argument('setRootTemplate', [...section, 'sectionIndexEnabled']),
+      isFalse,
+    );
+  });
+
   test('Android Auto: a car that was there first is noticed', () async {
     await connect(
       TargetPlatform.android,

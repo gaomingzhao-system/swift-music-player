@@ -28,6 +28,8 @@ final class CarPlayDisplay(final CarChannel _channel) implements CarDisplay {
       for (final section in page.sections)
         CPListSection(
           header: [section.title, ?section.note].join(' · '),
+          // The letters of an A to Z index, next to two sections.
+          sectionIndexEnabled: false,
           items: [for (final row in section.rows) _itemOf(row, onOpen)],
         ),
     ];

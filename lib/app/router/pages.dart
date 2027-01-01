@@ -117,8 +117,10 @@ class const ModalPage<T>({
 P _childOf<P extends Page<Object?>>(BuildContext context) =>
     ModalRoute.settingsOf(context)! as P;
 
-/// The sheet of an iPhone. The page below shrinks, like in every other app on a
-/// black ground, for which the status bar turns white.
+/// The sheet of an iPhone, in front of a page that shrinks on black.
+///
+/// The package already turns the status bar white for that, but leaves the
+/// black to the app.
 class _SheetRoute<T>({
   required super.settings,
   required super.scrollableBuilder,
