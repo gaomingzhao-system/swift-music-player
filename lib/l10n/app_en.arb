@@ -284,6 +284,7 @@
   "menuSearch": "Search…",
   "menuPreviousPlace": "Previous place",
   "menuNextPlace": "Next place",
+  "menuWindow": "Window",
 
   "insightRainStarts": "{kind, select, rain{Rain} snow{Snow} storm{Thunderstorms} ice{Freezing rain} other{Rain}} expected from around {time}.",
   "@insightRainStarts": {

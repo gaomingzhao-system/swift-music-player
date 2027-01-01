@@ -157,6 +157,26 @@ class const _MenuBar({
             ),
           ],
         ),
+        PlatformMenu(
+          label: l10n.menuWindow,
+          menus: [
+            PlatformMenuItemGroup(
+              members: [
+                // The app ends with its only window.
+                PlatformMenuItem(
+                  label: l10n.actionClose,
+                  shortcut: primaryShortcut(.keyW),
+                  onSelected: SystemNavigator.pop,
+                ),
+                const PlatformProvidedMenuItem(type: .minimizeWindow),
+                const PlatformProvidedMenuItem(type: .zoomWindow),
+              ],
+            ),
+            const PlatformMenuItemGroup(
+              members: [PlatformProvidedMenuItem(type: .arrangeWindowsInFront)],
+            ),
+          ],
+        ),
       ],
       child: child,
     );

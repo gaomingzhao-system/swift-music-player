@@ -1180,6 +1180,12 @@ abstract class AppLocalizations {
   /// **'Next place'**
   String get menuNextPlace;
 
+  /// No description provided for @menuWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get menuWindow;
+
   /// No description provided for @insightRainStarts.
   ///
   /// In en, this message translates to:

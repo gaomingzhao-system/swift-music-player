@@ -202,6 +202,7 @@
   "menuSearch": "検索…",
   "menuPreviousPlace": "前の地点",
   "menuNextPlace": "次の地点",
+  "menuWindow": "ウインドウ",
 
   "insightRainStarts": "{time}ごろから{kind, select, rain{雨} snow{雪} storm{雷雨} ice{着氷性の雨} other{雨}}になりそうです。",
   "insightRainPossible": "{time}ごろから{kind, select, rain{雨} snow{雪} storm{雷雨} ice{着氷性の雨} other{雨}}の可能性があります。",

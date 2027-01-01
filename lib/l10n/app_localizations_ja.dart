@@ -852,6 +852,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get menuNextPlace => '次の地点';
 
   @override
+  String get menuWindow => 'ウインドウ';
+
+  @override
   String insightRainStarts(String kind, String time) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'rain': '雨',

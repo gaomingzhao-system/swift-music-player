@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show EditableText, Scrollable;
+import 'package:flutter/widgets.dart'
+    show EditableText, PlatformProvidedMenuItemType, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
@@ -260,6 +261,26 @@ void main() {
       for (final label in ['Search…', 'Refresh', 'Settings…', 'Next place']) {
         expect(text, contains('label: $label'));
       }
+
+      // The menu bar replaces the one that macOS would have made.
+      final bar = (menus.last! as Map<Object?, Object?>)['0']! as List<Object?>;
+      final window = bar.last! as Map<Object?, Object?>;
+      expect(window['label'], 'Window');
+      expect(
+        [
+          for (final item in window['children']! as List<Object?>)
+            if (item case {'platformProvidedMenu': final int type})
+              PlatformProvidedMenuItemType.values[type]
+            else if (item case {'label': final String label})
+              label,
+        ],
+        [
+          'Close',
+          PlatformProvidedMenuItemType.minimizeWindow,
+          PlatformProvidedMenuItemType.zoomWindow,
+          PlatformProvidedMenuItemType.arrangeWindowsInFront,
+        ],
+      );
       await app.close();
     });
   });

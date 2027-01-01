@@ -1,0 +1,10 @@
+/* The entries of MainMenu.xib that the app puts into its own menu bar. See lib/app/app_commands.dart. */
+"5kV-Vb-QxS.title" = "APP_NAMEについて";
+"Olw-nP-bQN.title" = "APP_NAMEを非表示";
+"Vdr-fp-XzO.title" = "ほかを非表示";
+"Kd2-mp-pUS.title" = "すべてを表示";
+"4sb-4s-VLi.title" = "APP_NAMEを終了";
+"4J7-dP-txa.title" = "フルスクリーンにする";
+"OY7-WF-poV.title" = "しまう";
+"R4o-n2-Eq4.title" = "拡大／縮小";
+"LE2-aR-0XJ.title" = "すべてを手前に移動";
