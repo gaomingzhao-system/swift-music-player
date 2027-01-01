@@ -1,14 +1,23 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:geolocator/geolocator.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/features/locations/domain/device_locator.dart';
 
 part 'geolocator_device_locator.g.dart';
 
-final class const GeolocatorDeviceLocator() implements DeviceLocator {
+final class const GeolocatorDeviceLocator(final Clock _clock)
+    implements DeviceLocator {
   static const _timeLimit = Duration(seconds: 15);
-  static const _lastKnownTimeLimit = Duration(seconds: 3);
+
+  /// The limit if there is an older position to fall back on.
+  static const _shortTimeLimit = Duration(seconds: 5);
+
+  /// How long ago the last known position may be to pass for the present one.
+  static const _recent = Duration(minutes: 5);
 
   @override
   Future<DeviceFix> locate({required bool mayAsk}) async {
@@ -18,7 +27,7 @@ final class const GeolocatorDeviceLocator() implements DeviceLocator {
       }
       var permission = await Geolocator.checkPermission();
       if (permission == .denied && mayAsk) {
-        permission = await Geolocator.requestPermission();
+        permission = await _requestPermission();
       }
       switch (permission) {
         case .denied:
@@ -45,21 +54,64 @@ final class const GeolocatorDeviceLocator() implements DeviceLocator {
     }
   }
 
-  static Future<Position> _position() async {
+  /// Shows the system's prompt and waits for the answer.
+  ///
+  /// Android can call the prompt off without one, for example when the screen
+  /// is turned. The plugin then stays silent, but the app becomes active again.
+  static Future<LocationPermission> _requestPermission() async {
+    final isBack = Completer<void>();
+    final lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (!isBack.isCompleted) isBack.complete();
+      },
+    );
+    try {
+      return await Future.any([
+        Geolocator.requestPermission(),
+        if (defaultTargetPlatform == .android)
+          isBack.future
+              // A real answer arrives first.
+              .then((_) => Future<void>.delayed(const Duration(seconds: 1)))
+              .then((_) => Geolocator.checkPermission()),
+      ]);
+    } finally {
+      lifecycle.dispose();
+    }
+  }
+
+  /// Where the device is, or else where it was last seen.
+  ///
+  /// The last known position comes first. It costs nothing, and where the user
+  /// grants an approximate location only, iOS does not offer a newer one for
+  /// minutes.
+  Future<Position> _position() async {
+    final last = await _lastKnownPosition();
+    if (last != null && _clock().difference(last.timestamp).abs() < _recent) {
+      return last;
+    }
+    final timeLimit = last == null ? _timeLimit : _shortTimeLimit;
     try {
       return await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
+        locationSettings: LocationSettings(
           accuracy: .low,
-          timeLimit: _timeLimit,
+          timeLimit: timeLimit,
         ),
-      ).timeout(_timeLimit);
+      ).timeout(timeLimit);
     } on TimeoutException {
-      // Yesterday's position still makes a better forecast than none. A Linux
-      // system without a location service never answers this question either.
-      final last = await Geolocator.getLastKnownPosition().timeout(
-        _lastKnownTimeLimit,
-      );
+      // Yesterday's position still makes a better forecast than none.
       return last ?? (throw const _NoFix());
+    }
+  }
+
+  static Future<Position?> _lastKnownPosition() async {
+    try {
+      // A Linux system without a location service never answers.
+      return await Geolocator.getLastKnownPosition().timeout(
+        const Duration(seconds: 3),
+      );
+    } on Object {
+      // Whatever is wrong, asking for the present position tells more.
+      return null;
     }
   }
 
@@ -85,4 +137,5 @@ final class const GeolocatorDeviceLocator() implements DeviceLocator {
 final class const _NoFix() implements Exception;
 
 @Riverpod(keepAlive: true)
-DeviceLocator deviceLocator(Ref ref) => const GeolocatorDeviceLocator();
+DeviceLocator deviceLocator(Ref ref) =>
+    GeolocatorDeviceLocator(ref.watch(clockProvider));

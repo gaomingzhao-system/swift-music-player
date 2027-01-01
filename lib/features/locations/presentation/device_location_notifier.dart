@@ -50,8 +50,11 @@ class DeviceLocationNotifier extends _$DeviceLocationNotifier {
       case DeviceFound(:final latitude, :final longitude):
         final place = await _placeAt(latitude, longitude);
         if (!ref.mounted) return null;
-        ref.read(savedPlacesProvider.notifier).setDevice(place);
         state = const DeviceLocationIdle();
+        // The user may have removed the place while this was running.
+        final isWanted = mayAsk || ref.read(savedPlacesProvider).followsDevice;
+        if (!isWanted) return null;
+        ref.read(savedPlacesProvider.notifier).setDevice(place);
         return place;
     }
   }

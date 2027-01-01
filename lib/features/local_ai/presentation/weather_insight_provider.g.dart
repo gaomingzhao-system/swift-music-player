@@ -12,12 +12,14 @@ part of 'weather_insight_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The summary for [place], or null as long as there is no forecast.
+/// The summary for [place], or null if there is nothing to say: no forecast
+/// yet, or one that is too old.
 
 @ProviderFor(weatherInsight)
 final weatherInsightProvider = WeatherInsightFamily._();
 
-/// The summary for [place], or null as long as there is no forecast.
+/// The summary for [place], or null if there is nothing to say: no forecast
+/// yet, or one that is too old.
 
 final class WeatherInsightProvider
     extends
@@ -27,7 +29,8 @@ final class WeatherInsightProvider
           FutureOr<WeatherInsight?>
         >
     with $FutureModifier<WeatherInsight?>, $FutureProvider<WeatherInsight?> {
-  /// The summary for [place], or null as long as there is no forecast.
+  /// The summary for [place], or null if there is nothing to say: no forecast
+  /// yet, or one that is too old.
   WeatherInsightProvider._({
     required WeatherInsightFamily super.from,
     required Place super.argument,
@@ -72,9 +75,10 @@ final class WeatherInsightProvider
   }
 }
 
-String _$weatherInsightHash() => r'409c5c79984e6cda23e483998be61b30b34ebf07';
+String _$weatherInsightHash() => r'e0621b5c650c564541252c5b08d42e3c5dbe3fc0';
 
-/// The summary for [place], or null as long as there is no forecast.
+/// The summary for [place], or null if there is nothing to say: no forecast
+/// yet, or one that is too old.
 
 final class WeatherInsightFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<WeatherInsight?>, Place> {
@@ -87,7 +91,8 @@ final class WeatherInsightFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The summary for [place], or null as long as there is no forecast.
+  /// The summary for [place], or null if there is nothing to say: no forecast
+  /// yet, or one that is too old.
 
   WeatherInsightProvider call(Place place) =>
       WeatherInsightProvider._(argument: place, from: this);

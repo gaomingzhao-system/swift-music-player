@@ -52,4 +52,4 @@ final class DeviceLocatorProvider
   }
 }
 
-String _$deviceLocatorHash() => r'1bf38cf7d1f1ce23bb4b27758db515acbb70b8fb';
+String _$deviceLocatorHash() => r'79d784274d64764a0ba00593efbf5f256e9c3f61';

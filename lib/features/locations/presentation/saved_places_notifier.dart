@@ -48,12 +48,12 @@ class SavedPlacesNotifier extends _$SavedPlacesNotifier {
   void moveCity({required int from, required int to}) =>
       _store(state.withCityMoved(from: from, to: to));
 
-  /// Updates where the device is. The first time, that place is shown.
+  /// Updates where the device is. Whatever is selected stays selected.
   void setDevice(Place place) => _store(
     state.copyWith(
       device: place,
       followsDevice: true,
-      selectedId: state.device == null ? place.id : state.selectedId,
+      selectedId: state.selected?.id ?? place.id,
     ),
   );
 

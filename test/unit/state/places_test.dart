@@ -95,9 +95,9 @@ void main() {
       countryCode: 'JP',
     );
 
-    test('is added, named and shown', () async {
+    test('is added and named', () async {
       final ref = container(
-        places: const SavedPlaces(cities: [tromso], selectedId: 'geo-3133895'),
+        places: const SavedPlaces(cities: [tromso]),
         locator: FakeDeviceLocator(fix),
         namer: FakePlaceNamer(shibuya),
       );
@@ -105,8 +105,23 @@ void main() {
       final places = ref.read(savedPlacesProvider);
       expect(place?.name, 'Shibuya');
       expect(places.all, [place, tromso]);
-      expect(places.selected, place);
+      expect(places.selected, tromso, reason: 'whoever asked decides');
       expect(places.followsDevice, isTrue);
+      expect(ref.read(deviceLocationProvider), isA<DeviceLocationIdle>());
+    });
+
+    test('stays away if it was removed while it was searched', () async {
+      final ref = container(
+        places: const SavedPlaces(cities: [tokyo]),
+        locator: FakeDeviceLocator(fix),
+        namer: FakePlaceNamer(shibuya),
+      );
+      final location = ref.read(deviceLocationProvider.notifier);
+      await location.locate();
+      final following = location.follow();
+      ref.read(savedPlacesProvider.notifier).remove(Place.deviceId);
+      await following;
+      expect(ref.read(savedPlacesProvider).all, [tokyo]);
       expect(ref.read(deviceLocationProvider), isA<DeviceLocationIdle>());
     });
 

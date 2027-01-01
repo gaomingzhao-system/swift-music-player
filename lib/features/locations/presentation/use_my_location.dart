@@ -14,6 +14,8 @@ import 'package:tempo_weather_app/l10n/app_localizations.dart';
 /// If that does not work, it says why and what to do. The search for a city is
 /// always the way around it.
 class const UseMyLocation({
+  /// Called with the place if this is still on the screen when it is found.
+  /// Somebody who has moved on does not want to be taken back.
   required final ValueChanged<Place> onFound,
 
   /// Whether to explain what it does, where there is room for it.
@@ -22,7 +24,7 @@ class const UseMyLocation({
 }) extends ConsumerWidget {
   Future<void> _locate(WidgetRef ref) async {
     final place = await ref.read(deviceLocationProvider.notifier).locate();
-    if (place != null) onFound(place);
+    if (place != null && ref.context.mounted) onFound(place);
   }
 
   @override

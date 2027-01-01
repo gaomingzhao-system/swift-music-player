@@ -49,7 +49,7 @@ final class DeviceLocationNotifierProvider
 }
 
 String _$deviceLocationNotifierHash() =>
-    r'a8e736d903ea0b52b4b857ed064d448de906ef90';
+    r'acfb2f4577a43f5ceb4453a534e146453a339647';
 
 /// Keeps the place that follows the device up to date.
 

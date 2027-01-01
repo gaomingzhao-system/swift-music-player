@@ -42,9 +42,13 @@ final class FakeDeviceLocator(var DeviceFix fix) implements DeviceLocator {
   final List<bool> mayAsk = [];
   final List<LocationProblem> opened = [];
 
+  /// How long it takes to find the device.
+  Duration delay = .zero;
+
   @override
   Future<DeviceFix> locate({required bool mayAsk}) async {
     this.mayAsk.add(mayAsk);
+    if (delay > .zero) await Future<void>.delayed(delay);
     return fix;
   }
 
