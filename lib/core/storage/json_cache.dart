@@ -1,25 +1,27 @@
 import 'dart:convert';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/storage/key_value_store.dart';
 
 part 'json_cache.g.dart';
 
-/// Keeps the last successful response per key, exactly as the server sent it.
+/// Something that was stored, and when it was downloaded.
+typedef CacheEntry = ({Map<String, Object?> body, DateTime fetchedAt});
+
+/// Keeps the last successful response per key.
 ///
 /// Whatever was read or written once stays in memory, which lets the first
 /// frame show real data when `bootstrap()` has read it beforehand.
 class JsonCache(final KeyValueStore _store) {
   static const _prefix = 'cache/';
 
-  final Map<String, Snapshot<Map<String, Object?>>> _memory = {};
+  final Map<String, CacheEntry> _memory = {};
 
   /// The response stored under [key], if it is already in memory.
-  Snapshot<Map<String, Object?>>? peek(String key) => _memory[key];
+  CacheEntry? peek(String key) => _memory[key];
 
   /// The response stored under [key], from memory or from disk.
-  Future<Snapshot<Map<String, Object?>>?> read(String key) async {
+  Future<CacheEntry?> read(String key) async {
     if (_memory[key] case final known?) return known;
     final raw = await _store.read('$_prefix$key');
     if (raw == null) return null;
@@ -29,7 +31,7 @@ class JsonCache(final KeyValueStore _store) {
         'body': final Map<String, Object?> body,
       }) {
         return _memory[key] = (
-          data: body,
+          body: body,
           fetchedAt: .fromMillisecondsSinceEpoch(fetchedAt, isUtc: true),
         );
       }
@@ -41,7 +43,7 @@ class JsonCache(final KeyValueStore _store) {
 
   /// Replaces the response stored under [key].
   Future<void> write(String key, Map<String, Object?> body, DateTime at) {
-    _memory[key] = (data: body, fetchedAt: at.toUtc());
+    _memory[key] = (body: body, fetchedAt: at.toUtc());
     return _store.write(
       '$_prefix$key',
       jsonEncode({'fetched_at': at.millisecondsSinceEpoch, 'body': body}),

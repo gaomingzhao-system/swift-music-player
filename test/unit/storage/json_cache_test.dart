@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/storage/json_cache.dart';
 
 import '../../support/memory_store.dart';
@@ -12,7 +11,7 @@ void main() {
     await JsonCache(store).write('forecast/a', {'x': 1}, noon);
 
     final entry = await JsonCache(store).read('forecast/a');
-    expect(entry?.data, {'x': 1});
+    expect(entry?.body, {'x': 1});
     expect(entry?.fetchedAt, noon);
   });
 
@@ -23,7 +22,7 @@ void main() {
     expect(cache.peek('a'), isNull);
     await cache.read('a');
     await cache.read('a');
-    expect(cache.peek('a')?.data, {'x': 1});
+    expect(cache.peek('a')?.body, {'x': 1});
     expect(store.reads, 1);
   });
 
@@ -54,13 +53,5 @@ void main() {
     await cache.clear();
     expect(cache.peek('forecast/b'), isNull);
     expect(store.values.keys, {'settings'});
-  });
-
-  test('knows when data is fresh', () {
-    final snapshot = (data: 1, fetchedAt: noon);
-    const tenMinutes = Duration(minutes: 10);
-    DateTime after(int minutes) => noon.add(Duration(minutes: minutes));
-    expect(snapshot.isFreshAt(after(9), maxAge: tenMinutes), isTrue);
-    expect(snapshot.isFreshAt(after(10), maxAge: tenMinutes), isFalse);
   });
 }

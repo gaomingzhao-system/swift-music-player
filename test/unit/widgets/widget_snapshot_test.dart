@@ -30,7 +30,11 @@ void main() {
     jsonEncode(
       WeatherWidgetSnapshot.of(
         place: place,
-        weather: (data: weatherOf(place), fetchedAt: captured),
+        weather: (
+          data: weatherOf(place),
+          fetchedAt: captured,
+          isElsewhere: false,
+        ),
         airQuality: airQuality,
         format: format ?? english,
       ),

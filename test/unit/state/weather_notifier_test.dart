@@ -23,6 +23,7 @@ Snapshot<WeatherReport> _snapshot(double temperature, {Duration age = .zero}) {
       current: report.current.copyWith(temperature: temperature),
     ),
     fetchedAt: captured.subtract(age),
+    isElsewhere: false,
   );
 }
 

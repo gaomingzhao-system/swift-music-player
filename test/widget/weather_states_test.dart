@@ -22,7 +22,11 @@ void main() {
       tester,
       places: _onlyTokyo,
       weather: FakeWeatherRepository(
-        answer: (_) => Success((data: weatherOf(tokyo), fetchedAt: captured)),
+        answer: (_) => Success((
+          data: weatherOf(tokyo),
+          fetchedAt: captured,
+          isElsewhere: false,
+        )),
       ),
       settle: false,
     );
@@ -49,8 +53,11 @@ void main() {
     expect(find.text('Can’t reach the weather service'), findsOneWidget);
     expect(find.text('Check your internet connection.'), findsOneWidget);
 
-    weather.answer = (_) =>
-        Success((data: weatherOf(tokyo), fetchedAt: captured));
+    weather.answer = (_) => Success((
+      data: weatherOf(tokyo),
+      fetchedAt: captured,
+      isElsewhere: false,
+    ));
     await tester.tap(find.text('Try again'));
     await app.settle();
     expect(find.text('Can’t reach the weather service'), findsNothing);
@@ -65,6 +72,7 @@ void main() {
       disk: (
         data: weatherOf(tokyo),
         fetchedAt: captured.subtract(const Duration(hours: 3)),
+        isElsewhere: false,
       ),
     );
     final app = await TestApp.pump(
@@ -78,8 +86,11 @@ void main() {
     expect(status, findsOneWidget);
     expect(find.text('Tokyo'), findsWidgets);
 
-    weather.answer = (_) =>
-        Success((data: weatherOf(tokyo), fetchedAt: captured));
+    weather.answer = (_) => Success((
+      data: weatherOf(tokyo),
+      fetchedAt: captured,
+      isElsewhere: false,
+    ));
     await tester.tap(status);
     await tester.pump(const Duration(milliseconds: 20));
     expect(find.text('Updating…'), findsOneWidget);

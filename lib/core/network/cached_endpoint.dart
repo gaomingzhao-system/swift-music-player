@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:tempo_weather_app/core/network/open_meteo_client.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
 import 'package:tempo_weather_app/core/network/snapshot.dart';
@@ -21,9 +23,10 @@ class const CachedEndpoint<T>({
   required final Map<String, Object> _query,
   required final T Function(Map<String, Object?> json) _decode,
 }) {
-  /// How far apart, in degrees, a response and a spot may be. Responses quote
-  /// the middle of a grid cell instead of the coordinates that were asked for.
-  static const _tolerance = 0.5;
+  /// How many degrees the device may have moved before a response is out of
+  /// place, and before it is of no use at all. About 10 and 50 kilometres.
+  static const _samePlace = 0.1;
+  static const _neighbourhood = 0.5;
 
   String _keyOf(Spot spot) => '$_namespace/${spot.id}';
 
@@ -52,27 +55,39 @@ class const CachedEndpoint<T>({
         return Failure(failure);
       case Success(value: (:final json, :final data)):
         final now = _clock();
-        await _cache.write(_keyOf(spot), json, now);
-        return Success((data: data, fetchedAt: now));
+        // The response quotes the middle of a grid cell, not the spot.
+        await _cache.write(_keyOf(spot), {
+          'latitude': spot.latitude,
+          'longitude': spot.longitude,
+          'response': json,
+        }, now);
+        return Success((data: data, fetchedAt: now, isElsewhere: false));
     }
   }
 
-  Snapshot<T>? _read(Snapshot<Map<String, Object?>>? entry, Spot spot) {
-    if (entry == null || !_isNear(entry.data, spot)) return null;
-    try {
-      return entry.map(_decode);
-    } on Object {
-      // Whatever is wrong with an old entry, the answer is a new request.
-      return null;
+  Snapshot<T>? _read(CacheEntry? entry, Spot spot) {
+    if (entry?.body case {
+      'latitude': final double latitude,
+      'longitude': final double longitude,
+      'response': final Map<String, Object?> response,
+    }) {
+      // The device keeps its id when it moves, so the id alone does not tell
+      // whether a response is about the right place.
+      final distance = max(
+        (latitude - spot.latitude).abs(),
+        ((longitude - spot.longitude + 540) % 360 - 180).abs(),
+      );
+      if (distance > _neighbourhood) return null;
+      try {
+        return (
+          data: _decode(response),
+          fetchedAt: entry!.fetchedAt,
+          isElsewhere: distance > _samePlace,
+        );
+      } on Object {
+        // Whatever is wrong with an old entry, the answer is a new request.
+      }
     }
+    return null;
   }
-
-  /// The device keeps its id when it moves, so the id alone does not tell
-  /// whether a response is about the right place.
-  static bool _isNear(Map<String, Object?> json, Spot spot) => switch (json) {
-    {'latitude': final num latitude, 'longitude': final num longitude} =>
-      (latitude - spot.latitude).abs() <= _tolerance &&
-          ((longitude - spot.longitude + 540) % 360 - 180).abs() <= _tolerance,
-    _ => false,
-  };
 }

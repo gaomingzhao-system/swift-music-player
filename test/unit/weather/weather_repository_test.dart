@@ -63,19 +63,36 @@ void main() {
   });
 
   test('does not mistake an old location for the new one', () async {
-    final here = tokyo.copyWith(id: Place.deviceId);
-    await repository().fetch(here);
-    expect(await repository().cached(here), isNotNull);
+    await repository().fetch(tokyo.copyWith(id: Place.deviceId));
+    Future<bool?> isElsewhereAfter({double north = 0, double east = 0}) async =>
+        (await repository().cached(
+          tokyo.copyWith(
+            id: Place.deviceId,
+            latitude: tokyo.latitude + north,
+            longitude: tokyo.longitude + east,
+          ),
+        ))?.isElsewhere;
 
-    final moved = tromso.copyWith(id: Place.deviceId);
-    expect(await repository().cached(moved), isNull);
+    expect(await isElsewhereAfter(), isFalse);
+    expect(await isElsewhereAfter(north: 0.05, east: -0.05), isFalse);
+    expect(await isElsewhereAfter(north: -0.2), isTrue);
+    expect(await isElsewhereAfter(east: 0.4), isTrue);
+    expect(await isElsewhereAfter(north: 0.6), isNull);
+    expect(await isElsewhereAfter(east: -0.6), isNull);
+  });
+
+  test('knows that east and west meet in the Pacific', () async {
+    final taveuni = tokyo.copyWith(latitude: -16.85, longitude: -179.97);
+    await repository().fetch(taveuni);
+    final across = taveuni.copyWith(longitude: 179.98);
+    expect((await repository().cached(across))?.isElsewhere, isFalse);
   });
 
   test('ignores a stored response it can no longer read', () async {
     await JsonCache(store).write('forecast/${tokyo.id}', {
       'latitude': tokyo.latitude,
       'longitude': tokyo.longitude,
-      'current': 'something else',
+      'response': {'current': 'something else'},
     }, captured);
     expect(await repository().cached(tokyo), isNull);
   });

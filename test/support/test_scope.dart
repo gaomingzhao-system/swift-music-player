@@ -71,7 +71,7 @@ final class FixtureWeather({
 
   @override
   Snapshot<WeatherReport>? peek(Place place) =>
-      (data: _report(place), fetchedAt: captured);
+      (data: _report(place), fetchedAt: captured, isElsewhere: false);
 
   @override
   Future<Snapshot<WeatherReport>?> cached(Place place) async => peek(place);
@@ -82,6 +82,7 @@ final class FixtureWeather({
     return Success((
       data: _report(place),
       fetchedAt: _clock?.call() ?? captured,
+      isElsewhere: false,
     ));
   }
 }
@@ -94,6 +95,7 @@ final class FixtureAirQuality([
   Snapshot<AirQualityReport>? peek(Place place) => (
     data: (_report ?? (_) => airQualityOfTokyo())(place),
     fetchedAt: captured,
+    isElsewhere: false,
   );
 
   @override
