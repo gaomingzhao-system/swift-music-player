@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
@@ -28,7 +29,7 @@ class _AutoRefreshState extends ConsumerState<AutoRefresh> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: _onResume);
+    _lifecycle = AppLifecycleListener(onShow: _refreshOld, onResume: _onResume);
     WidgetsBinding.instance.addPostFrameCallback((_) => _followDevice());
   }
 
@@ -39,10 +40,30 @@ class _AutoRefreshState extends ConsumerState<AutoRefresh> {
   }
 
   void _onResume() {
-    // The minute timer stood still while the app was in the background.
-    ref.invalidate(currentMinuteProvider);
+    _refreshOld();
     _followDevice();
   }
+
+  void _refreshOld() {
+    // The minute timer stood still while the app was in the background.
+    ref.invalidate(currentMinuteProvider);
+    ref
+        .read(weatherRefresherProvider)
+        .refreshOld(
+          ref.read(savedPlacesProvider).all,
+          now: ref.read(clockProvider)(),
+          hasReturned: true,
+        );
+  }
+
+  /// Whether somebody can see the data. On a Mac that includes the widgets,
+  /// which live on what the running app stores for them.
+  bool get _isSeen =>
+      defaultTargetPlatform == .macOS ||
+      switch (WidgetsBinding.instance.lifecycleState) {
+        null || .resumed || .inactive => true,
+        .hidden || .paused || .detached => false,
+      };
 
   void _followDevice() {
     if (!mounted) return;
@@ -52,6 +73,7 @@ class _AutoRefreshState extends ConsumerState<AutoRefresh> {
   @override
   Widget build(BuildContext context) {
     ref.listen(currentMinuteProvider, (_, now) {
+      if (!_isSeen) return;
       ref
           .read(weatherRefresherProvider)
           .refreshOld(ref.read(savedPlacesProvider).all, now: now);

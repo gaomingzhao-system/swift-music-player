@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/app/app.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
+import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_repository.dart';
 import 'package:tempo_weather_app/features/locations/domain/device_locator.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
@@ -36,6 +37,7 @@ final class TestApp._(
     DeviceFix deviceFix = const DeviceNotFound(.denied),
     PlaceName? deviceName,
     List<Place> found = const [],
+    Clock? clock,
     String? location,
     double textScale = 1,
     FakeAccessibilityFeatures? accessibility,
@@ -67,6 +69,7 @@ final class TestApp._(
       locator: FakeDeviceLocator(deviceFix),
       deviceName: deviceName,
       search: FakePlaceSearch(places: found),
+      clock: clock,
     );
     await tester.pumpWidget(
       UncontrolledProviderScope(container: scope, child: const TempoApp()),
