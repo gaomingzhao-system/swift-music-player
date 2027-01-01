@@ -45,10 +45,12 @@ Open-Meteo can be self-hosted. Each address can be replaced when the app is buil
 
 ```bash
 flutter run \
-  --dart-define=FORECAST_URL=http://localhost:8080/v1/forecast \
-  --dart-define=AIR_QUALITY_URL=http://localhost:8080/v1/air-quality \
-  --dart-define=GEOCODING_URL=http://localhost:8080/v1/search
+  --dart-define=FORECAST_URL=https://weather.example.com/v1/forecast \
+  --dart-define=AIR_QUALITY_URL=https://weather.example.com/v1/air-quality \
+  --dart-define=GEOCODING_URL=https://weather.example.com/v1/search
 ```
+
+iOS, macOS and Android only accept HTTPS. On Windows and Linux, a server on your own computer works without it, for example at `http://localhost:8080`.
 
 ## Architecture
 
@@ -183,7 +185,10 @@ npx skills add vercel-labs/skills --skill find-skills --yes
 `flutter test` runs about 300 tests. They read answers captured from Open-Meteo and never use the network. The native side has tests of its own that read the same widget snapshot as the Dart tests, so both ends agree on the format:
 
 ```bash
+flutter build apk --config-only     # once after cloning, creates android/gradlew
 (cd android && ./gradlew :app:testDebugUnitTest)
+
+flutter build macos --config-only   # once after cloning, writes what Xcode needs
 xcodebuild test -workspace macos/Runner.xcworkspace -scheme Runner -destination platform=macOS
 ```
 
