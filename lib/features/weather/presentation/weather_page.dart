@@ -110,8 +110,12 @@ class _PagerState extends State<_Pager> {
     super.didUpdateWidget(oldWidget);
     final page = _controller.page?.round();
     if (page == _index) return;
-    // The place was chosen elsewhere, or the list changed around it.
-    final isNeighbour = page != null && (page - _index).abs() == 1;
+    // A place next to this one was chosen elsewhere. If only the list changed
+    // around the place, nothing should move.
+    final isNeighbour =
+        widget.place.id != oldWidget.place.id &&
+        page != null &&
+        (page - _index).abs() == 1;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (isNeighbour && !prefersReducedMotion(context)) {
@@ -137,13 +141,20 @@ class _PagerState extends State<_Pager> {
     if (place != widget.place) WeatherRoute(placeId: place.id).go(context);
   }
 
+  /// The pager also reports pages while it follows the address. Right after a
+  /// place was added, it even goes by the old length of the list. Only a swipe
+  /// chooses a place.
+  void _onPageChanged(int index) {
+    if (_controller.position.userScrollDirection != .idle) _show(index);
+  }
+
   @override
   Widget build(BuildContext context) => Stack(
     children: [
       PageView.builder(
         controller: _controller,
         itemCount: widget.places.length,
-        onPageChanged: _show,
+        onPageChanged: _onPageChanged,
         // Loads the neighbours, so swiping leads to weather, not to a spinner.
         allowImplicitScrolling: true,
         itemBuilder: (context, index) {

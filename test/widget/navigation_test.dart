@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/app/app.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
+import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/locations/presentation/places_page.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
@@ -165,6 +166,57 @@ void main() {
     expect(app.location, '/weather/${tromso.id}');
     expect(app.dashboard(tromso), findsOneWidget);
     expect(app.dashboard(tokyo), findsNothing);
+    await app.close();
+  });
+
+  // With more than three places, the end of the pager is out of sight, and it
+  // notices late that the list has grown.
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets('a new place is shown at once: ${platform.name}', (
+      tester,
+    ) async {
+      final app = await TestApp.pump(
+        tester,
+        platform: platform,
+        places: SavedPlaces(cities: _four),
+      );
+      final added = tokyo.copyWith(id: 'geo-5', name: 'Osaka');
+      app.scope.read(savedPlacesProvider.notifier).add(added);
+      app.scope.read(routerProvider).go('/weather/${added.id}');
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(app.location, '/weather/${added.id}');
+      }
+      expect(tester.getTopLeft(app.dashboard(added)), Offset.zero);
+
+      await tester.fling(app.dashboard(added), const Offset(300, 0), 1500);
+      await app.settle();
+      expect(app.location, '/weather/${_four.last.id}');
+      expect(tester.getTopLeft(app.dashboard(_four.last)), Offset.zero);
+      await app.close();
+    });
+  }
+
+  testWidgets('a place stays where it is while the list around it changes', (
+    tester,
+  ) async {
+    final shown = _four[1];
+    final app = await TestApp.pump(
+      tester,
+      places: SavedPlaces(cities: _four, selectedId: shown.id),
+    );
+    final places = app.scope.read(savedPlacesProvider.notifier);
+    for (final change in [
+      () => places.remove(_four.first.id),
+      () => places.moveCity(from: 0, to: 2),
+      () => places.setDevice(tokyo.copyWith(id: 'device')),
+    ]) {
+      change();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(tester.getTopLeft(app.dashboard(shown)), Offset.zero);
+      expect(app.location, '/weather/${shown.id}');
+    }
     await app.close();
   });
 
@@ -367,3 +419,7 @@ void main() {
 
 const _none = SavedPlaces();
 final _both = SavedPlaces(cities: const [tokyo, tromso], selectedId: tromso.id);
+final List<Place> _four = [
+  for (final name in ['Tokyo', 'London', 'Paris', 'Sapporo'])
+    tokyo.copyWith(id: 'geo-$name', name: name),
+];
