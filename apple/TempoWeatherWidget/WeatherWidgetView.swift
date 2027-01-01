@@ -14,10 +14,7 @@ struct WeatherWidgetView: View {
       .minimumScaleFactor(0.7)
       // Any larger, and the text would not leave room for the forecast.
       .dynamicTypeSize(...DynamicTypeSize.xLarge)
-      .foregroundStyle(
-        showsSky ? Color.white : .primary,
-        showsSky ? Color.white.opacity(0.82) : .secondary
-      )
+      .foregroundStyle(showsSky ? Color.white : .primary)
       .containerBackground(for: .widget) { Sky(hour: entry.forecast?.now) }
       .widgetURL(entry.forecast?.link)
   }
@@ -72,10 +69,10 @@ private struct PresentWeather: View {
       .frame(maxHeight: .infinity, alignment: .top)
       Text(now.condition).lineLimit(2)
       if let highLow = now.highLow {
-        Text(highLow).foregroundStyle(.secondary)
+        Text(highLow).subdued()
       }
       if showsDetails {
-        details.foregroundStyle(.secondary)
+        details.subdued()
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)
@@ -105,14 +102,15 @@ private struct NextHours: View {
       ForEach(hours, id: \.time) { hour in
         GridRow {
           Text(hour.label)
-            .foregroundStyle(.secondary)
+            .subdued()
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
           ConditionSymbol(hour: hour).gridColumnAlignment(.center)
-          Text(hour.chance ?? "")
+          Text(hour.chance ?? "").gridColumnAlignment(.trailing)
           Text(hour.temperature).gridColumnAlignment(.trailing)
         }
       }
     }
+    .monospacedDigit()
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(hours.map(spoken).joined(separator: "\n"))
   }
@@ -138,6 +136,11 @@ private struct OpenAppHint: View {
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
+}
+
+extension View {
+  /// Lets text step back. In front of the sky, `.secondary` would be too faint to read.
+  fileprivate func subdued() -> some View { opacity(0.82) }
 }
 
 extension Font {

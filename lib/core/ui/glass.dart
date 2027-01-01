@@ -20,11 +20,11 @@ class const Glass({
       decoration: ShapeDecoration(
         shape: RoundedSuperellipseBorder(borderRadius: borderRadius),
         // Sets the bar apart from cards that are as light as the bar itself.
+        // An offset would leave a bright strip between the bar and its shadow.
         shadows: const [
           BoxShadow(
             color: Color(0x40000000),
             blurRadius: 18,
-            offset: .new(0, 3),
             blurStyle: .outer,
           ),
         ],
