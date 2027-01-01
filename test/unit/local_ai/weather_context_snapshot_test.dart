@@ -53,8 +53,8 @@ void main() {
     expect(context['precipitation_windows'], [
       {
         'kind': 'rain',
-        'from': '2026-12-31T18:00',
-        'until': '2027-01-01T03:00',
+        'from': '2026-12-31T17:00',
+        'until': '2027-01-01T02:00',
         'chance_percent': 71,
         'amount_mm': 8.7,
       },

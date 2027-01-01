@@ -68,6 +68,7 @@ void main() {
     String language = 'en',
     AirQuality? airQuality,
     Place place = tokyo,
+    DateTime? now,
   }) async {
     final service = DeterministicWeatherInsightService(
       WeatherFormat(
@@ -80,7 +81,7 @@ void main() {
       WeatherContextSnapshot(
         place: place,
         report: report,
-        now: _now,
+        now: now ?? _now,
         languageCode: language,
         airQuality: airQuality,
       ),
@@ -124,6 +125,42 @@ void main() {
       ),
       startsWith('Rain on and off for the next 24 hours.'),
     );
+  });
+
+  test('times of the next day say so', () async {
+    HourlyForecast storm(HourlyForecast hour) => hour.copyWith(
+      condition: .rain,
+      precipitationProbability: 80,
+      windGusts: 75,
+    );
+    expect(
+      await summarize(_day(hours: {20: storm})),
+      startsWith(
+        'Rain expected from around 05:00 tomorrow. '
+        'Gusts reach 75\u00a0km/h around 05:00 tomorrow.',
+      ),
+    );
+    expect(
+      await summarize(_day(hours: {20: storm}), language: 'ja'),
+      startsWith('明日5時ごろから雨になりそうです。明日5時ごろに'),
+    );
+  });
+
+  test('the sun of tomorrow is no reason to warn tonight', () async {
+    final report = _day(
+      hours: {
+        for (final noon in [3, 27]) noon: (hour) => hour.copyWith(uvIndex: 9),
+      },
+    );
+    expect(await summarize(report), contains('UV peaks at 9 around 12:00.'));
+    expect(
+      await summarize(report, now: .utc(2026, 7, 14, 21)),
+      isNot(contains('UV')),
+    );
+  });
+
+  test('nothing when the forecast has run out', () async {
+    expect(await summarize(_day(), now: .utc(2026, 8)), isEmpty);
   });
 
   test('tomorrow, if it differs', () async {
@@ -214,7 +251,8 @@ void main() {
         ),
         language: 'ja',
       ),
-      '13時ごろから雷雨になりそうです。明日は今日より4°寒くなりそうです。',
+      '13時ごろから雷雨になりそうです。'
+      '明日の最高気温は今日より4°低くなりそうです。',
     );
   });
 }

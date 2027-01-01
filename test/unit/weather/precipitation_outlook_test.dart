@@ -7,7 +7,11 @@ import '../../support/fixtures.dart';
 
 /// Half past nine, and one letter per hour from nine on: `.` is dry, the
 /// others are rain, snow, a thunderstorm or freezing rain.
-WeatherReport _report(String hours, {WeatherCondition now = .clear}) {
+WeatherReport _report(
+  String hours, {
+  WeatherCondition now = .clear,
+  double temperature = 5,
+}) {
   const conditions = <String, WeatherCondition>{
     '.': .overcast,
     'r': .rain,
@@ -20,7 +24,7 @@ WeatherReport _report(String hours, {WeatherCondition now = .clear}) {
       time: _now,
       condition: now,
       isDay: true,
-      temperature: 5,
+      temperature: temperature,
     ),
     hourly: [
       for (final (i, letter) in hours.split('').indexed)
@@ -28,7 +32,7 @@ WeatherReport _report(String hours, {WeatherCondition now = .clear}) {
           time: DateTime.utc(2026, 12, 31, 9 + i),
           condition: conditions[letter]!,
           isDay: true,
-          temperature: 5,
+          temperature: temperature,
           precipitationProbability: letter == '.' ? 10 : 50.0 + i,
           precipitation: letter == '.' ? 0 : 0.5,
         ),
@@ -45,8 +49,8 @@ void main() {
     PrecipitationOutlook outlook(
       String hours, {
       WeatherCondition now = .clear,
-      int ahead = 24,
-    }) => .of(_report(hours, now: now), _now, hours: ahead);
+      int? ahead,
+    }) => .of(_report(hours, now: now), _now, hours: ahead ?? hours.length);
 
     test('is dry', () {
       expect(outlook('......'), isA<DryAhead>());
@@ -78,12 +82,31 @@ void main() {
       expect(outlook('rrrr', now: .rain), isA<WetThroughout>());
     });
 
+    test('does not promise a dry day that it does not know', () {
+      expect(outlook('......', ahead: 24), isA<UnknownAhead>());
+      expect(outlook('...r..', ahead: 24), isA<WetFrom>());
+    });
+
     test('believes the report for the present hour, not the forecast', () {
       expect(
         outlook('r..r'),
         isA<WetFrom>().having((wet) => wet.time, 'time', _at(12)),
       );
       expect(outlook('....', now: .rain), isA<WetUntil>());
+    });
+
+    test('warns of rain in the hour that has just begun', () {
+      final now = _now.subtract(const Duration(minutes: 20));
+      expect(
+        PrecipitationOutlook.of(_report('rr..'), now, hours: 4),
+        isA<WetFrom>()
+            .having((wet) => wet.time, 'time', _at(9))
+            .having((wet) => wet.probability, 'probability', 51),
+      );
+      expect(
+        PrecipitationOutlook.of(_report('rr..', now: .rain), now, hours: 4),
+        isA<WetUntil>().having((wet) => wet.time, 'time', _at(11)),
+      );
     });
 
     test('names what matters most', () {
@@ -94,16 +117,29 @@ void main() {
       expect(kindOf('.sit'), PrecipitationKind.storm);
     });
 
-    test('takes a high chance for rain whatever the icon says', () {
-      final report = _report('....');
-      final hourly = [...report.hourly];
-      hourly[2] = hourly[2].copyWith(precipitationProbability: 60);
-      final outlook = PrecipitationOutlook.of(
-        report.copyWith(hourly: hourly),
-        _now,
+    test('names what falls now, although the forecast is dry', () {
+      expect(
+        outlook('....', now: .snow),
+        isA<WetUntil>().having(
+          (wet) => wet.kind,
+          'kind',
+          PrecipitationKind.snow,
+        ),
       );
-      expect(outlook, isA<WetFrom>());
-      expect((outlook as WetAhead).isLikely, isTrue);
+    });
+
+    test('takes a high chance for rain or snow whatever the icon says', () {
+      WetFrom outlookAt(double temperature) {
+        final report = _report('....', temperature: temperature);
+        final hourly = [...report.hourly];
+        hourly[2] = hourly[2].copyWith(precipitationProbability: 60);
+        final changed = report.copyWith(hourly: hourly);
+        return PrecipitationOutlook.of(changed, _now, hours: 4) as WetFrom;
+      }
+
+      expect(outlookAt(5).isLikely, isTrue);
+      expect(outlookAt(5).kind, PrecipitationKind.rain);
+      expect(outlookAt(-3).kind, PrecipitationKind.snow);
     });
   });
 
@@ -119,11 +155,13 @@ void main() {
       ],
       [('rain', 9, 12, 1.0), ('snow', 15, 17, 1.0), ('storm', 20, null, 0.5)],
     );
+    // There is no doubt about what falls already.
+    expect([for (final spell in spells) spell.probability], [100, 57, 61]);
   });
 
   test('nothing is known without hours', () {
     final report = weatherOf(tokyo).copyWith(hourly: []);
     expect(report.precipitationSpells(_now), isEmpty);
-    expect(PrecipitationOutlook.of(report, _now), isA<DryAhead>());
+    expect(PrecipitationOutlook.of(report, _now), isA<UnknownAhead>());
   });
 }

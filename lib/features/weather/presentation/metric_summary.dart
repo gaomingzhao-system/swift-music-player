@@ -70,7 +70,11 @@ MetricSummary? summaryOf(
     .precipitation => switch (day?.precipitation) {
       final amount? => (
         value: format.precipitation(amount),
-        caption: outlookText(PrecipitationOutlook.of(report, now), format),
+        caption: _outlookText(
+          PrecipitationOutlook.of(report, now),
+          now,
+          format,
+        ),
       ),
       null => null,
     },
@@ -120,20 +124,24 @@ MetricSummary? summaryOf(
 }
 
 /// When precipitation starts or ends.
-String outlookText(PrecipitationOutlook outlook, WeatherFormat format) =>
-    switch (outlook) {
-      DryAhead() => format.l10n.precipitationDry24h,
-      WetFrom(:final time, isLikely: true) => format.l10n.precipitationStartsAt(
-        format.hour(time),
-      ),
-      WetFrom(:final time) => format.l10n.precipitationPossibleFrom(
-        format.hour(time),
-      ),
-      WetUntil(:final time) => format.l10n.precipitationEndsAt(
-        format.hour(time),
-      ),
-      WetThroughout() => format.l10n.precipitationGoesOn,
-    };
+String _outlookText(
+  PrecipitationOutlook outlook,
+  DateTime now,
+  WeatherFormat format,
+) {
+  final l10n = format.l10n;
+  String hour(DateTime time) => format.hourAhead(time, now: now);
+  return switch (outlook) {
+    UnknownAhead() => '',
+    DryAhead() => l10n.precipitationDry24h,
+    WetFrom(:final time, isLikely: true) => l10n.precipitationStartsAt(
+      hour(time),
+    ),
+    WetFrom(:final time) => l10n.precipitationPossibleFrom(hour(time)),
+    WetUntil(:final time) => l10n.precipitationEndsAt(hour(time)),
+    WetThroughout() => l10n.precipitationGoesOn,
+  };
+}
 
 extension AirQualityScaleText on AirQualityScale {
   String name(AppLocalizations l10n) => switch (this) {

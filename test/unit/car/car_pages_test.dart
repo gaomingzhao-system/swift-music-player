@@ -139,7 +139,7 @@ void main() {
           ),
         ),
       );
-      expect(rows[1].detail, 'Rain until around 11\u202fAM · 78%');
+      expect(rows[1].detail, 'Rain until around 11\u202fAM');
     });
 
     for (final (danger, report) in [

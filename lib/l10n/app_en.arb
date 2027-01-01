@@ -22,6 +22,8 @@
   "now": "Now",
   "today": "Today",
   "tomorrow": "Tomorrow",
+  "hourTomorrow": "{time} tomorrow",
+  "@hourTomorrow": {"placeholders": {"time": {"type": "String"}}},
   "feelsLike": "Feels like {temperature}",
   "@feelsLike": {"placeholders": {"temperature": {"type": "String"}}},
   "highLow": "H:{high} L:{low}",

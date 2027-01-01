@@ -11,7 +11,8 @@ import 'package:tempo_weather_app/features/weather/presentation/weather_notifier
 
 part 'weather_insight_provider.g.dart';
 
-/// The summary for [place], or null as long as there is no forecast.
+/// The summary for [place], or null if there is nothing to say: no forecast
+/// yet, or one that is too old.
 @riverpod
 Future<WeatherInsight?> weatherInsight(Ref ref, Place place) async {
   final service = ref.watch(weatherInsightServiceProvider);
@@ -22,16 +23,17 @@ Future<WeatherInsight?> weatherInsight(Ref ref, Place place) async {
   final airQuality = ref.watch(
     airQualityProvider(place).select((state) => state.value?.data),
   );
-  // Once an hour is enough: nothing in the summary is finer than that, and a
-  // language model is expensive to run.
-  final hour = ref.watch(
-    currentMinuteProvider.select(
-      (now) => DateTime.utc(now.year, now.month, now.day, now.hour),
-    ),
-  );
   if (report == null) return null;
-  final now = report.localTime(hour);
-  return await service.summarize(
+  // Twice an hour is enough: nothing in the summary is finer than that, and a
+  // language model is expensive to run.
+  final now = ref.watch(
+    currentMinuteProvider.select((minute) {
+      final now = report.localTime(minute);
+      final half = now.minute < 30 ? 0 : 30;
+      return DateTime.utc(now.year, now.month, now.day, now.hour, half);
+    }),
+  );
+  final insight = await service.summarize(
     WeatherContextSnapshot(
       place: place,
       report: report,
@@ -40,4 +42,5 @@ Future<WeatherInsight?> weatherInsight(Ref ref, Place place) async {
       airQuality: airQuality?.at(now),
     ),
   );
+  return insight.text.isEmpty ? null : insight;
 }

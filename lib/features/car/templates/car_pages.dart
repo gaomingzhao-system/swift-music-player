@@ -216,17 +216,19 @@ String _airAt(Ref ref, Place place, WeatherMoment? now) {
 
 String _describe(PrecipitationOutlook? outlook, WeatherFormat format) {
   final l10n = format.l10n;
-  if (outlook == null) return _none;
-  if (outlook is! WetAhead) return l10n.carDry;
-  final kind = outlook.kind.name;
-  return _joined([
-    switch (outlook) {
-      WetFrom(:final time) => l10n.carWetFrom(kind, format.hour(time)),
-      WetUntil(:final time) => l10n.carWetUntil(kind, format.hour(time)),
-      WetThroughout() => l10n.carWetThroughout(kind),
-    },
-    format.percent(outlook.probability),
-  ]);
+  return switch (outlook) {
+    null || UnknownAhead() => _none,
+    DryAhead() => l10n.carDry,
+    WetFrom(:final time, :final kind, :final probability) => _joined([
+      l10n.carWetFrom(kind.name, format.hour(time)),
+      format.percent(probability),
+    ]),
+    WetUntil(:final time, :final kind) => l10n.carWetUntil(
+      kind.name,
+      format.hour(time),
+    ),
+    WetThroughout(:final kind) => l10n.carWetThroughout(kind.name),
+  };
 }
 
 /// What to beware of, or null if the drive is a normal one.

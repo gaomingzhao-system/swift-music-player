@@ -209,6 +209,12 @@ abstract class AppLocalizations {
   /// **'Tomorrow'**
   String get tomorrow;
 
+  /// No description provided for @hourTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} tomorrow'**
+  String hourTomorrow(String time);
+
   /// No description provided for @feelsLike.
   ///
   /// In en, this message translates to:

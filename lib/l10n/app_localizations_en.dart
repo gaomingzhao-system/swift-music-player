@@ -67,6 +67,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tomorrow => 'Tomorrow';
 
   @override
+  String hourTomorrow(String time) {
+    return '$time tomorrow';
+  }
+
+  @override
   String feelsLike(String temperature) {
     return 'Feels like $temperature';
   }

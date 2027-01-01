@@ -121,6 +121,11 @@ class const WeatherFormat({
     _ => DateFormat.j(_locale).format(time),
   };
 
+  /// The [hour] of a [time] within the next 24 hours, for example `3 PM` or
+  /// `3 PM tomorrow`.
+  String hourAhead(DateTime time, {required DateTime now}) =>
+      _isSameDay(time, now) ? hour(time) : l10n.hourTomorrow(hour(time));
+
   /// `3:05 PM` or `15:05`.
   String time(DateTime time) => use24HourClock
       ? DateFormat.Hm(_locale).format(time)

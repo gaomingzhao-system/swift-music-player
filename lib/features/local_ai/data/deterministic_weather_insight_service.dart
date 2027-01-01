@@ -22,7 +22,7 @@ final class const DeterministicWeatherInsightService(
   @override
   Future<WeatherInsight> summarize(WeatherContextSnapshot snapshot) async {
     final sentences = [
-      _precipitation(snapshot),
+      ?_precipitation(snapshot),
       ?_warning(snapshot),
       ?_tomorrow(snapshot),
     ];
@@ -31,19 +31,22 @@ final class const DeterministicWeatherInsightService(
     return WeatherInsight(text: sentences.join(gap));
   }
 
-  String _precipitation(WeatherContextSnapshot snapshot) {
+  String? _precipitation(WeatherContextSnapshot snapshot) {
     final l10n = _format.l10n;
-    return switch (PrecipitationOutlook.of(snapshot.report, snapshot.now)) {
+    final WeatherContextSnapshot(:report, :now) = snapshot;
+    String hour(DateTime time) => _format.hourAhead(time, now: now);
+    return switch (PrecipitationOutlook.of(report, now)) {
+      UnknownAhead() => null,
       DryAhead() => l10n.insightDry,
       WetFrom(:final time, :final kind, isLikely: true) =>
-        l10n.insightRainStarts(kind.name, _format.hour(time)),
+        l10n.insightRainStarts(kind.name, hour(time)),
       WetFrom(:final time, :final kind) => l10n.insightRainPossible(
         kind.name,
-        _format.hour(time),
+        hour(time),
       ),
       WetUntil(:final time, :final kind) => l10n.insightRainEnds(
         kind.name,
-        _format.hour(time),
+        hour(time),
       ),
       WetThroughout(:final kind) => l10n.insightRainAllDay(kind.name),
     };
@@ -62,7 +65,7 @@ final class const DeterministicWeatherInsightService(
     if (gustiest case (final gusts, final hour) when gusts >= 60) {
       return l10n.insightGusts(
         _format.windSpeed(gusts).text,
-        _format.hour(hour.time),
+        _format.hourAhead(hour.time, now: now),
       );
     }
 
@@ -89,7 +92,9 @@ final class const DeterministicWeatherInsightService(
       return l10n.insightAir(level.toLowerCase());
     }
 
-    final sunniest = _highest(hours, (hour) => hour.uvIndex);
+    // Tomorrow's sun is no reason for a warning in the evening.
+    final today = hours.where((hour) => hour.time.day == now.day);
+    final sunniest = _highest(today, (hour) => hour.uvIndex);
     if (sunniest case (final index, final hour)
         when UvLevel.of(index).index >= UvLevel.high.index) {
       return l10n.insightUv(_format.uvIndex(index), _format.hour(hour.time));
@@ -116,7 +121,7 @@ final class const DeterministicWeatherInsightService(
   }
 
   static (double, HourlyForecast)? _highest(
-    List<HourlyForecast> hours,
+    Iterable<HourlyForecast> hours,
     double? Function(HourlyForecast hour) read,
   ) {
     (double, HourlyForecast)? highest;

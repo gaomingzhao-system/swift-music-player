@@ -67,6 +67,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tomorrow => '明日';
 
   @override
+  String hourTomorrow(String time) {
+    return '明日$time';
+  }
+
+  @override
   String feelsLike(String temperature) {
     return '体感 $temperature';
   }
@@ -882,12 +887,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String insightWarmer(String degrees) {
-    return '明日は今日より$degrees暖かくなりそうです。';
+    return '明日の最高気温は今日より$degrees高くなりそうです。';
   }
 
   @override
   String insightColder(String degrees) {
-    return '明日は今日より$degrees寒くなりそうです。';
+    return '明日の最高気温は今日より$degrees低くなりそうです。';
   }
 
   @override
