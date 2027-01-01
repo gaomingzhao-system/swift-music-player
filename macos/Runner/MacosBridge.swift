@@ -1,10 +1,11 @@
+import Cocoa
 import FlutterMacOS
-import Foundation
 import WidgetKit
 
-/// Stores the weather for the widget, and passes on the links that open the app.
+/// Stores the weather for the widget, passes on the links that open the app, and closes windows.
 ///
 /// The other side is `lib/core/platform/macos_bridge.dart`.
+@MainActor
 final class MacosBridge {
   private let channel: FlutterMethodChannel
   private var isListening = false
@@ -32,6 +33,9 @@ final class MacosBridge {
       WidgetStore.save(call.arguments as? String)
       WidgetCenter.shared.reloadTimelines(ofKind: "TempoWeatherWidget")
       result(nil)
+    case "closeWindow":
+      result(nil)
+      NSApp.keyWindow?.performClose(nil)
     case "takeLink":
       result(firstLink)
       firstLink = nil

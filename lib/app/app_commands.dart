@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/refresh.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/app/router/routes.dart';
+import 'package:tempo_weather_app/core/platform/macos_bridge.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/ui/focus_group.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
@@ -162,11 +163,10 @@ class const _MenuBar({
           menus: [
             PlatformMenuItemGroup(
               members: [
-                // The app ends with its only window.
                 PlatformMenuItem(
                   label: l10n.actionClose,
                   shortcut: primaryShortcut(.keyW),
-                  onSelected: SystemNavigator.pop,
+                  onSelected: const MacosBridge().closeWindow,
                 ),
                 const PlatformProvidedMenuItem(type: .minimizeWindow),
                 const PlatformProvidedMenuItem(type: .zoomWindow),

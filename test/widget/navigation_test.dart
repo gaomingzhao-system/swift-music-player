@@ -245,13 +245,18 @@ void main() {
 
     testWidgets('uses Command on a Mac', (tester) async {
       final menus = <Object?>[];
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.menu,
-        (call) async {
+      final asked = <String>[];
+      final messenger = tester.binding.defaultBinaryMessenger
+        ..setMockMethodCallHandler(SystemChannels.menu, (call) async {
           if (call.method == 'Menu.setMenus') menus.add(call.arguments);
           return null;
-        },
-      );
+        })
+        ..setMockMethodCallHandler(const MethodChannel('tempo/macos'), (
+          call,
+        ) async {
+          asked.add(call.method);
+          return null;
+        });
       final app = await TestApp.pump(
         tester,
         size: TestApp.desktop,
@@ -281,6 +286,18 @@ void main() {
           PlatformProvidedMenuItemType.arrangeWindowsInFront,
         ],
       );
+
+      // Close is for the window in front, which the runner knows.
+      final entries = window['children']! as List<Object?>;
+      final close = entries.first! as Map<Object?, Object?>;
+      await messenger.handlePlatformMessage(
+        SystemChannels.menu.name,
+        SystemChannels.menu.codec.encodeMethodCall(
+          MethodCall('Menu.selectedCallback', close['id']),
+        ),
+        null,
+      );
+      expect(asked.last, 'closeWindow');
       await app.close();
     });
   });
