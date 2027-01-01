@@ -116,6 +116,52 @@ final class AppLocaleProvider
 
 String _$appLocaleHash() => r'18a7bb5e9af4716dfcc59d6e654da8abc840537e';
 
+/// Whether the clock of the system has 24 hours.
+
+@ProviderFor(uses24HourClock)
+final uses24HourClockProvider = Uses24HourClockProvider._();
+
+/// Whether the clock of the system has 24 hours.
+
+final class Uses24HourClockProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Whether the clock of the system has 24 hours.
+  Uses24HourClockProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'uses24HourClockProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$uses24HourClockHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return uses24HourClock(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$uses24HourClockHash() => r'19c70320a2bfb06293d505edcc7e468580d7a8f5';
+
 /// The texts of the app for code without a `BuildContext`, such as home screen
 /// widgets and car screens.
 
@@ -214,4 +260,4 @@ final class WeatherFormatProvider
   }
 }
 
-String _$weatherFormatHash() => r'3e7695b52ae656228713c3df4fd2e2990b8db3e2';
+String _$weatherFormatHash() => r'c4e79332b8f5c5c0211fbd616fc3d9ad0cdaf689';

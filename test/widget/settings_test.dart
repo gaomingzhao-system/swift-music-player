@@ -6,6 +6,7 @@ import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/settings/domain/app_settings.dart';
 import 'package:tempo_weather_app/features/settings/presentation/settings_notifier.dart';
 import 'package:tempo_weather_app/features/settings/presentation/settings_page.dart';
+import 'package:tempo_weather_app/features/widgets/weather_widget_sync.dart';
 
 import '../support/fixtures.dart';
 import '../support/test_app.dart';
@@ -52,6 +53,24 @@ void main() {
     await app.settle();
     expect(find.text('41°'), findsWidgets);
     expect(app.scope.read(settingsProvider).units.windSpeed.symbol, 'm/s');
+    await app.close();
+  });
+
+  testWidgets('the clock follows the system', (tester) async {
+    // The car started the app, so nobody has told Dart about the clock yet.
+    final app = await TestApp.pump(tester);
+    final twelve = find.textContaining(RegExp(r'\d\s?[AP]M'));
+    expect(twelve, findsWidgets);
+
+    tester.platformDispatcher
+      ..alwaysUse24HourFormatTestValue = true
+      ..onPlatformConfigurationChanged!();
+    await app.settle();
+    expect(twelve, findsNothing);
+    expect(
+      app.scope.read(weatherWidgetSnapshotProvider)!.updatedLabel,
+      isNot(contains('M')),
+    );
     await app.close();
   });
 

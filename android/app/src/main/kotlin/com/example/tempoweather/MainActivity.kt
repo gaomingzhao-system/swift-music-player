@@ -8,6 +8,9 @@ import io.flutter.embedding.engine.FlutterEngine
 
 /** The app on the phone. Links from the widget and from other apps arrive here, too. */
 class MainActivity : FlutterActivity() {
+    private var isShowingFlutter = false
+    private var waitingLink: Intent? = null
+
     override fun provideFlutterEngine(context: Context): FlutterEngine =
         SharedEngine.get(context, flutterEngineFlags)
 
@@ -23,6 +26,25 @@ class MainActivity : FlutterActivity() {
             // Flutter opens the link itself only when it starts Dart.
             if (intent.data != null) onNewIntent(intent)
         }
+    }
+
+    /**
+     * A link can arrive while Dart is still starting, or before it has restored the page the user
+     * left. It would get lost or lose against that page, so it waits for the first picture.
+     */
+    override fun onNewIntent(intent: Intent) {
+        if (intent.data == null || isShowingFlutter) {
+            super.onNewIntent(intent)
+        } else {
+            waitingLink = intent
+        }
+    }
+
+    override fun onFlutterUiDisplayed() {
+        super.onFlutterUiDisplayed()
+        isShowingFlutter = true
+        waitingLink?.let(::onNewIntent)
+        waitingLink = null
     }
 
     override fun setFrameworkHandlesBack(frameworkHandlesBack: Boolean) {

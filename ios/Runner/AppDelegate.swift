@@ -15,6 +15,27 @@ import UIKit
     engine.run()
     GeneratedPluginRegistrant.register(with: engine)
     CarRefreshButton.register(with: engine.binaryMessenger)
+    sendSettings()
+    NotificationCenter.default.addObserver(
+      self, selector: #selector(sendSettings),
+      name: NSLocale.currentLocaleDidChangeNotification, object: nil)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// Tells Dart whether the clock has 24 hours.
+  ///
+  /// Flutter does that only when its view appears. The car starts the app without one, and a change
+  /// of the setting reaches nobody but this. The other values are part of the same message.
+  @objc private func sendSettings() {
+    let hour = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current) ?? ""
+    let traits = engine.viewController?.traitCollection ?? .current
+    engine.settingsChannel.sendMessage([
+      "alwaysUse24HourFormat": !hour.contains("a"),
+      "textScaleFactor": UIFont.preferredFont(forTextStyle: .body).pointSize / 17,
+      "platformBrightness": traits.userInterfaceStyle == .dark ? "dark" : "light",
+      "platformContrast": traits.accessibilityContrast == .high ? "high" : "normal",
+      "nativeSpellCheckServiceDefined": true,
+      "supportsShowingSystemContextMenu": true,
+    ])
   }
 }

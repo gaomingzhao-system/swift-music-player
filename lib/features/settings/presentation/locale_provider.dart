@@ -32,6 +32,17 @@ final class _LocaleObserver(final VoidCallback _onChanged)
 Locale appLocale(Ref ref) =>
     ref.watch(settingsProvider).resolveLocale(ref.watch(systemLocalesProvider));
 
+/// Whether the clock of the system has 24 hours.
+@Riverpod(keepAlive: true)
+bool uses24HourClock(Ref ref) {
+  // The value can arrive late, for example when a car starts the app. Nothing
+  // in Flutter itself reports the change.
+  final system = WidgetsBinding.instance.platformDispatcher
+    ..onPlatformConfigurationChanged = ref.invalidateSelf;
+  ref.onDispose(() => system.onPlatformConfigurationChanged = null);
+  return system.alwaysUse24HourFormat;
+}
+
 /// The texts of the app for code without a `BuildContext`, such as home screen
 /// widgets and car screens.
 @Riverpod(keepAlive: true)
@@ -43,5 +54,5 @@ AppLocalizations appLocalizations(Ref ref) =>
 WeatherFormat weatherFormat(Ref ref) => WeatherFormat(
   units: ref.watch(settingsProvider.select((settings) => settings.units)),
   l10n: ref.watch(appLocalizationsProvider),
-  use24HourClock: PlatformDispatcher.instance.alwaysUse24HourFormat,
+  use24HourClock: ref.watch(uses24HourClockProvider),
 );
