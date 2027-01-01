@@ -210,11 +210,11 @@ CI (`.github/workflows/ci.yml`) checks the generated code, formats, analyzes and
 - **Hours:** Open-Meteo reports rain, gusts and the UV index for the hour that has just ended. The app shows them with the hour they fall in, so 3 PM stands for the time from three to four.
 - **Chance of rain:** the icon comes from one run of the model and the chance from many, so they can disagree. The app speaks of likely rain from 60 percent or with a rain icon, of possible rain from 30 percent, and calls only the rest dry. Today's row counts the hours that are left, not the rain of last night.
 - **Air quality** uses the European index in Europe and the US index elsewhere, because that is what people there know.
-- **Refresh:** whatever is on the screen is renewed when it is older than 30 minutes, which can be changed or switched off. After a failure the app waits five minutes, or until you come back to it. Nothing runs in the background, and the widgets live on the 48 hours of forecast they were given. Only an open app on a Mac goes on behind other windows, to keep its widgets up to date.
+- **Refresh:** whatever is on the screen is renewed when it is older than 30 minutes, which can be changed or switched off. After a failure the app waits five minutes, or until you come back to it. Nothing runs in the background, and the widgets live on the 48 hours of forecast they were given. On a computer, a window counts as being on the screen until you minimise it. On a Mac the app goes on even then, to keep its widgets up to date.
 - **Position:** the app asks for the approximate position only, and only after a tap. Without permission everything else works.
 - **Names of cities** stay in the language in which they were found.
 - **Warnings** in the car come from the forecast itself. Open-Meteo has no official weather alerts.
-- **macOS** talks to its widget through a small bridge (`macos/Runner/MacosBridge.swift`), because `home_widget` covers iOS and Android only.
+- **macOS** talks to its widget through a small bridge (`macos/Runner/MacosBridge.swift`), because `home_widget` covers iOS and Android only. The entries that macOS adds to the menu bar, such as *Hide* and *Zoom*, follow the language of the Mac, not the one chosen in the app.
 - **Windows and Linux** have no home screen widgets.
 
 ## Privacy
