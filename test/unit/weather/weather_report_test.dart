@@ -3,6 +3,7 @@ import 'package:tempo_weather_app/core/wmo/weather_condition.dart';
 import 'package:tempo_weather_app/features/weather/data/forecast_dto.dart';
 import 'package:tempo_weather_app/features/weather/data/forecast_mapper.dart';
 import 'package:tempo_weather_app/features/weather/data/open_meteo_weather_repository.dart';
+import 'package:tempo_weather_app/features/weather/domain/precipitation_outlook.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 
 import '../../support/fixtures.dart';
@@ -255,6 +256,47 @@ void main() {
         condition: tomorrow.condition,
         chance: tomorrow.precipitationProbability,
       ));
+    });
+
+    test('gives up on rain that has not come halfway through its hour', () {
+      final today = report.daily.first;
+      WeatherReport reporting(WeatherCondition condition) => report.copyWith(
+        current: report.current.copyWith(condition: condition),
+        hourly: [
+          for (final hour in report.hourly)
+            if (hour.time.isBefore(DateTime.utc(2026, 12, 31, 10)))
+              hour.copyWith(
+                condition: .rain,
+                precipitationProbability: 96,
+                precipitation: 2,
+              )
+            else
+              hour.copyWith(
+                condition: .clear,
+                precipitationProbability: 0,
+                precipitation: 0,
+              ),
+        ],
+      );
+      final dry = reporting(.clear);
+      const nothing = (condition: WeatherCondition.clear, chance: 0);
+      const rain = (condition: WeatherCondition.rain, chance: 96);
+
+      // At the beginning of the hour it may still come.
+      final early = DateTime.utc(2026, 12, 31, 9, 20);
+      expect(dry.restOf(today, now: early), rain);
+      expect(PrecipitationOutlook.of(dry, early), isA<WetAhead>());
+
+      expect(now.minute, greaterThan(30));
+      expect(dry.restOf(today, now: now), nothing);
+      expect(PrecipitationOutlook.of(dry, now), isA<DryAhead>());
+      final running = dry.hoursFrom(now, count: 3).first;
+      expect(running.precipitationProbability, 0);
+      expect(running.precipitation, 0);
+      expect(running.temperature, report.hourAt(now)!.temperature);
+
+      // While it falls, the forecast counts until the hour is over.
+      expect(reporting(.drizzle).restOf(today, now: now), rain);
     });
 
     test('knows when the sun is low', () {

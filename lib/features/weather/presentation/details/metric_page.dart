@@ -35,6 +35,7 @@ import 'package:tempo_weather_app/features/weather/presentation/metric_hero.dart
 import 'package:tempo_weather_app/features/weather/presentation/metric_summary.dart';
 import 'package:tempo_weather_app/features/weather/presentation/weather_moment_provider.dart';
 import 'package:tempo_weather_app/features/weather/presentation/weather_notifier.dart';
+import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 /// Everything about one [metric]: now, over the day, and on the days ahead.
 class const MetricPage({
@@ -363,6 +364,12 @@ class const _Headline({
               child: figure,
             ),
           ),
+          // The caption looks ahead, the amount does not.
+          if (metric == .precipitation)
+            Text(
+              AppLocalizations.of(context).precipitationToday,
+              style: text.bodyMedium?.copyWith(color: colors.inkSecondary),
+            ),
           const SizedBox(height: 4),
           Text(
             summary.caption,

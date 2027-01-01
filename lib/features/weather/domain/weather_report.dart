@@ -67,7 +67,32 @@ sealed class const WeatherReport._() with _$WeatherReport {
   /// The next [count] hours, beginning with the hour that contains [now].
   List<HourlyForecast> hoursFrom(DateTime now, {required int count}) {
     final start = now.subtract(const Duration(hours: 1));
-    return [...hourly.where((hour) => hour.time.isAfter(start)).take(count)];
+    final hours = [
+      ...hourly.where((hour) => hour.time.isAfter(start)).take(count),
+    ];
+    if (hours.firstOrNull case final running? when !running.time.isAfter(now)) {
+      hours.first = _settled(running, now);
+    }
+    return hours;
+  }
+
+  /// The running [hour], without the rain that did not come.
+  ///
+  /// What is reported beats what was forecast for the same hour, unless most of
+  /// that hour is still to come.
+  HourlyForecast _settled(HourlyForecast hour, DateTime now) {
+    final present = conditionsAt(now).condition;
+    if (present.isWet || now.minute < 30) return hour;
+    // What the models don't know stays unknown.
+    double? none(double? value) => value == null ? null : 0;
+    return hour.copyWith(
+      condition: present,
+      precipitationProbability: none(hour.precipitationProbability),
+      precipitation: none(hour.precipitation),
+      rain: none(hour.rain),
+      showers: none(hour.showers),
+      snowfall: none(hour.snowfall),
+    );
   }
 
   /// All hours of one [day].

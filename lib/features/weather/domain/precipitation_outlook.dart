@@ -75,13 +75,8 @@ extension PrecipitationSpells on WeatherReport {
   ) {
     final ahead = hoursFrom(now, count: hours);
     final falling = _fallingAt(now);
-    bool isWet(int i) => switch (i) {
-      _ when i >= ahead.length => false,
-      // What is reported beats what was forecast for the same hour, unless
-      // most of that hour is still to come.
-      0 => falling != null || (now.minute < 30 && counts(ahead.first)),
-      _ => counts(ahead[i]),
-    };
+    bool isWet(int i) =>
+        i < ahead.length && (counts(ahead[i]) || (i == 0 && falling != null));
     final spells = <PrecipitationSpell>[];
     var end = 0;
     for (var start = 0; start < ahead.length; start = end + 1) {

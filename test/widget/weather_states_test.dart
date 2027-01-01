@@ -11,9 +11,11 @@ import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_repository.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
+import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/briefing_card.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashboard_skeleton.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/data_status.dart';
+import 'package:tempo_weather_app/features/weather/presentation/details/metric_page.dart';
 
 import '../support/fakes.dart';
 import '../support/fixtures.dart';
@@ -311,6 +313,58 @@ void main() {
       await app.settle();
       await app.close();
     }
+  });
+
+  testWidgets('after a wet night, nothing speaks of more rain', (tester) async {
+    WeatherReport wetNight(Place place) {
+      final report = weatherOf(place);
+      return report.copyWith(
+        daily: [
+          for (final day in report.daily)
+            day.copyWith(condition: .rain, precipitation: 12),
+        ],
+        hourly: [
+          for (final hour in report.hourly)
+            // The rain of the running hour has stopped early.
+            if (hour.time.isBefore(DateTime.utc(2026, 12, 31, 10)))
+              hour.copyWith(condition: .rain, precipitationProbability: 96)
+            else
+              hour.copyWith(condition: .clear, precipitationProbability: 0),
+        ],
+      );
+    }
+
+    final app = await TestApp.pump(
+      tester,
+      size: TestApp.desktop,
+      platform: .windows,
+      places: _onlyTokyo,
+      weather: FixtureWeather(report: wetNight),
+    );
+    final handle = tester.ensureSemantics();
+    await tester.pump();
+    expect(find.text('None expected in the next 24 hours'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^Now: .* 0% chance')), findsWidgets);
+    expect(
+      find.bySemanticsLabel(RegExp('^Today, Sunny, .* 0% chance')),
+      findsOneWidget,
+    );
+    handle.dispose();
+
+    // The amount is the one of the whole day, and says so.
+    final tile = find.text('None expected in the next 24 hours');
+    await tester.ensureVisible(tile);
+    await app.settle();
+    await tester.tap(tile);
+    await app.settle();
+    final page = find.byType(MetricPage);
+    for (final text in ['12 mm', 'Total for today']) {
+      expect(
+        find.descendant(of: page, matching: find.text(text)),
+        findsOneWidget,
+      );
+    }
+    await app.close();
   });
 
   testWidgets('a picked hour changes the summary until it is given back', (
