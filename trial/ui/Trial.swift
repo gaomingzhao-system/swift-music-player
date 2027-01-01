@@ -27,12 +27,24 @@ final class Trial: XCTestCase {
     dump(element, name)
   }
 
+  private func note(_ text: String) {
+    let file = folder.appending(path: "notes.txt")
+    let old = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+    try? Data((old + text + "\n").utf8).write(to: file)
+  }
+
+  /// An exact label wins over one that only contains the words.
   private func tap(_ label: String, in element: XCUIApplication) {
-    let match = element.descendants(matching: .any)
-      .matching(NSPredicate(format: "label CONTAINS[c] %@", label)).allElementsBoundByIndex
-      .first { $0.isHittable }
-    print("tap \(label): \(match?.debugDescription.prefix(160) ?? "not found")")
-    match?.tap()
+    for format in ["label ==[c] %@", "label BEGINSWITH[c] %@", "label CONTAINS[c] %@"] {
+      let found = element.descendants(matching: .any)
+        .matching(NSPredicate(format: format, label)).allElementsBoundByIndex
+      if let match = found.first(where: { $0.isHittable }) {
+        note("tap \(label): \(match.label) \(match.frame)")
+        match.tap()
+        return
+      }
+    }
+    note("not found: \(label)")
   }
 
   func test1App() {
@@ -40,49 +52,75 @@ final class Trial: XCTestCase {
     sleep(10)
     tap("Settings", in: app)
     look("10-settings", at: app)
+    app.swipeUp()
+    look("10-settings-further", at: app)
     tap("Close", in: app)
-    sleep(1)
+    sleep(2)
     tap("Places", in: app)
     look("11-places", at: app)
-    tap("Sapporo", in: app)
-    look("12-sapporo", at: app)
+    tap("Search for a city", in: app)
+    look("12-search", at: app)
+    app.typeText("Osaka")
+    sleep(4)
+    look("13-results", at: app)
+    tap("Osaka", in: app)
+    sleep(6)
+    look("14-osaka", at: app)
     app.swipeUp()
     sleep(2)
-    app.swipeUp()
-    sleep(2)
-    tap("Wind", in: app)
-    look("13-wind", at: app)
-    app.swipeUp()
-    look("14-wind-further", at: app)
+    look("15-osaka-further", at: app)
+    tap("Air quality", in: app)
+    look("16-air", at: app)
   }
 
-  func test2Widgets() {
+  func test2Link() {
+    XCUIDevice.shared.system.open(URL(string: "tempoweather://app/weather/geo-2128295/wind")!)
+    sleep(4)
+    let open = springboard.buttons["Open"].firstMatch
+    if open.exists { open.tap() }
+    sleep(4)
+    look("17-link", at: app)
+  }
+
+  private func addWidget(_ name: String, swipes: Int) {
     XCUIDevice.shared.press(.home)
     sleep(2)
     springboard.icons["Tempo"].firstMatch.press(forDuration: 1.5)
-    look("20-icon-menu", at: springboard)
+    sleep(1)
     springboard.buttons["Edit Home Screen"].firstMatch.tap()
-    look("21-editing", at: springboard)
+    sleep(2)
     springboard.buttons["Edit"].firstMatch.tap()
-    look("22-edit-menu", at: springboard)
+    sleep(1)
     springboard.buttons["Add Widget"].firstMatch.tap()
     sleep(4)
-    look("23-gallery", at: springboard)
     let search = springboard.searchFields.firstMatch
     search.tap()
     search.typeText("Tempo")
     sleep(3)
-    look("24-search", at: springboard)
     let result = springboard.cells.containing(NSPredicate(format: "label CONTAINS 'Tempo'")).firstMatch
     if result.exists { result.tap() } else { tap("Tempo", in: springboard) }
     sleep(4)
-    look("25-small", at: springboard)
-    springboard.swipeLeft()
-    look("26-medium", at: springboard)
+    for _ in 0..<swipes { springboard.swipeLeft(); sleep(1) }
+    look("2\(swipes)-\(name)", at: springboard)
     springboard.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch.tap()
-    look("27-added", at: springboard)
+    sleep(3)
     springboard.buttons["Done"].firstMatch.tap()
-    sleep(5)
-    look("28-home", at: springboard)
+    sleep(3)
+  }
+
+  func test3Widgets() {
+    addWidget("small", swipes: 0)
+    addWidget("medium", swipes: 1)
+    look("22-home", at: springboard)
+    XCUIDevice.shared.appearance = .dark
+    sleep(4)
+    look("23-home-dark", at: springboard)
+    // The widget that came last stands first.
+    springboard.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 200, dy: 170)).tap()
+    sleep(6)
+    look("24-from-widget", at: app)
+    tap("Settings", in: app)
+    look("25-settings-dark", at: app)
+    XCUIDevice.shared.appearance = .light
   }
 }

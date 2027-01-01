@@ -42,6 +42,23 @@ shot 06-reopened
 osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true'
 sleep 4
 shot 07-dark
+osascript -e 'tell application "System Events" to tell process "Tempo"' -e 'set position of window 1 to {300, 40}' -e 'set size of window 1 to {420, 680}' -e 'get {position, size} of window 1' -e 'end tell'
+sleep 3
+shot 08-narrow-dark
+osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to false'
+sleep 4
+shot 09-narrow
+press ,
+shot 10-narrow-settings
+escape
+press k
+osascript -e 'tell application "System Events" to keystroke "Osaka"'
+sleep 5
+shot 11-narrow-search
+osascript -e 'tell application "System Events" to key code 125'
+osascript -e 'tell application "System Events" to key code 36'
+sleep 6
+shot 12-narrow-added
 log show --last 5m --style compact --predicate 'process == "Tempo"' > "$SHOTS/log.txt"
 grep -i "error\|exception\|fault" "$SHOTS/log.txt" | head -30
 find ~/Library/Logs/DiagnosticReports -name "*.ips" -exec cp {} "$SHOTS/" \;
