@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:material_ui/material_ui.dart' show DateUtils;
 import 'package:tempo_weather_app/core/formatting/weather_format.dart';
 import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
@@ -26,8 +27,6 @@ final class const WeatherWidgetSnapshot({
   required final double latitude,
   required final double longitude,
   required final DateTime updatedAt,
-  required final String updatedLabel,
-  required final WidgetAirQuality? airQuality,
   required final List<WidgetHour> hours,
 }) {
   factory of({
@@ -39,23 +38,13 @@ final class const WeatherWidgetSnapshot({
     final report = weather.data;
     final now = report.localTime(weather.fetchedAt);
     final ahead = report.hoursFrom(now, count: _hourCount);
+    final updatedAt = weather.fetchedAt.toLocal();
     return WeatherWidgetSnapshot(
       placeId: place.id,
       city: place.displayName(format.l10n),
       latitude: place.latitude,
       longitude: place.longitude,
       updatedAt: weather.fetchedAt,
-      updatedLabel: format.l10n.updatedAt(
-        format.time(weather.fetchedAt.toLocal()),
-      ),
-      airQuality: airQuality == null
-          ? null
-          : .of(
-              airQuality.at(now),
-              place: place,
-              timezone: report.timezone,
-              format: format,
-            ),
       hours: [
         for (final (i, hour) in ahead.indexed)
           .of(
@@ -69,6 +58,16 @@ final class const WeatherWidgetSnapshot({
               for (final next in ahead.skip(i).take(3))
                 ?next.precipitationProbability,
             ],
+            airQuality: airQuality == null
+                ? null
+                : .of(
+                    airQuality,
+                    time: i == 0 ? now : hour.time,
+                    place: place,
+                    timezone: report.timezone,
+                    format: format,
+                  ),
+            updatedAt: updatedAt,
             city: place.displayName(format.l10n),
             format: format,
           ),
@@ -85,8 +84,6 @@ final class const WeatherWidgetSnapshot({
     'longitude': longitude,
     'link': link.toString(),
     'updatedAt': updatedAt.millisecondsSinceEpoch,
-    'updatedLabel': updatedLabel,
-    'airQuality': airQuality?.toJson(),
     'hours': [for (final hour in hours) hour.toJson()],
   };
 
@@ -113,6 +110,10 @@ final class const WidgetHour({
 
   /// The highest chance within the three hours from [startsAt], in percent.
   required final int? precipitationNext3h,
+  required final WidgetAirQuality? airQuality,
+
+  /// When the app got the forecast, with the day if that is over by now.
+  required final String updatedLabel,
 
   /// Everything about this hour in words, for screen readers.
   required final String spoken,
@@ -123,6 +124,8 @@ final class const WidgetHour({
     required String label,
     required DailyForecast? day,
     required List<double> chances,
+    required WidgetAirQuality? airQuality,
+    required DateTime updatedAt,
     required String city,
     required WeatherFormat format,
   }) {
@@ -151,6 +154,13 @@ final class const WidgetHour({
       isDay: conditions.isDay,
       precipitationProbability: chances.firstOrNull?.round(),
       precipitationNext3h: chance?.round(),
+      airQuality: airQuality,
+      updatedLabel: DateUtils.isSameDay(updatedAt, startsAt.toLocal())
+          ? l10n.updatedAt(format.time(updatedAt))
+          : l10n.updatedOnDay(
+              format.weekdayName(updatedAt),
+              format.time(updatedAt),
+            ),
       spoken: [
         city,
         condition,
@@ -173,6 +183,8 @@ final class const WidgetHour({
     'isDay': isDay,
     'precipitationProbability': precipitationProbability,
     'precipitationNext3h': precipitationNext3h,
+    'airQuality': airQuality?.toJson(),
+    'updatedLabel': updatedLabel,
     'spoken': spoken,
   };
 }
@@ -182,12 +194,19 @@ final class const WidgetAirQuality({
   required final int index,
   required final String label,
 }) {
+  /// The air at [time] on the clock of the place, or null if it is not known.
   static WidgetAirQuality? of(
-    AirQuality air, {
+    AirQualityReport report, {
+    required DateTime time,
     required Place place,
     required String timezone,
     required WeatherFormat format,
   }) {
+    final air = report.at(time);
+    // After its last hour, the report still answers with its first one.
+    if (time.difference(air.time).abs() > const Duration(minutes: 90)) {
+      return null;
+    }
     final scale = AirQualityScale.forCountry(
       place.countryCode,
       timezone: timezone,

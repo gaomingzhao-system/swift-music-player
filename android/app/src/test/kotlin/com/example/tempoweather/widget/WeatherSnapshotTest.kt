@@ -20,8 +20,6 @@ class WeatherSnapshotTest {
         assertEquals("geo-1850147", snapshot.placeId)
         assertEquals("Tokyo", snapshot.city)
         assertEquals("tempoweather://app/weather/geo-1850147", snapshot.link)
-        assertEquals("Updated 9:50\u202fAM", snapshot.updatedLabel)
-        assertEquals(AirQuality(index = 97, label = "Moderate"), snapshot.airQuality)
         assertEquals(48, hours.size)
         assertEquals(
             Hour(
@@ -34,6 +32,8 @@ class WeatherSnapshotTest {
                 isDay = true,
                 precipitationProbability = 0,
                 precipitationNext3h = 0,
+                airQuality = AirQuality(index = 97, label = "Moderate"),
+                updatedLabel = "Updated 9:50\u202fAM",
                 spoken = "Tokyo, Sunny, 5°, Feels like 2°, High 9°, low 2°, " +
                     "0% chance of precipitation",
             ),
@@ -59,6 +59,13 @@ class WeatherSnapshotTest {
     }
 
     @Test
+    fun `says a day later how old it is`() {
+        val tomorrow = snapshot.hoursFrom(hours[0].time + 24 * 3_600_000).first()
+
+        assertEquals("Updated Thu 9:50\u202fAM", tomorrow.updatedLabel)
+    }
+
+    @Test
     fun `runs out one hour after the last hour has begun`() {
         val last = hours.last()
         val end = last.time + 3_600_000
@@ -78,18 +85,17 @@ class WeatherSnapshotTest {
     fun `reads missing values as null`() {
         val hour = """{"time": 0, "label": "", "temperature": "", "highLow": null,
             "conditionCode": 0, "condition": "", "isDay": true, "precipitationProbability": null,
-            "precipitationNext3h": null, "spoken": ""}"""
+            "precipitationNext3h": null, "airQuality": null, "updatedLabel": "", "spoken": ""}"""
         val sparse = checkNotNull(
             WeatherSnapshot.parse(
-                """{"placeId": "", "city": "", "link": "", "updatedLabel": "", "airQuality": null,
-                    "hours": [$hour]}""",
+                """{"placeId": "", "city": "", "link": "", "hours": [$hour]}""",
             ),
         )
 
-        assertNull(sparse.airQuality)
         assertNull(sparse.hours.single().highLow)
         assertNull(sparse.hours.single().precipitationProbability)
         assertNull(sparse.hours.single().precipitationNext3h)
+        assertNull(sparse.hours.single().airQuality)
     }
 
     @Test

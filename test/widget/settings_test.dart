@@ -68,7 +68,7 @@ void main() {
     await app.settle();
     expect(twelve, findsNothing);
     expect(
-      app.scope.read(weatherWidgetSnapshotProvider)!.updatedLabel,
+      app.scope.read(weatherWidgetSnapshotProvider)!.hours.first.updatedLabel,
       isNot(contains('M')),
     );
     await app.close();

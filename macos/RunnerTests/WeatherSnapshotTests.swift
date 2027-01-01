@@ -18,7 +18,6 @@ struct WeatherSnapshotTests {
   @Test func readsEverythingTheWidgetShows() throws {
     #expect(snapshot.city == "Tokyo")
     #expect(snapshot.link == URL(string: "tempoweather://app/weather/geo-1850147"))
-    #expect(snapshot.airQuality == .init(index: 97, label: "Moderate"))
     #expect(snapshot.hours.count == 48)
 
     let now = try #require(snapshot.hours.first)
@@ -28,6 +27,7 @@ struct WeatherSnapshotTests {
     #expect(now.highLow == "H:9° L:2°")
     #expect(now.condition == "Sunny")
     #expect(now.isDay)
+    #expect(now.airQuality == .init(index: 97, label: "Moderate"))
     #expect(now.spoken.hasPrefix("Tokyo, Sunny, 5°"))
   }
 
@@ -59,13 +59,6 @@ struct WeatherSnapshotTests {
 
     #expect(entries.count == 4)
     #expect(entries.first?.forecast?.next == Array(snapshot.hours[46...]))
-  }
-
-  @Test func showsTheAirQualityOnlyWhileItIsRecent() {
-    let entries = snapshot.entries(from: start)
-
-    #expect(entries.prefix(3).allSatisfy { $0.forecast?.airQuality != nil })
-    #expect(entries.dropFirst(3).allSatisfy { $0.forecast?.airQuality == nil })
   }
 
   @Test func asksToOpenTheAppWhenTheHoursRunOut() throws {

@@ -55,7 +55,7 @@ private struct PresentWeather: View {
   private var now: WeatherSnapshot.Hour { forecast.now }
 
   private var airQuality: String? {
-    forecast.airQuality.map { "AQI \($0.index) \($0.label)" }
+    now.airQuality.map { "AQI \($0.index) \($0.label)" }
   }
 
   private func summary(showsDetails: Bool) -> some View {
@@ -82,7 +82,7 @@ private struct PresentWeather: View {
   }
 
   @ViewBuilder private var details: some View {
-    if let airQuality, let index = forecast.airQuality?.index {
+    if let airQuality, let index = now.airQuality?.index {
       ViewThatFits(in: .horizontal) {
         Text(airQuality)
         Text(verbatim: "AQI \(index)")

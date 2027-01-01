@@ -15,6 +15,7 @@ struct WeatherSnapshot: Decodable, Equatable, Sendable {
     let isDay: Bool
     let precipitationProbability: Int?
     let precipitationNext3h: Int?
+    let airQuality: AirQuality?
     let spoken: String
   }
 
@@ -25,7 +26,6 @@ struct WeatherSnapshot: Decodable, Equatable, Sendable {
 
   let city: String
   let link: URL
-  let airQuality: AirQuality?
   let hours: [Hour]
 
   init(json: String) throws {
@@ -52,7 +52,6 @@ extension WeatherSnapshot.Hour {
 struct Forecast: Equatable, Sendable {
   let city: String
   let link: URL?
-  let airQuality: WeatherSnapshot.AirQuality?
   let now: WeatherSnapshot.Hour
   let next: [WeatherSnapshot.Hour]
 }
@@ -82,8 +81,6 @@ extension WeatherSnapshot {
     Forecast(
       city: city,
       link: link,
-      // Unlike the hours, it only describes the time of the update.
-      airQuality: index < 3 ? airQuality : nil,
       now: hours[index],
       next: Array(hours[(index + 1)...].prefix(5)))
   }

@@ -54,6 +54,11 @@
     "description": "On widgets, which cannot count the minutes.",
     "placeholders": {"time": {"type": "String"}}
   },
+  "updatedOnDay": "Updated {day} {time}",
+  "@updatedOnDay": {
+    "description": "On widgets, once the day of the update is over. The day is short, like Thu or 木.",
+    "placeholders": {"day": {"type": "String"}, "time": {"type": "String"}}
+  },
   "updatedJustNow": "Updated just now",
   "updatedMinutesAgo": "{minutes, plural, =1{Updated 1 minute ago} other{Updated {minutes} minutes ago}}",
   "@updatedMinutesAgo": {"placeholders": {"minutes": {"type": "int"}}},

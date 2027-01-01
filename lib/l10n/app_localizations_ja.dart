@@ -146,6 +146,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String updatedOnDay(String day, String time) {
+    return '$day曜 $time更新';
+  }
+
+  @override
   String get updatedJustNow => 'たった今更新';
 
   @override

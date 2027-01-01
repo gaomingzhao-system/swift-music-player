@@ -275,6 +275,12 @@ abstract class AppLocalizations {
   /// **'Updated {time}'**
   String updatedAt(String time);
 
+  /// On widgets, once the day of the update is over. The day is short, like Thu or 木.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {day} {time}'**
+  String updatedOnDay(String day, String time);
+
   /// No description provided for @updatedJustNow.
   ///
   /// In en, this message translates to:

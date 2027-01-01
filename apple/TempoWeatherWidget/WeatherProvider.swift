@@ -41,12 +41,12 @@ extension Forecast {
         isDay: true,
         precipitationProbability: nil,
         precipitationNext3h: nil,
+        airQuality: nil,
         spoken: String(localized: "Partly cloudy"))
     }
     return Forecast(
       city: String(localized: "Tokyo"),
       link: nil,
-      airQuality: nil,
       now: hours[0],
       next: Array(hours[1...]))
   }

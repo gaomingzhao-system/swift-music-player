@@ -12,8 +12,6 @@ internal data class WeatherSnapshot(
     val placeId: String,
     val city: String,
     val link: String,
-    val updatedLabel: String,
-    val airQuality: AirQuality?,
     val hours: List<Hour>,
 ) {
     data class AirQuality(val index: Int, val label: String)
@@ -29,6 +27,8 @@ internal data class WeatherSnapshot(
         val isDay: Boolean,
         val precipitationProbability: Int?,
         val precipitationNext3h: Int?,
+        val airQuality: AirQuality?,
+        val updatedLabel: String,
         val spoken: String,
     )
 
@@ -59,10 +59,6 @@ internal data class WeatherSnapshot(
                 placeId = json.getString("placeId"),
                 city = json.getString("city"),
                 link = json.getString("link"),
-                updatedLabel = json.getString("updatedLabel"),
-                airQuality = json.optJSONObject("airQuality")?.let {
-                    AirQuality(index = it.getInt("index"), label = it.getString("label"))
-                },
                 hours = json.getJSONArray("hours").let { hours ->
                     List(hours.length()) { hourOf(hours.getJSONObject(it)) }
                 },
@@ -79,6 +75,10 @@ internal data class WeatherSnapshot(
                 isDay = json.getBoolean("isDay"),
                 precipitationProbability = json.orNull("precipitationProbability", JSONObject::getInt),
                 precipitationNext3h = json.orNull("precipitationNext3h", JSONObject::getInt),
+                airQuality = json.optJSONObject("airQuality")?.let {
+                    AirQuality(index = it.getInt("index"), label = it.getString("label"))
+                },
+                updatedLabel = json.getString("updatedLabel"),
                 spoken = json.getString("spoken"),
             )
 

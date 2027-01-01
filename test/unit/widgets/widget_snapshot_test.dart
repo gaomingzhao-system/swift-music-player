@@ -45,9 +45,14 @@ void main() {
       (json['hours']! as List).cast();
 
   test('has exactly the shape that the native widgets read', () {
-    final json = jsonOf(airQuality: airQualityOfTokyo())
-      // The only text in the time zone of the device.
-      ..['updatedLabel'] = 'Updated 9:50\u202fAM';
+    final json = jsonOf(airQuality: airQualityOfTokyo());
+    for (final (i, hour) in hoursOf(json).indexed) {
+      // The only text in the time zone of the device. This one is in Tokyo,
+      // where midnight is fifteen hours after the one that has begun.
+      hour['updatedLabel'] = i < 15
+          ? 'Updated 9:50\u202fAM'
+          : 'Updated Thu 9:50\u202fAM';
+    }
     final file = File('test/fixtures/widget_snapshot.json');
     if (Platform.environment['UPDATE_FIXTURES'] != null) {
       const encoder = JsonEncoder.withIndent('  ');
@@ -64,7 +69,6 @@ void main() {
       json,
       containsPair('link', 'tempoweather://app/weather/${tokyo.id}'),
     );
-    expect(json['airQuality'], {'index': 97, 'label': 'Moderate'});
     expect(
       hoursOf(json).first,
       allOf([
@@ -76,6 +80,7 @@ void main() {
         containsPair('conditionCode', 0),
         containsPair('condition', 'Sunny'),
         containsPair('isDay', true),
+        containsPair('airQuality', {'index': 97, 'label': 'Moderate'}),
       ]),
     );
   });
@@ -115,6 +120,35 @@ void main() {
     );
   });
 
+  test('names the day of the update once it is over', () {
+    final updatedAt = captured.toLocal();
+    for (final hour in hoursOf(jsonOf())) {
+      final time = DateTime.fromMillisecondsSinceEpoch(hour['time']! as int);
+      expect(
+        hour['updatedLabel'],
+        time.day == updatedAt.day
+            ? 'Updated ${english.time(updatedAt)}'
+            : 'Updated ${english.weekdayName(updatedAt)} '
+                  '${english.time(updatedAt)}',
+      );
+    }
+  });
+
+  test('takes the air quality from the forecast, as far as it goes', () {
+    final report = airQualityOfTokyo();
+    final hours = hoursOf(jsonOf(airQuality: report));
+    final tomorrow = report.hourly.firstWhere(
+      (air) => air.time == DateTime.utc(2027, 1, 1, 9),
+    );
+    expect(hours[24]['airQuality'], containsPair('index', tomorrow.usAqi));
+    expect(hours[24]['airQuality'], isNot(hours.first['airQuality']));
+
+    final short = report.copyWith(hourly: report.hourly.sublist(0, 12));
+    final known = hoursOf(jsonOf(airQuality: short));
+    expect(known.first['airQuality'], isNotNull);
+    expect(known.last['airQuality'], isNull);
+  });
+
   test('uses the units and the language of the app', () {
     final json = jsonOf(
       format: WeatherFormat(
@@ -125,7 +159,8 @@ void main() {
     );
     final hours = hoursOf(json);
 
-    expect(json['updatedLabel'], endsWith('更新'));
+    expect(hours.first['updatedLabel'], endsWith('更新'));
+    expect(hours.last['updatedLabel'], contains('曜 '));
     expect(hours.first['label'], '今');
     expect(hours.first['temperature'], '41°');
     expect(hours.first['condition'], '快晴');
@@ -135,7 +170,7 @@ void main() {
   test('copes with a place that has no air quality and no name', () {
     final json = jsonOf(place: tromso.copyWith(name: '', countryCode: null));
 
-    expect(json['airQuality'], isNull);
+    expect(hoursOf(json).first['airQuality'], isNull);
     expect(json['city'], 'Current location');
   });
 

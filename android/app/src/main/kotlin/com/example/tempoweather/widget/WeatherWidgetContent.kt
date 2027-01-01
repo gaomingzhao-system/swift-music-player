@@ -108,7 +108,7 @@ private fun Weather(snapshot: WeatherSnapshot, present: Hour, next: List<Hour>) 
                 Hours(next.take(columns), GlanceModifier.fillMaxWidth(), showsChance = moreLines >= 1)
                 if (moreLines >= 2) {
                     Spacer(GlanceModifier.defaultWeight())
-                    Extras(snapshot, present, showsAge = size.width >= 300.dp)
+                    Extras(present, showsAge = size.width >= 300.dp)
                 }
             }
         }
@@ -201,7 +201,7 @@ private val Hour.notableChance: Int?
 
 /** The chance of rain in the next three hours, the air quality and the age of the forecast. */
 @Composable
-private fun Extras(snapshot: WeatherSnapshot, present: Hour, showsAge: Boolean) {
+private fun Extras(present: Hour, showsAge: Boolean) {
     val context = LocalContext.current
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         present.precipitationNext3h?.let {
@@ -216,14 +216,14 @@ private fun Extras(snapshot: WeatherSnapshot, present: Hour, showsAge: Boolean) 
             Spacer(GlanceModifier.width(12.dp))
         }
         Detail(
-            snapshot.airQuality?.let {
+            present.airQuality?.let {
                 context.getString(R.string.widget_air_quality, it.index, it.label)
             }.orEmpty(),
             modifier = GlanceModifier.defaultWeight(),
         )
         if (showsAge) {
             Spacer(GlanceModifier.width(8.dp))
-            Detail(snapshot.updatedLabel)
+            Detail(present.updatedLabel)
         }
     }
 }

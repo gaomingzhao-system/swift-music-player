@@ -35,6 +35,7 @@
   "conditionMostlyClearNight": "晴れ",
 
   "updatedAt": "{time}更新",
+  "updatedOnDay": "{day}曜 {time}更新",
   "updatedJustNow": "たった今更新",
   "updatedMinutesAgo": "{minutes, plural, other{{minutes}分前に更新}}",
   "updatedHoursAgo": "{hours, plural, other{{hours}時間前に更新}}",
