@@ -1,11 +1,14 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/core/network/api_failure.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/briefing_card.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashboard_skeleton.dart';
+import 'package:tempo_weather_app/features/weather/presentation/dashboard/data_status.dart';
 
 import '../support/fakes.dart';
 import '../support/fixtures.dart';
@@ -80,9 +83,9 @@ void main() {
       places: _onlyTokyo,
       weather: weather,
     );
-    final status = find.textContaining(
-      'The weather service has a problem · Updated 3 hours ago · Try again',
-    );
+    final status = find.text('Try again');
+    expect(find.text('The weather service has a problem ·'), findsOneWidget);
+    expect(find.text('Updated 3 hours ago ·'), findsOneWidget);
     expect(status, findsOneWidget);
     expect(find.text('Tokyo'), findsWidgets);
 
@@ -98,6 +101,53 @@ void main() {
     expect(find.text('Updated just now'), findsOneWidget);
     await app.close();
   });
+
+  for (final textScale in [1.0, 3.1]) {
+    testWidgets('a failed update stays readable at text size $textScale', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      final app = await TestApp.pump(
+        tester,
+        size: const Size(360, 1600),
+        places: _onlyTokyo,
+        textScale: textScale,
+        weather: FakeWeatherRepository(
+          answer: (_) => const Failure(UnreachableFailure()),
+          disk: (
+            data: weatherOf(tokyo),
+            fetchedAt: captured.subtract(const Duration(minutes: 35)),
+            isElsewhere: false,
+          ),
+        ),
+      );
+      final parts = find.descendant(
+        of: find.byType(DataStatus),
+        matching: find.byType(Text),
+      );
+      expect(parts, findsNWidgets(3));
+      final status = tester.getRect(find.byType(DataStatus));
+      for (final element in parts.evaluate()) {
+        final part = tester.getRect(find.byWidget(element.widget));
+        expect(status.expandToInclude(part), status);
+      }
+      expect(status.right, lessThanOrEqualTo(360));
+      expect(status.height, greaterThanOrEqualTo(48));
+      final card = tester.getRect(find.byType(BriefingCard));
+      expect(status.bottom, lessThan(card.top));
+      expect(
+        tester.getSemantics(find.text('Try again')),
+        isSemantics(
+          label: 'Can’t reach the weather service\nUpdated 35 minutes ago\nTry again',
+          isButton: true,
+          isLiveRegion: true,
+          hasTapAction: true,
+        ),
+      );
+      handle.dispose();
+      await app.close();
+    });
+  }
 
   testWidgets('no air quality is not a failure', (tester) async {
     final app = await TestApp.pump(

@@ -34,36 +34,40 @@ class const DataStatus({required final Place place, super.key})
       );
     }
     if (weather.error case final error?) {
-      return Semantics(
-        liveRegion: true,
-        child: InkWell(
-          borderRadius: .circular(8),
-          onTap: () => unawaited(ref.refreshWeather()),
-          child: Padding(
-            padding: const .symmetric(vertical: 6),
-            child: Row(
-              mainAxisSize: .min,
-              children: [
-                Icon(AppIcons.offline, size: 16, color: colors.caution),
-                const SizedBox(width: 6),
-                Flexible(
-                  child: Text.rich(
-                    TextSpan(
+      final warning = style?.copyWith(color: colors.caution);
+      final title = failureText(error, l10n).$1;
+      return MergeSemantics(
+        child: Semantics(
+          liveRegion: true,
+          button: true,
+          child: InkWell(
+            borderRadius: .circular(8),
+            onTap: () => unawaited(ref.refreshWeather()),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: kMinInteractiveDimension,
+              ),
+              child: Row(
+                mainAxisSize: .min,
+                children: [
+                  Icon(AppIcons.offline, size: 16, color: colors.caution),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    // Breaks between the parts before it breaks inside one.
+                    child: Wrap(
+                      spacing: 4,
                       children: [
-                        TextSpan(text: failureText(error, l10n).$1),
-                        TextSpan(text: ' · $age · '),
-                        TextSpan(
-                          text: l10n.actionRetry,
-                          style: const TextStyle(fontWeight: .w700),
+                        Text('$title ·', semanticsLabel: title, style: warning),
+                        Text('$age ·', semanticsLabel: age, style: warning),
+                        Text(
+                          l10n.actionRetry,
+                          style: warning?.copyWith(fontWeight: .w700),
                         ),
                       ],
                     ),
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                    style: style?.copyWith(color: colors.caution),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

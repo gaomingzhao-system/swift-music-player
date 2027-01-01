@@ -154,9 +154,12 @@ class const CurrentSummary({
             ],
           ),
         ),
-        const SizedBox(height: 6),
-        SizedBox(
-          height: 36,
+        ConstrainedBox(
+          // The same for a line of text and for a button, so that nothing
+          // moves when one takes the place of the other.
+          constraints: const BoxConstraints(
+            minHeight: kMinInteractiveDimension,
+          ),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: AnimatedSwitcher(

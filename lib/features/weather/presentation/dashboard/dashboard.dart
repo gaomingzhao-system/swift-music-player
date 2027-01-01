@@ -117,7 +117,7 @@ class _DashboardState extends ConsumerState<Dashboard> {
                   SliverPadding(
                     padding: .fromLTRB(
                       layout.margin,
-                      16,
+                      10,
                       layout.margin,
                       24 + bottom,
                     ),
