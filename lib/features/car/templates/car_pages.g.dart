@@ -117,19 +117,19 @@ final class CarOverviewProvider
   }
 }
 
-String _$carOverviewHash() => r'ac53fff4ba4976a21156c734c9ae1896689e7128';
+String _$carOverviewHash() => r'65bc05a03eeb4d135af504213b4f7e6b8c6ba401';
 
-/// The page about one place. Android Auto shows four rows at most.
+/// The page about the [opened] place. Android Auto shows four rows at most.
 
 @ProviderFor(carPlacePage)
 final carPlacePageProvider = CarPlacePageFamily._();
 
-/// The page about one place. Android Auto shows four rows at most.
+/// The page about the [opened] place. Android Auto shows four rows at most.
 
 final class CarPlacePageProvider
     extends $FunctionalProvider<CarPage, CarPage, CarPage>
     with $Provider<CarPage> {
-  /// The page about one place. Android Auto shows four rows at most.
+  /// The page about the [opened] place. Android Auto shows four rows at most.
   CarPlacePageProvider._({
     required CarPlacePageFamily super.from,
     required Place super.argument,
@@ -181,9 +181,9 @@ final class CarPlacePageProvider
   }
 }
 
-String _$carPlacePageHash() => r'033cb4b3c3853576f6874c1306b5380bd052ffd3';
+String _$carPlacePageHash() => r'a54fe6200079445c35c479ed82107bf9356b972d';
 
-/// The page about one place. Android Auto shows four rows at most.
+/// The page about the [opened] place. Android Auto shows four rows at most.
 
 final class CarPlacePageFamily extends $Family
     with $FunctionalFamilyOverride<CarPage, Place> {
@@ -196,10 +196,10 @@ final class CarPlacePageFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// The page about one place. Android Auto shows four rows at most.
+  /// The page about the [opened] place. Android Auto shows four rows at most.
 
-  CarPlacePageProvider call(Place place) =>
-      CarPlacePageProvider._(argument: place, from: this);
+  CarPlacePageProvider call(Place opened) =>
+      CarPlacePageProvider._(argument: opened, from: this);
 
   @override
   String toString() => r'carPlacePageProvider';

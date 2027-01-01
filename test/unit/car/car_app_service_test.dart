@@ -208,6 +208,30 @@ void main() {
     );
   });
 
+  test('the open page about the position of the device moves along', () {
+    drive(
+      (async) {
+        display.appear();
+        async.elapse(const Duration(seconds: 1));
+        unawaited(display.onOpen!(Place.deviceId));
+        async.elapse(const Duration(seconds: 1));
+        expect(display.log, ['overview', 'open Current location']);
+
+        locator.fix = const DeviceFound(latitude: 69.65, longitude: 18.96);
+        async.elapse(const Duration(minutes: 11));
+        weather.requested.clear();
+        async.elapse(const Duration(hours: 1));
+        // The position the car has left is not called "Tokyo" for nothing.
+        expect(weather.requested, everyElement(isEmpty));
+        expect(weather.requested, isNotEmpty);
+      },
+      places: SavedPlaces(
+        device: tokyo.copyWith(id: Place.deviceId),
+        followsDevice: true,
+      ),
+    );
+  });
+
   test('survives a car that leaves in the middle of an update', () {
     drive((async) {
       display

@@ -31,6 +31,9 @@ sealed class const SavedPlaces._() with _$SavedPlaces {
 
   bool contains(Place place) => byId(place.id) != null;
 
+  /// [place] as the list has it now. The device keeps its id when it moves.
+  Place latest(Place place) => byId(place.id) ?? place;
+
   /// Adds [city] to the end, or updates it where it is.
   SavedPlaces withCity(Place city) => copyWith(
     cities: [

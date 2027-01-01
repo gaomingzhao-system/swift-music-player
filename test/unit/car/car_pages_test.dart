@@ -255,4 +255,26 @@ void main() {
       CarRow(title: 'Air quality', detail: '97 · Moderate'),
     ]);
   });
+
+  test('the page about the device moves along with it', () async {
+    final here = tokyo.copyWith(id: Place.deviceId);
+    final scope = await start(
+      places: SavedPlaces(device: here, followsDevice: true),
+      weather: FixtureWeather(
+        report: (place) => weatherOf(place.latitude > 60 ? tromso : tokyo),
+      ),
+    );
+    CarPage page() => scope.read(carPlacePageProvider(here));
+    String present() => page().sections.single.rows.first.detail;
+    final titles = titlesOf(page());
+    expect(page().title, 'Current location');
+    expect(present(), startsWith('5°'));
+
+    scope
+        .read(savedPlacesProvider.notifier)
+        .setDevice(tromso.copyWith(id: Place.deviceId, name: 'Tromsdalen'));
+    await pumpEventQueue();
+    expect(present(), startsWith('−2°'));
+    expect(titlesOf(page()), titles);
+  });
 }

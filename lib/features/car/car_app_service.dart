@@ -74,7 +74,11 @@ class CarAppService extends _$CarAppService {
     _placePage = null;
   }
 
-  Set<Place> get _shownPlaces => {...ref.read(carPlacesProvider), ?_openPlace};
+  Set<Place> get _shownPlaces => {
+    ...ref.read(carPlacesProvider),
+    if (_openPlace case final place?)
+      ref.read(savedPlacesProvider).latest(place),
+  };
 
   void _keepUpToDate(DateTime now) {
     if (_locatedAt == null || now.difference(_locatedAt!) >= _locatingPause) {

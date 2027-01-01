@@ -13,7 +13,6 @@ import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_
 import 'package:tempo_weather_app/features/car/templates/car_images.dart';
 import 'package:tempo_weather_app/features/car/templates/car_page.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
-import 'package:tempo_weather_app/features/locations/presentation/place_name.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
 import 'package:tempo_weather_app/features/settings/presentation/locale_provider.dart';
 import 'package:tempo_weather_app/features/weather/domain/precipitation_outlook.dart';
@@ -22,6 +21,7 @@ import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 import 'package:tempo_weather_app/features/weather/presentation/metric_summary.dart';
 import 'package:tempo_weather_app/features/weather/presentation/weather_moment_provider.dart';
 import 'package:tempo_weather_app/features/weather/presentation/weather_notifier.dart';
+import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 part 'car_pages.g.dart';
 
@@ -55,8 +55,7 @@ CarPage carOverview(Ref ref) {
     sections: switch (ref.watch(carPlacesProvider)) {
       [final here, ...final others] => [
         CarSection(
-          // The name of the area changes on the way.
-          title: here.isDeviceLocation ? l10n.currentLocation : here.name,
+          title: _titleOf(here, l10n),
           note: _freshness(ref, here),
           rows: _rowsForDrive(ref, here),
         ),
@@ -71,16 +70,20 @@ CarPage carOverview(Ref ref) {
   );
 }
 
-/// The page about one place. Android Auto shows four rows at most.
+/// The page about the [opened] place. Android Auto shows four rows at most.
 @riverpod
-CarPage carPlacePage(Ref ref, Place place) {
+CarPage carPlacePage(Ref ref, Place opened) {
   final format = ref.watch(weatherFormatProvider);
   final l10n = format.l10n;
+  // The device has moved on since.
+  final place = ref.watch(
+    savedPlacesProvider.select((places) => places.latest(opened)),
+  );
   final report = _reportOf(ref, place);
   final now = ref.watch(weatherNowProvider(place));
   final chance = report?.highestChance(now!.time, hours: _hoursAhead);
   return CarPage(
-    title: place.displayName(l10n),
+    title: _titleOf(place, l10n),
     sections: [
       CarSection(
         title: '',
@@ -105,6 +108,10 @@ CarPage carPlacePage(Ref ref, Place place) {
     ],
   );
 }
+
+/// The name of the area around the device would change on the way.
+String _titleOf(Place place, AppLocalizations l10n) =>
+    place.isDeviceLocation ? l10n.currentLocation : place.name;
 
 /// The same three rows whatever happens, so that the driver finds everything
 /// in its usual place.
@@ -155,7 +162,7 @@ CarRow _rowForPlace(Ref ref, Place place) {
   final format = ref.watch(weatherFormatProvider);
   final now = ref.watch(weatherNowProvider(place));
   return CarRow(
-    title: place.displayName(format.l10n),
+    title: _titleOf(place, format.l10n),
     detail: now == null ? _none : _joined(_sky(now, format)),
     image: _imageOf(now),
     opensPlaceId: place.id,
