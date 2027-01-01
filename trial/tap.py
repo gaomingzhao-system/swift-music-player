@@ -11,7 +11,7 @@ def screen():
 
 
 words, press = sys.argv[1], sys.argv[2:] == ['long']
-for _ in range(8):
+for _ in range(4):
     for node in re.findall(r'<node [^>]*>', screen()):
         labels = ' '.join(re.findall(r'(?:text|content-desc|hint)="([^"]*)"', node))
         if words.lower() not in labels.lower():
@@ -24,3 +24,4 @@ for _ in range(8):
         sys.exit()
     time.sleep(2)
 print('not found:', words)
+sys.exit(1)

@@ -66,7 +66,7 @@ jobs:
       - name: Build, and load the emulator at the same time
         run: |
           (yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator platform-tools "system-images;android-37.0;google_apis;x86_64" > emulator.log 2>&1; echo "sdkmanager $?") &
-          flutter build apk --debug --target-platform android-x64
+          flutter build apk --release --target-platform android-x64
           wait
       - run: bash trial/android.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -92,7 +92,7 @@ jobs:
       - name: Build, and load the emulator at the same time
         run: |
           (yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install emulator platform-tools "system-images;android-36.1;android-automotive-playstore;x86_64" > emulator.log 2>&1; echo "sdkmanager $?") &
-          flutter build apk --debug --target-platform android-x64
+          flutter build apk --release --target-platform android-x64
           wait
       - run: bash trial/car.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
