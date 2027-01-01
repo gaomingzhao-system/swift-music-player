@@ -109,7 +109,7 @@ Icons, sky, charts and the moon are drawn with `CustomPainter`, so there are no 
 | Shortcut | Action |
 | :--- | :--- |
 | <kbd>Cmd/Ctrl</kbd>+<kbd>K</kbd> | Search for a place |
-| <kbd>Cmd/Ctrl</kbd>+<kbd>R</kbd>, <kbd>F5</kbd> | Refresh |
+| <kbd>Cmd/Ctrl</kbd>+<kbd>R</kbd>, or <kbd>F5</kbd> on Windows and Linux | Refresh |
 | <kbd>Cmd/Ctrl</kbd>+<kbd>[</kbd>, <kbd>]</kbd> | Previous or next place |
 | <kbd>Cmd/Ctrl</kbd>+<kbd>,</kbd> | Settings |
 | <kbd>Esc</kbd> | Close the page |
@@ -182,7 +182,7 @@ npx skills add vercel-labs/skills --skill find-skills --yes
 
 ## Tests
 
-`flutter test` runs about 300 tests. They read answers captured from Open-Meteo and never use the network. The native side has tests of its own that read the same widget snapshot as the Dart tests, so both ends agree on the format:
+`flutter test` runs almost 400 tests. They read answers captured from Open-Meteo and never use the network. The native side has tests of its own that read the same widget snapshot as the Dart tests, so both ends agree on the format:
 
 ```bash
 flutter build apk --config-only     # once after cloning, creates android/gradlew
@@ -223,6 +223,6 @@ There are no accounts, no analytics and no servers of our own. Open-Meteo receiv
 
 ## Credits and licence
 
-Weather data by [Open-Meteo.com](https://open-meteo.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free API is for non-commercial use and allows 10,000 calls a day; the app makes two for each place it refreshes. Places come from [GeoNames](https://www.geonames.org).
+Weather data by [Open-Meteo.com](https://open-meteo.com), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free API is for non-commercial use and allows 10,000 calls a day. The app sends two requests for each place it refreshes, but they ask for a lot, and [Open-Meteo counts](https://open-meteo.com/en/pricing) one call for every ten variables and two weeks: about nine together. Places come from [GeoNames](https://www.geonames.org).
 
 The code is available under the [Apache License 2.0](LICENSE).
