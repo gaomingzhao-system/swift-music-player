@@ -30,7 +30,26 @@ internal data class WeatherSnapshot(
         val airQuality: AirQuality?,
         val updatedLabel: String,
         val spoken: String,
-    )
+    ) {
+        /** The chance of rain or snow, unless it is too low to be worth a line. */
+        val notableChance: Int?
+            get() = precipitationProbability?.takeIf { it >= NOTABLE_CHANCE }
+
+        /**
+         * Everything about a widget that shows this hour and the [next] ones. A screen reader takes
+         * the whole widget for one button, and would skip the texts on it.
+         */
+        fun describe(next: List<Hour>, showsAge: Boolean): String =
+            buildList {
+                add(spoken)
+                airQuality?.let { add("AQI ${it.index} ${it.label}") }
+                for (hour in next) {
+                    val chance = hour.notableChance?.let { "$it%" }
+                    add(listOfNotNull(hour.label, hour.condition, hour.temperature, chance).joinToString())
+                }
+                if (showsAge) add(updatedLabel)
+            }.joinToString("\n")
+    }
 
     /** When each of the [hours] is over. */
     private val ends: List<Long> =
@@ -45,6 +64,7 @@ internal data class WeatherSnapshot(
 
     companion object {
         private const val HOUR_MILLIS = 3_600_000L
+        private const val NOTABLE_CHANCE = 20
 
         /** Null if nothing was saved yet, or if another version of the app has saved it. */
         fun parse(json: String?): WeatherSnapshot? =

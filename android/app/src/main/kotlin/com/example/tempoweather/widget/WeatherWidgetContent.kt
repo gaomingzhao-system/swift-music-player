@@ -50,15 +50,16 @@ private val HOUR_ICON = 28.dp
 
 private const val MAX_HOURS = 5
 
-/** A lower chance of rain is not worth a line. */
-private const val NOTABLE_CHANCE = 20
-
 @Composable
 internal fun WeatherWidgetContent(snapshot: WeatherSnapshot?, now: Long) = GlanceTheme {
     val context = LocalContext.current
     val hours = snapshot?.hoursFrom(now).orEmpty()
     val present = hours.firstOrNull()
-    val spoken = present?.spoken ?: context.getString(R.string.widget_empty)
+    val size = LocalSize.current - DpSize(PADDING * 2, PADDING * 2)
+    val room = roomIn(size)
+    val next = hours.drop(1).take(room.hours)
+    val description =
+        present?.describe(next, room.showsAge) ?: context.getString(R.string.widget_empty)
     Box(
         modifier = GlanceModifier
             .fillMaxSize()
@@ -66,13 +67,13 @@ internal fun WeatherWidgetContent(snapshot: WeatherSnapshot?, now: Long) = Glanc
             .background(GlanceTheme.colors.widgetBackground)
             .cornerRadius(android.R.dimen.system_app_widget_background_radius)
             .clickable(actionStartActivity(openApp(context, snapshot?.link)))
-            .semantics { contentDescription = spoken }
+            .semantics { contentDescription = description }
             .padding(PADDING),
     ) {
         if (snapshot == null || present == null) {
             OpenAppHint()
         } else {
-            Weather(snapshot, present, next = hours.drop(1))
+            Weather(snapshot.city, present, next, room, size)
         }
     }
 }
@@ -89,41 +90,65 @@ private fun openApp(context: Context, link: String?): Intent =
         MainActivity::class.java,
     )
 
+/** What fits into the widget besides the present weather. */
+private data class Room(
+    /** How many of the next hours. They go beside the present weather or, if it [isTall], below. */
+    val hours: Int = 0,
+    val isTall: Boolean = false,
+    val showsChance: Boolean = false,
+    val showsExtras: Boolean = false,
+    val showsAge: Boolean = false,
+)
+
 /**
- * Shows as much as there is room for. Large text takes that room, too, so the widget then shows less
- * instead of cutting everything off.
+ * Large text takes room, too, so the widget then shows less instead of cutting everything off.
  */
 @Composable
-private fun Weather(snapshot: WeatherSnapshot, present: Hour, next: List<Hour>) {
-    val size = LocalSize.current - DpSize(PADDING * 2, PADDING * 2)
+private fun roomIn(size: DpSize): Room {
     val columns = (size.width / (12.sp.toDp() * 3)).toInt()
     val headerHeight = maxOf(44.sp.line(), 16.sp.line() + 14.sp.line() + 12.sp.line())
     val hoursHeight = 12.sp.line() + HOUR_ICON + 14.sp.line()
-    when {
+    return when {
         columns >= 4 && size.height >= headerHeight + hoursHeight -> {
             val moreLines = ((size.height - headerHeight - hoursHeight) / 12.sp.line()).toInt()
+            Room(
+                hours = minOf(columns, MAX_HOURS),
+                isTall = true,
+                showsChance = moreLines >= 1,
+                showsExtras = moreLines >= 2,
+                showsAge = moreLines >= 2 && size.width >= 300.dp,
+            )
+        }
+        columns >= 5 && size.height >= hoursHeight ->
+            Room(
+                hours = minOf(columns / 2, MAX_HOURS),
+                showsChance = size.height >= hoursHeight + 12.sp.line(),
+            )
+        else -> Room()
+    }
+}
+
+@Composable
+private fun Weather(city: String, present: Hour, next: List<Hour>, room: Room, size: DpSize) {
+    when {
+        room.isTall ->
             Column(GlanceModifier.fillMaxSize()) {
-                Header(snapshot.city, present)
+                Header(city, present)
                 Spacer(GlanceModifier.defaultWeight())
-                Hours(next.take(columns), GlanceModifier.fillMaxWidth(), showsChance = moreLines >= 1)
-                if (moreLines >= 2) {
+                Hours(next, GlanceModifier.fillMaxWidth(), room.showsChance)
+                if (room.showsExtras) {
                     Spacer(GlanceModifier.defaultWeight())
-                    Extras(present, showsAge = size.width >= 300.dp)
+                    Extras(present, room.showsAge)
                 }
             }
-        }
-        columns >= 5 && size.height >= hoursHeight -> {
+        room.hours > 0 -> {
             val presentSize = DpSize(size.width * 0.45f, size.height)
             Row(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-                Present(snapshot.city, present, presentSize, GlanceModifier.width(presentSize.width))
-                Hours(
-                    next.take(columns / 2),
-                    GlanceModifier.defaultWeight(),
-                    showsChance = size.height >= hoursHeight + 12.sp.line(),
-                )
+                Present(city, present, presentSize, GlanceModifier.width(presentSize.width))
+                Hours(next, GlanceModifier.defaultWeight(), room.showsChance)
             }
         }
-        else -> Present(snapshot.city, present, size, GlanceModifier.fillMaxSize())
+        else -> Present(city, present, size, GlanceModifier.fillMaxSize())
     }
 }
 
@@ -175,10 +200,9 @@ private fun Header(city: String, hour: Hour) {
 
 @Composable
 private fun Hours(hours: List<Hour>, modifier: GlanceModifier, showsChance: Boolean) {
-    val shown = hours.take(MAX_HOURS)
-    val hasChanceLine = showsChance && shown.any { it.notableChance != null }
+    val hasChanceLine = showsChance && hours.any { it.notableChance != null }
     Row(modifier) {
-        for (hour in shown) {
+        for (hour in hours) {
             Column(
                 GlanceModifier.defaultWeight(),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -195,9 +219,6 @@ private fun Hours(hours: List<Hour>, modifier: GlanceModifier, showsChance: Bool
         }
     }
 }
-
-private val Hour.notableChance: Int?
-    get() = precipitationProbability?.takeIf { it >= NOTABLE_CHANCE }
 
 /** The chance of rain in the next three hours, the air quality and the age of the forecast. */
 @Composable

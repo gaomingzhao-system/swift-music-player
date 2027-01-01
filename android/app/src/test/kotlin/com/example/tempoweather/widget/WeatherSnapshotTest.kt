@@ -42,6 +42,22 @@ class WeatherSnapshotTest {
     }
 
     @Test
+    fun `tells a screen reader what the widget shows`() {
+        val present = hours[0]
+        assertEquals(
+            "Tokyo, Sunny, 5°, Feels like 2°, High 9°, low 2°, 0% chance of precipitation\n" +
+                "AQI 97 Moderate",
+            present.describe(next = emptyList(), showsAge = false),
+        )
+
+        val rain = hours[2].copy(condition = "Rain", precipitationProbability = 60)
+        assertEquals(
+            listOf("10\u202fAM, Sunny, 6°", "11\u202fAM, Rain, 7°, 60%", "Updated 9:50\u202fAM"),
+            present.describe(next = listOf(hours[1], rain), showsAge = true).lines().drop(2),
+        )
+    }
+
+    @Test
     fun `starts with the reported weather`() {
         val updatedAt = hours[0].time
 
