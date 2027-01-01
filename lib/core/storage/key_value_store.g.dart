@@ -52,4 +52,4 @@ final class KeyValueStoreProvider
   }
 }
 
-String _$keyValueStoreHash() => r'105a77375d9fafa16b2e63c3fc210cd47430c270';
+String _$keyValueStoreHash() => r'bb44c92a5bdebd07f8babc0023e15bf1d9632cd5';

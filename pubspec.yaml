@@ -29,6 +29,7 @@ dependencies:
   material_ui: ^1.14.0
   native_dio_adapter: ^1.8.1
   package_info_plus: ^10.2.2
+  path_provider: ^2.1.7
   riverpod_annotation: ^4.0.8
   shared_preferences: ^2.5.6
   url_launcher: ^6.3.3
