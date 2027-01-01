@@ -70,15 +70,38 @@ sealed class const WeatherContextSnapshot._() with _$WeatherContextSnapshot {
   };
 
   Map<String, Object>? _describeAir() {
-    final scale = AirQualityScale.forCountry(place.countryCode);
+    final scale = AirQualityScale.forCountry(
+      place.countryCode,
+      timezone: report.timezone,
+    );
     final index = airQuality == null ? null : scale.indexOf(airQuality!);
     return index == null
         ? null
         : {
             '${scale.name}_index': index.round(),
-            'level': scale.levelOf(index).name,
+            'level': _levelsOf(scale)[scale.levelOf(index).index],
           };
   }
+
+  /// What the agencies behind the scales call their levels.
+  static List<String> _levelsOf(AirQualityScale scale) => switch (scale) {
+    .european => const [
+      'good',
+      'fair',
+      'moderate',
+      'poor',
+      'very poor',
+      'extremely poor',
+    ],
+    .us => const [
+      'good',
+      'moderate',
+      'unhealthy for sensitive groups',
+      'unhealthy',
+      'very unhealthy',
+      'hazardous',
+    ],
+  };
 
   static Map<String, Object> _describeHour(HourlyForecast hour) => {
     'time': _time(hour.time),

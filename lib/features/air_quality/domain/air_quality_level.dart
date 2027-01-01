@@ -9,8 +9,17 @@ enum AirQualityScale(final List<double> _bounds) {
   us([0, 50, 100, 150, 200, 300, 500]);
 
   /// The scale people in the country with this ISO code are used to.
-  factory forCountry(String? countryCode) =>
-      _europe.contains(countryCode) ? european : us;
+  ///
+  /// Where the device is may be known without the country. The IANA name of
+  /// the [timezone] then tells whether that is in Europe.
+  factory forCountry(String? countryCode, {required String? timezone}) =>
+      (countryCode == null
+          ? timezone != null &&
+                (timezone.startsWith('Europe/') ||
+                    _otherZonesInEurope.contains(timezone))
+          : _europe.contains(countryCode))
+      ? european
+      : us;
 
   static const _europe = {
     'AD', 'AL', 'AT', 'AX', 'BA', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', //
@@ -18,6 +27,12 @@ enum AirQualityScale(final List<double> _bounds) {
     'IM', 'IS', 'IT', 'JE', 'LI', 'LT', 'LU', 'LV', 'MC', 'MD', 'ME', 'MK',
     'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK', 'SM', 'UA',
     'VA', 'XK',
+  };
+
+  static const _otherZonesInEurope = {
+    'Africa/Ceuta', 'Arctic/Longyearbyen', 'Asia/Famagusta', 'Asia/Nicosia', //
+    'Atlantic/Azores', 'Atlantic/Canary', 'Atlantic/Faroe', 'Atlantic/Madeira',
+    'Atlantic/Reykjavik',
   };
 
   /// This index of the given [air].

@@ -50,7 +50,12 @@ final class const WeatherWidgetSnapshot({
       ),
       airQuality: airQuality == null
           ? null
-          : .of(airQuality.at(now), place: place, format: format),
+          : .of(
+              airQuality.at(now),
+              place: place,
+              timezone: report.timezone,
+              format: format,
+            ),
       hours: [
         for (final (i, hour) in ahead.indexed)
           .of(
@@ -180,9 +185,13 @@ final class const WidgetAirQuality({
   static WidgetAirQuality? of(
     AirQuality air, {
     required Place place,
+    required String timezone,
     required WeatherFormat format,
   }) {
-    final scale = AirQualityScale.forCountry(place.countryCode);
+    final scale = AirQualityScale.forCountry(
+      place.countryCode,
+      timezone: timezone,
+    );
     return switch (scale.indexOf(air)) {
       final index? => WidgetAirQuality(
         index: index.round(),

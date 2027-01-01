@@ -79,7 +79,10 @@ final class const DeterministicWeatherInsightService(
     }
 
     // The scale that the tile about the air shows as well.
-    final scale = AirQualityScale.forCountry(place.countryCode);
+    final scale = AirQualityScale.forCountry(
+      place.countryCode,
+      timezone: report.timezone,
+    );
     final index = airQuality == null ? null : scale.indexOf(airQuality);
     if (index != null && scale.levelOf(index).isUnhealthy) {
       final level = scale.levelName(scale.levelOf(index), l10n);

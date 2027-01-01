@@ -204,7 +204,10 @@ String _airAt(Ref ref, Place place, WeatherMoment? now) {
     airQualityProvider(place).select((state) => state.value?.data),
   );
   final air = report?.at(now.time);
-  final scale = AirQualityScale.forCountry(place.countryCode);
+  final scale = AirQualityScale.forCountry(
+    place.countryCode,
+    timezone: _reportOf(ref, place)?.timezone,
+  );
   final index = air == null ? null : scale.indexOf(air);
   if (index == null) return _none;
   final level = scale.levelName(scale.levelOf(index), format.l10n);

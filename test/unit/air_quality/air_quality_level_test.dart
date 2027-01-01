@@ -8,10 +8,18 @@ import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 void main() {
   test('Europeans get the European scale, everybody else the US one', () {
-    expect(AirQualityScale.forCountry('NO'), AirQualityScale.european);
-    expect(AirQualityScale.forCountry('GB'), AirQualityScale.european);
-    expect(AirQualityScale.forCountry('JP'), AirQualityScale.us);
-    expect(AirQualityScale.forCountry(null), AirQualityScale.us);
+    AirQualityScale scaleOf(String? country, [String? timezone]) =>
+        .forCountry(country, timezone: timezone);
+    expect(scaleOf('NO'), AirQualityScale.european);
+    expect(scaleOf('GB'), AirQualityScale.european);
+    expect(scaleOf('JP'), AirQualityScale.us);
+    expect(scaleOf(null), AirQualityScale.us);
+
+    // Windows and Linux do not say in which country the device is.
+    expect(scaleOf(null, 'Europe/Berlin'), AirQualityScale.european);
+    expect(scaleOf(null, 'Atlantic/Reykjavik'), AirQualityScale.european);
+    expect(scaleOf(null, 'Asia/Tokyo'), AirQualityScale.us);
+    expect(scaleOf('JP', 'Europe/Berlin'), AirQualityScale.us);
   });
 
   test('levels include their upper bound', () {

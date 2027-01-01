@@ -42,7 +42,7 @@ void main() {
       'wind_kmh': 5,
       'gusts_kmh': 21,
     });
-    expect(context['air_quality'], {'us_index': 97, 'level': 'fair'});
+    expect(context['air_quality'], {'us_index': 97, 'level': 'moderate'});
     expect(context['next_24_hours'], hasLength(8));
     expect((context['next_24_hours']! as List).first, {
       'time': '2026-12-31T09:00',
@@ -68,6 +68,28 @@ void main() {
       'uv_index': 3,
     });
     expect(context['tomorrow'], contains('high_c'));
+  });
+
+  test('names the quality of the air like the agency behind the index', () {
+    Object? airOf(AirQuality air, {String? country}) => contextOf(
+      WeatherContextSnapshot(
+        place: tokyo.copyWith(countryCode: country),
+        report: weatherOf(tokyo),
+        now: captured,
+        languageCode: 'en',
+        airQuality: air,
+      ),
+    )['air_quality'];
+
+    final air = AirQuality(time: captured, usAqi: 130, europeanAqi: 85);
+    expect(airOf(air, country: 'JP'), {
+      'us_index': 130,
+      'level': 'unhealthy for sensitive groups',
+    });
+    expect(airOf(air, country: 'NO'), {
+      'european_index': 85,
+      'level': 'very poor',
+    });
   });
 
   test('lists every time it is wet', () {

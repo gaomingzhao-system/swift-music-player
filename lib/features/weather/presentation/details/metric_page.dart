@@ -185,7 +185,10 @@ class _BodyState extends ConsumerState<_Body> {
     final air = ref.watch(
       airQualityProvider(place).select((state) => state.value?.data),
     );
-    final airScale = AirQualityScale.forCountry(place.countryCode);
+    final airScale = AirQualityScale.forCountry(
+      place.countryCode,
+      timezone: report.timezone,
+    );
     final airNow = air?.at(now);
     final colors = TempoColors.of(context);
     final details = MetricDetails(

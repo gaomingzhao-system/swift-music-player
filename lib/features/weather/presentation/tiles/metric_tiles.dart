@@ -69,7 +69,8 @@ class const _MetricTile({
   required final AirQuality? air,
   required final WeatherFormat format,
 }) extends StatelessWidget {
-  AirQualityScale get _airScale => .forCountry(place.countryCode);
+  AirQualityScale get _airScale =>
+      .forCountry(place.countryCode, timezone: report.timezone);
 
   @override
   Widget build(BuildContext context) {
