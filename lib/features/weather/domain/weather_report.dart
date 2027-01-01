@@ -123,7 +123,7 @@ sealed class const CurrentConditions._() with _$CurrentConditions {
   );
 }
 
-/// The forecast for one hour.
+/// The forecast for the hour that begins at [time].
 @freezed
 sealed class HourlyForecast with _$HourlyForecast {
   const factory({

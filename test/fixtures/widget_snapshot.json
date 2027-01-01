@@ -73,8 +73,8 @@
       "condition": "Partly cloudy",
       "isDay": true,
       "precipitationProbability": 0,
-      "precipitationNext3h": 0,
-      "spoken": "Tokyo, Partly cloudy, 8°, Feels like 6°, High 9°, low 2°, 0% chance of precipitation"
+      "precipitationNext3h": 6,
+      "spoken": "Tokyo, Partly cloudy, 8°, Feels like 6°, High 9°, low 2°, 6% chance of precipitation"
     },
     {
       "time": 1798693200000,
@@ -86,8 +86,8 @@
       "condition": "Mostly sunny",
       "isDay": true,
       "precipitationProbability": 0,
-      "precipitationNext3h": 6,
-      "spoken": "Tokyo, Mostly sunny, 9°, Feels like 6°, High 9°, low 2°, 6% chance of precipitation"
+      "precipitationNext3h": 14,
+      "spoken": "Tokyo, Mostly sunny, 9°, Feels like 6°, High 9°, low 2°, 14% chance of precipitation"
     },
     {
       "time": 1798696800000,
@@ -98,9 +98,9 @@
       "conditionCode": 1,
       "condition": "Mostly sunny",
       "isDay": true,
-      "precipitationProbability": 0,
-      "precipitationNext3h": 14,
-      "spoken": "Tokyo, Mostly sunny, 9°, Feels like 6°, High 9°, low 2°, 14% chance of precipitation"
+      "precipitationProbability": 6,
+      "precipitationNext3h": 25,
+      "spoken": "Tokyo, Mostly sunny, 9°, Feels like 6°, High 9°, low 2°, 25% chance of precipitation"
     },
     {
       "time": 1798700400000,
@@ -111,9 +111,9 @@
       "conditionCode": 2,
       "condition": "Partly cloudy",
       "isDay": true,
-      "precipitationProbability": 6,
-      "precipitationNext3h": 25,
-      "spoken": "Tokyo, Partly cloudy, 8°, Feels like 6°, High 9°, low 2°, 25% chance of precipitation"
+      "precipitationProbability": 14,
+      "precipitationNext3h": 42,
+      "spoken": "Tokyo, Partly cloudy, 8°, Feels like 6°, High 9°, low 2°, 42% chance of precipitation"
     },
     {
       "time": 1798704000000,
@@ -121,29 +121,16 @@
       "temperature": "8°",
       "feelsLike": "Feels like 6°",
       "highLow": "H:9° L:2°",
-      "conditionCode": 3,
-      "condition": "Overcast",
-      "isDay": false,
-      "precipitationProbability": 14,
-      "precipitationNext3h": 42,
-      "spoken": "Tokyo, Overcast, 8°, Feels like 6°, High 9°, low 2°, 42% chance of precipitation"
-    },
-    {
-      "time": 1798707600000,
-      "label": "6 PM",
-      "temperature": "7°",
-      "feelsLike": "Feels like 5°",
-      "highLow": "H:9° L:2°",
       "conditionCode": 51,
       "condition": "Light drizzle",
       "isDay": false,
       "precipitationProbability": 25,
       "precipitationNext3h": 60,
-      "spoken": "Tokyo, Light drizzle, 7°, Feels like 5°, High 9°, low 2°, 60% chance of precipitation"
+      "spoken": "Tokyo, Light drizzle, 8°, Feels like 6°, High 9°, low 2°, 60% chance of precipitation"
     },
     {
-      "time": 1798711200000,
-      "label": "7 PM",
+      "time": 1798707600000,
+      "label": "6 PM",
       "temperature": "7°",
       "feelsLike": "Feels like 5°",
       "highLow": "H:9° L:2°",
@@ -155,9 +142,9 @@
       "spoken": "Tokyo, Overcast, 7°, Feels like 5°, High 9°, low 2°, 71% chance of precipitation"
     },
     {
-      "time": 1798714800000,
-      "label": "8 PM",
-      "temperature": "6°",
+      "time": 1798711200000,
+      "label": "7 PM",
+      "temperature": "7°",
       "feelsLike": "Feels like 5°",
       "highLow": "H:9° L:2°",
       "conditionCode": 51,
@@ -165,7 +152,20 @@
       "isDay": false,
       "precipitationProbability": 60,
       "precipitationNext3h": 71,
-      "spoken": "Tokyo, Light drizzle, 6°, Feels like 5°, High 9°, low 2°, 71% chance of precipitation"
+      "spoken": "Tokyo, Light drizzle, 7°, Feels like 5°, High 9°, low 2°, 71% chance of precipitation"
+    },
+    {
+      "time": 1798714800000,
+      "label": "8 PM",
+      "temperature": "6°",
+      "feelsLike": "Feels like 5°",
+      "highLow": "H:9° L:2°",
+      "conditionCode": 61,
+      "condition": "Light rain",
+      "isDay": false,
+      "precipitationProbability": 71,
+      "precipitationNext3h": 71,
+      "spoken": "Tokyo, Light rain, 6°, Feels like 5°, High 9°, low 2°, 71% chance of precipitation"
     },
     {
       "time": 1798718400000,
@@ -173,29 +173,16 @@
       "temperature": "6°",
       "feelsLike": "Feels like 4°",
       "highLow": "H:9° L:2°",
-      "conditionCode": 61,
-      "condition": "Light rain",
-      "isDay": false,
-      "precipitationProbability": 71,
-      "precipitationNext3h": 71,
-      "spoken": "Tokyo, Light rain, 6°, Feels like 4°, High 9°, low 2°, 71% chance of precipitation"
-    },
-    {
-      "time": 1798722000000,
-      "label": "10 PM",
-      "temperature": "5°",
-      "feelsLike": "Feels like 3°",
-      "highLow": "H:9° L:2°",
       "conditionCode": 55,
       "condition": "Heavy drizzle",
       "isDay": false,
       "precipitationProbability": 67,
       "precipitationNext3h": 67,
-      "spoken": "Tokyo, Heavy drizzle, 5°, Feels like 3°, High 9°, low 2°, 67% chance of precipitation"
+      "spoken": "Tokyo, Heavy drizzle, 6°, Feels like 4°, High 9°, low 2°, 67% chance of precipitation"
     },
     {
-      "time": 1798725600000,
-      "label": "11 PM",
+      "time": 1798722000000,
+      "label": "10 PM",
       "temperature": "5°",
       "feelsLike": "Feels like 3°",
       "highLow": "H:9° L:2°",
@@ -207,21 +194,21 @@
       "spoken": "Tokyo, Rain, 5°, Feels like 3°, High 9°, low 2°, 54% chance of precipitation"
     },
     {
-      "time": 1798729200000,
-      "label": "12 AM",
+      "time": 1798725600000,
+      "label": "11 PM",
       "temperature": "5°",
-      "feelsLike": "Feels like 2°",
-      "highLow": "H:14° L:1°",
+      "feelsLike": "Feels like 3°",
+      "highLow": "H:9° L:2°",
       "conditionCode": 61,
       "condition": "Light rain",
       "isDay": false,
       "precipitationProbability": 43,
       "precipitationNext3h": 43,
-      "spoken": "Tokyo, Light rain, 5°, Feels like 2°, High 14°, low 1°, 43% chance of precipitation"
+      "spoken": "Tokyo, Light rain, 5°, Feels like 3°, High 9°, low 2°, 43% chance of precipitation"
     },
     {
-      "time": 1798732800000,
-      "label": "1 AM",
+      "time": 1798729200000,
+      "label": "12 AM",
       "temperature": "5°",
       "feelsLike": "Feels like 2°",
       "highLow": "H:14° L:1°",
@@ -233,8 +220,8 @@
       "spoken": "Tokyo, Light drizzle, 5°, Feels like 2°, High 14°, low 1°, 36% chance of precipitation"
     },
     {
-      "time": 1798736400000,
-      "label": "2 AM",
+      "time": 1798732800000,
+      "label": "1 AM",
       "temperature": "5°",
       "feelsLike": "Feels like 2°",
       "highLow": "H:14° L:1°",
@@ -246,6 +233,19 @@
       "spoken": "Tokyo, Drizzle, 5°, Feels like 2°, High 14°, low 1°, 31% chance of precipitation"
     },
     {
+      "time": 1798736400000,
+      "label": "2 AM",
+      "temperature": "5°",
+      "feelsLike": "Feels like 2°",
+      "highLow": "H:14° L:1°",
+      "conditionCode": 1,
+      "condition": "Mostly clear",
+      "isDay": false,
+      "precipitationProbability": 27,
+      "precipitationNext3h": 27,
+      "spoken": "Tokyo, Mostly clear, 5°, Feels like 2°, High 14°, low 1°, 27% chance of precipitation"
+    },
+    {
       "time": 1798740000000,
       "label": "3 AM",
       "temperature": "5°",
@@ -254,9 +254,9 @@
       "conditionCode": 1,
       "condition": "Mostly clear",
       "isDay": false,
-      "precipitationProbability": 27,
-      "precipitationNext3h": 27,
-      "spoken": "Tokyo, Mostly clear, 5°, Feels like 3°, High 14°, low 1°, 27% chance of precipitation"
+      "precipitationProbability": 26,
+      "precipitationNext3h": 26,
+      "spoken": "Tokyo, Mostly clear, 5°, Feels like 3°, High 14°, low 1°, 26% chance of precipitation"
     },
     {
       "time": 1798743600000,
@@ -280,9 +280,9 @@
       "conditionCode": 0,
       "condition": "Clear",
       "isDay": false,
-      "precipitationProbability": 26,
-      "precipitationNext3h": 26,
-      "spoken": "Tokyo, Clear, 4°, Feels like 2°, High 14°, low 1°, 26% chance of precipitation"
+      "precipitationProbability": 25,
+      "precipitationNext3h": 25,
+      "spoken": "Tokyo, Clear, 4°, Feels like 2°, High 14°, low 1°, 25% chance of precipitation"
     },
     {
       "time": 1798750800000,
@@ -293,9 +293,9 @@
       "conditionCode": 0,
       "condition": "Clear",
       "isDay": false,
-      "precipitationProbability": 25,
-      "precipitationNext3h": 25,
-      "spoken": "Tokyo, Clear, 4°, Feels like 2°, High 14°, low 1°, 25% chance of precipitation"
+      "precipitationProbability": 19,
+      "precipitationNext3h": 19,
+      "spoken": "Tokyo, Clear, 4°, Feels like 2°, High 14°, low 1°, 19% chance of precipitation"
     },
     {
       "time": 1798754400000,
@@ -306,9 +306,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 19,
-      "precipitationNext3h": 19,
-      "spoken": "Tokyo, Sunny, 4°, Feels like 2°, High 14°, low 1°, 19% chance of precipitation"
+      "precipitationProbability": 10,
+      "precipitationNext3h": 10,
+      "spoken": "Tokyo, Sunny, 4°, Feels like 2°, High 14°, low 1°, 10% chance of precipitation"
     },
     {
       "time": 1798758000000,
@@ -319,9 +319,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 10,
-      "precipitationNext3h": 10,
-      "spoken": "Tokyo, Sunny, 5°, Feels like 3°, High 14°, low 1°, 10% chance of precipitation"
+      "precipitationProbability": 6,
+      "precipitationNext3h": 14,
+      "spoken": "Tokyo, Sunny, 5°, Feels like 3°, High 14°, low 1°, 14% chance of precipitation"
     },
     {
       "time": 1798761600000,
@@ -332,9 +332,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 6,
-      "precipitationNext3h": 14,
-      "spoken": "Tokyo, Sunny, 7°, Feels like 5°, High 14°, low 1°, 14% chance of precipitation"
+      "precipitationProbability": 8,
+      "precipitationNext3h": 22,
+      "spoken": "Tokyo, Sunny, 7°, Feels like 5°, High 14°, low 1°, 22% chance of precipitation"
     },
     {
       "time": 1798765200000,
@@ -345,9 +345,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 8,
-      "precipitationNext3h": 22,
-      "spoken": "Tokyo, Sunny, 10°, Feels like 8°, High 14°, low 1°, 22% chance of precipitation"
+      "precipitationProbability": 14,
+      "precipitationNext3h": 35,
+      "spoken": "Tokyo, Sunny, 10°, Feels like 8°, High 14°, low 1°, 35% chance of precipitation"
     },
     {
       "time": 1798768800000,
@@ -358,9 +358,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 14,
-      "precipitationNext3h": 35,
-      "spoken": "Tokyo, Sunny, 13°, Feels like 10°, High 14°, low 1°, 35% chance of precipitation"
+      "precipitationProbability": 22,
+      "precipitationNext3h": 50,
+      "spoken": "Tokyo, Sunny, 13°, Feels like 10°, High 14°, low 1°, 50% chance of precipitation"
     },
     {
       "time": 1798772400000,
@@ -371,9 +371,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 22,
-      "precipitationNext3h": 50,
-      "spoken": "Tokyo, Sunny, 14°, Feels like 10°, High 14°, low 1°, 50% chance of precipitation"
+      "precipitationProbability": 35,
+      "precipitationNext3h": 55,
+      "spoken": "Tokyo, Sunny, 14°, Feels like 10°, High 14°, low 1°, 55% chance of precipitation"
     },
     {
       "time": 1798776000000,
@@ -384,7 +384,7 @@
       "conditionCode": 1,
       "condition": "Mostly sunny",
       "isDay": true,
-      "precipitationProbability": 35,
+      "precipitationProbability": 50,
       "precipitationNext3h": 55,
       "spoken": "Tokyo, Mostly sunny, 13°, Feels like 9°, High 14°, low 1°, 55% chance of precipitation"
     },
@@ -397,7 +397,7 @@
       "conditionCode": 1,
       "condition": "Mostly sunny",
       "isDay": true,
-      "precipitationProbability": 50,
+      "precipitationProbability": 55,
       "precipitationNext3h": 55,
       "spoken": "Tokyo, Mostly sunny, 10°, Feels like 6°, High 14°, low 1°, 55% chance of precipitation"
     },
@@ -410,9 +410,9 @@
       "conditionCode": 1,
       "condition": "Mostly sunny",
       "isDay": true,
-      "precipitationProbability": 55,
-      "precipitationNext3h": 55,
-      "spoken": "Tokyo, Mostly sunny, 9°, Feels like 5°, High 14°, low 1°, 55% chance of precipitation"
+      "precipitationProbability": 41,
+      "precipitationNext3h": 41,
+      "spoken": "Tokyo, Mostly sunny, 9°, Feels like 5°, High 14°, low 1°, 41% chance of precipitation"
     },
     {
       "time": 1798786800000,
@@ -423,9 +423,9 @@
       "conditionCode": 0,
       "condition": "Sunny",
       "isDay": true,
-      "precipitationProbability": 41,
-      "precipitationNext3h": 41,
-      "spoken": "Tokyo, Sunny, 6°, Feels like 2°, High 14°, low 1°, 41% chance of precipitation"
+      "precipitationProbability": 18,
+      "precipitationNext3h": 18,
+      "spoken": "Tokyo, Sunny, 6°, Feels like 2°, High 14°, low 1°, 18% chance of precipitation"
     },
     {
       "time": 1798790400000,
@@ -436,9 +436,9 @@
       "conditionCode": 0,
       "condition": "Clear",
       "isDay": false,
-      "precipitationProbability": 18,
-      "precipitationNext3h": 18,
-      "spoken": "Tokyo, Clear, 5°, Feels like 1°, High 14°, low 1°, 18% chance of precipitation"
+      "precipitationProbability": 0,
+      "precipitationNext3h": 0,
+      "spoken": "Tokyo, Clear, 5°, Feels like 1°, High 14°, low 1°, 0% chance of precipitation"
     },
     {
       "time": 1798794000000,

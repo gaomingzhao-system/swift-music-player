@@ -76,8 +76,8 @@ struct WeatherSnapshotTests {
   }
 
   @Test func namesTheChanceOfRainOnlyWhenItMatters() {
-    #expect(snapshot.hours[8].chance == nil)
-    #expect(snapshot.hours[9].chance == "25%")
-    #expect(snapshot.hours[8].chanceNext3h == "42%")
+    #expect(snapshot.hours[7].chance == nil)
+    #expect(snapshot.hours[8].chance == "25%")
+    #expect(snapshot.hours[7].chanceNext3h == "42%")
   }
 }

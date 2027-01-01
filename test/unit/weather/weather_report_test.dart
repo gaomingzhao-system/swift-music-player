@@ -50,34 +50,59 @@ void main() {
       }
     });
 
-    test('keeps every hourly value', () {
+    test('puts every value into the hour it is about', () {
+      // Temperature, wind speed and clouds are those of 20:00. What falls, the
+      // chance, the gusts and the UV index were reported at 21:00, for the
+      // hour before.
       expect(
-        report.hourly[10],
+        report.hourly[20],
         HourlyForecast(
-          time: .utc(2026, 12, 31, 10),
-          condition: .clear,
-          isDay: true,
-          temperature: 5.5,
-          apparentTemperature: 2.4,
-          dewPoint: -1.2,
-          humidity: 62,
-          precipitationProbability: 0,
-          precipitation: 0,
-          rain: 0,
+          time: .utc(2026, 12, 31, 20),
+          condition: .lightRain,
+          isDay: false,
+          temperature: 6.4,
+          apparentTemperature: 4.5,
+          dewPoint: 4.2,
+          humidity: 86,
+          precipitationProbability: 71,
+          precipitation: 2.2,
+          rain: 2.2,
           showers: 0,
           snowfall: 0,
-          pressure: 1019.3,
-          cloudCover: 12,
-          cloudCoverLow: 1,
-          cloudCoverMid: 12,
-          cloudCoverHigh: 0,
-          visibility: 44720,
-          windSpeed: 5.2,
-          windDirection: 348,
-          windGusts: 21.6,
-          uvIndex: 1.7,
+          pressure: 1006.9,
+          cloudCover: 96,
+          cloudCoverLow: 42,
+          cloudCoverMid: 79,
+          cloudCoverHigh: 96,
+          visibility: 12180,
+          windSpeed: 3.6,
+          windDirection: 307,
+          windGusts: 12.2,
+          uvIndex: 0,
         ),
       );
+      expect(report.hourly[10].uvIndex, 2.8);
+    });
+
+    test('shows rain while it falls, and the sky in between', () {
+      // The API reported overcast at 17:00, drizzle at 18:00, overcast at
+      // 19:00 and drizzle at 20:00.
+      expect(
+        [for (final hour in report.hourly.skip(15).take(5)) hour.condition],
+        <WeatherCondition>[
+          .mostlyClear,
+          .partlyCloudy,
+          .lightDrizzle,
+          .overcast,
+          .lightDrizzle,
+        ],
+      );
+    });
+
+    test('knows little about the last hour', () {
+      expect(report.hourly.last.time, DateTime.utc(2027, 1, 15, 23));
+      expect(report.hourly.last.precipitation, isNull);
+      expect(report.hourly.last.windGusts, isNull);
     });
 
     test('keeps every daily value', () {
@@ -148,6 +173,18 @@ void main() {
     expect(today.sunset, isNull);
   });
 
+  test('knows a sunset after midnight', () {
+    final json = fixture('forecast_tromso');
+    final daily = json['daily']! as Map<String, Object?>;
+    daily['daylight_duration'] = List.filled(16, 86000);
+    daily['sunrise'] = List.filled(16, '2026-12-31T00:45');
+    daily['sunset'] = List.filled(16, '2027-01-01T00:38');
+    final today = ForecastDto.fromJson(json).toReport().daily.first;
+    expect(today.sunrise, DateTime.utc(2026, 12, 31, 0, 45));
+    expect(today.sunset, DateTime.utc(2027, 1, 1, 0, 38));
+    expect(today.solarNoon, closeTo(12.7 / 24, 0.001));
+  });
+
   group('at a given time', () {
     test('uses the reported conditions while they are recent', () {
       expect(report.conditionsAt(now), report.current);
@@ -157,7 +194,7 @@ void main() {
       final evening = DateTime.utc(2026, 12, 31, 21, 30);
       final conditions = report.conditionsAt(evening);
       expect(conditions.time, DateTime.utc(2026, 12, 31, 21));
-      expect(conditions.condition, WeatherCondition.lightRain);
+      expect(conditions.condition, WeatherCondition.heavyDrizzle);
       expect(conditions.isDay, isFalse);
     });
 
