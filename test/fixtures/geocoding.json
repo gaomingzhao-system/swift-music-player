@@ -1,0 +1,389 @@
+{
+ "Kyoto": {
+  "results": [
+   {
+    "id": 1857910,
+    "name": "Kyoto",
+    "latitude": 35.02107,
+    "longitude": 135.75385,
+    "elevation": 50.0,
+    "feature_code": "PPLA",
+    "country_code": "JP",
+    "admin1_id": 1857907,
+    "admin2_id": 1857906,
+    "admin3_id": 1860508,
+    "timezone": "Asia/Tokyo",
+    "population": 1463723,
+    "country_id": 1861060,
+    "country": "Japan",
+    "admin1": "Kyoto",
+    "admin2": "Kyōto",
+    "admin3": "Kamigyō Ku"
+   },
+   {
+    "id": 156100,
+    "name": "Kyoto",
+    "latitude": -2.05,
+    "longitude": 31.68333,
+    "elevation": 1314.0,
+    "feature_code": "PPL",
+    "country_code": "TZ",
+    "admin1_id": 148679,
+    "admin2_id": 152569,
+    "admin3_id": 11004482,
+    "timezone": "Africa/Dar_es_Salaam",
+    "country_id": 149590,
+    "country": "Tanzania",
+    "admin1": "Kagera",
+    "admin2": "Muleba District Council",
+    "admin3": "Kimwani"
+   },
+   {
+    "id": 230265,
+    "name": "Kyojomanyi",
+    "latitude": 0.43333,
+    "longitude": 31.68333,
+    "elevation": 1229.0,
+    "feature_code": "PPL",
+    "country_code": "UG",
+    "admin1_id": 234594,
+    "admin2_id": 443358,
+    "admin3_id": 8644175,
+    "admin4_id": 8658548,
+    "timezone": "Africa/Kampala",
+    "country_id": 226074,
+    "country": "Uganda",
+    "admin1": "Central Region",
+    "admin2": "Mubende District",
+    "admin3": "Kassanda",
+    "admin4": "Kiganda"
+   },
+   {
+    "id": 10629997,
+    "name": "Kyoto Heliport",
+    "latitude": 34.92141,
+    "longitude": 135.74231,
+    "elevation": 13.0,
+    "feature_code": "AIRH",
+    "country_code": "JP",
+    "admin1_id": 1857907,
+    "admin2_id": 1857906,
+    "admin3_id": 1863785,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "Japan",
+    "admin1": "Kyoto",
+    "admin2": "Kyōto",
+    "admin3": "Fushimi-ku"
+   },
+   {
+    "id": 8125828,
+    "name": "Kyoto Imperial Palace",
+    "latitude": 35.02328,
+    "longitude": 135.76329,
+    "elevation": 53.0,
+    "feature_code": "PRK",
+    "country_code": "JP",
+    "admin1_id": 1857907,
+    "admin2_id": 1857906,
+    "admin3_id": 1860508,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "Japan",
+    "admin1": "Kyoto",
+    "admin2": "Kyōto",
+    "admin3": "Kamigyō Ku"
+   }
+  ],
+  "generationtime_ms": 0.118977
+ },
+ "東京": {
+  "generationtime_ms": 0.065535
+ },
+ "東京市": {
+  "generationtime_ms": 0.090513
+ },
+ "東京都": {
+  "results": [
+   {
+    "id": 1850147,
+    "name": "東京都",
+    "latitude": 35.6895,
+    "longitude": 139.69171,
+    "elevation": 44.0,
+    "feature_code": "PPLC",
+    "country_code": "JP",
+    "admin1_id": 1850144,
+    "timezone": "Asia/Tokyo",
+    "population": 9733276,
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "東京都"
+   }
+  ],
+  "generationtime_ms": 0.083209
+ },
+ "大阪": {
+  "generationtime_ms": 0.162621
+ },
+ "大阪市": {
+  "results": [
+   {
+    "id": 1853909,
+    "name": "大阪市",
+    "latitude": 34.69379,
+    "longitude": 135.50107,
+    "elevation": 4.0,
+    "feature_code": "PPLA",
+    "country_code": "JP",
+    "admin1_id": 1853904,
+    "admin2_id": 1853897,
+    "admin3_id": 1859310,
+    "timezone": "Asia/Tokyo",
+    "population": 2753862,
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "大阪府",
+    "admin2": "大阪市",
+    "admin3": "北区"
+   }
+  ],
+  "generationtime_ms": 0.1831
+ },
+ "京都": {
+  "generationtime_ms": 0.085814
+ },
+ "京都市": {
+  "results": [
+   {
+    "id": 1857910,
+    "name": "京都市",
+    "latitude": 35.02107,
+    "longitude": 135.75385,
+    "elevation": 50.0,
+    "feature_code": "PPLA",
+    "country_code": "JP",
+    "admin1_id": 1857907,
+    "admin2_id": 1857906,
+    "admin3_id": 1860508,
+    "timezone": "Asia/Tokyo",
+    "population": 1463723,
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "京都府",
+    "admin2": "京都市",
+    "admin3": "上京区"
+   }
+  ],
+  "generationtime_ms": 0.101675
+ },
+ "大田": {
+  "results": [
+   {
+    "id": 1849393,
+    "name": "大田",
+    "latitude": 26.35345,
+    "longitude": 127.86576,
+    "elevation": 66.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1854345,
+    "admin2_id": 7415821,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "沖縄県",
+    "admin2": "うるま市"
+   },
+   {
+    "id": 1853686,
+    "name": "大田",
+    "latitude": 26.34561,
+    "longitude": 126.75332,
+    "elevation": 19.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1854345,
+    "admin2_id": 1852456,
+    "admin3_id": 7415818,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "沖縄県",
+    "admin2": "島尻郡",
+    "admin3": "久米島町"
+   },
+   {
+    "id": 6973463,
+    "name": "Datian",
+    "latitude": 29.88379,
+    "longitude": 119.89728,
+    "elevation": 24.0,
+    "feature_code": "PPL",
+    "country_code": "CN",
+    "admin1_id": 1784764,
+    "admin2_id": 1808925,
+    "timezone": "Asia/Shanghai",
+    "country_id": 1814991,
+    "country": "中国",
+    "admin1": "浙江",
+    "admin2": "Hangzhou Shi"
+   },
+   {
+    "id": 8673531,
+    "name": "大田",
+    "latitude": 36.64862,
+    "longitude": 137.86891,
+    "elevation": 768.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1856210,
+    "admin2_id": 1859364,
+    "admin3_id": 1863342,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "長野県",
+    "admin2": "北安曇郡",
+    "admin3": "白馬村"
+   }
+  ],
+  "generationtime_ms": 0.213598
+ },
+ "大田市": {
+  "results": [
+   {
+    "id": 7304042,
+    "name": "大田市",
+    "latitude": 35.20103,
+    "longitude": 132.49966,
+    "elevation": 18.0,
+    "feature_code": "PPLA2",
+    "country_code": "JP",
+    "admin1_id": 1852442,
+    "admin2_id": 1854750,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "島根県",
+    "admin2": "大田市"
+   },
+   {
+    "id": 1854774,
+    "name": "大田市",
+    "latitude": 35.19025,
+    "longitude": 132.50845,
+    "elevation": 27.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1852442,
+    "admin2_id": 1854750,
+    "timezone": "Asia/Tokyo",
+    "population": 34354,
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "島根県",
+    "admin2": "大田市"
+   }
+  ],
+  "generationtime_ms": 0.148213
+ },
+ "大田区": {
+  "results": [
+   {
+    "id": 8469289,
+    "name": "大田区",
+    "latitude": 35.56126,
+    "longitude": 139.71605,
+    "elevation": 12.0,
+    "feature_code": "PPLA2",
+    "country_code": "JP",
+    "admin1_id": 1850144,
+    "admin2_id": 1853655,
+    "timezone": "Asia/Tokyo",
+    "population": 748081,
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "東京都",
+    "admin2": "大田区"
+   }
+  ],
+  "generationtime_ms": 0.096103
+ },
+ "大田町": {
+  "results": [
+   {
+    "id": 1853687,
+    "name": "大田町",
+    "latitude": 37.06504,
+    "longitude": 137.00853,
+    "elevation": 24.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1861387,
+    "admin2_id": 7467879,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "石川県",
+    "admin2": "七尾市"
+   },
+   {
+    "id": 10316367,
+    "name": "大田町",
+    "latitude": 33.87923,
+    "longitude": 130.89088,
+    "elevation": 3.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1863958,
+    "admin2_id": 1859306,
+    "admin3_id": 7407404,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "福岡県",
+    "admin2": "Kitakyūshū-shi",
+    "admin3": "小倉北区"
+   },
+   {
+    "id": 11819819,
+    "name": "大田町",
+    "latitude": 34.6551,
+    "longitude": 135.13211,
+    "elevation": 10.0,
+    "feature_code": "PPLX",
+    "country_code": "JP",
+    "admin1_id": 1862047,
+    "admin2_id": 1859161,
+    "admin3_id": 1851456,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "兵庫県",
+    "admin2": "神戸市",
+    "admin3": "須磨区"
+   },
+   {
+    "id": 8623831,
+    "name": "大田町吉永",
+    "latitude": 35.17414,
+    "longitude": 132.51334,
+    "elevation": 116.0,
+    "feature_code": "PPL",
+    "country_code": "JP",
+    "admin1_id": 1852442,
+    "admin2_id": 1854750,
+    "timezone": "Asia/Tokyo",
+    "country_id": 1861060,
+    "country": "日本",
+    "admin1": "島根県",
+    "admin2": "大田市"
+   }
+  ],
+  "generationtime_ms": 0.168522
+ },
+ "大田村": {
+  "generationtime_ms": 0.165646
+ }
+}

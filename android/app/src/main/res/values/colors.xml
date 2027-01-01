@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The weather icons of the widget. Their shapes are those of GlyphPainter in the app, their colours
+     are deeper: a widget lies on a tinted surface, where each has a contrast of at least 3:1. -->
+<resources>
+    <color name="weather_sun">#D96B00</color>
+    <color name="weather_moon">#5868B4</color>
+    <color name="weather_cloud">#7A8CA6</color>
+    <color name="weather_cloud_shade">#5C6E89</color>
+    <color name="weather_rain">#1B6FC2</color>
+    <color name="weather_snow">#2E89C8</color>
+    <color name="weather_bolt">#D96B00</color>
+    <color name="weather_mist">#72829A</color>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Tempo</string>
+    <string name="widget_name">Weather</string>
+    <string name="widget_description">The weather now and in the next hours</string>
+    <string name="widget_empty">Open Tempo to update</string>
+    <!-- The chance of rain or snow in the next three hours. -->
+    <string name="widget_precipitation">%1$d%% in 3 h</string>
+    <!-- The air quality index and its meaning, such as "AQI 97 · Moderate". -->
+    <string name="widget_air_quality">AQI %1$d · %2$s</string>
+</resources>

@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/weather_cloud_shade"
+        android:pathData="M14.11,3.83A3.37,3.37 0 0 1 19.59,4.82A2.84,2.84 0 0 1 22.9,7.74A2.22,2.22 0 0 1 21.1,11.17A3.82,3.82 0 0 0 20.74,10.27A4.66,4.66 0 0 0 15.91,5.67A5.38,5.38 0 0 0 14.11,3.83Z" />
+    <path
+        android:fillColor="@color/weather_cloud"
+        android:pathData="M17.4,15.12L6.6,15.12A3,3 0 0 1 3.96,10.69A3.48,3.48 0 0 1 6.84,7.37A4.56,4.56 0 0 1 15.44,6.53A3.84,3.84 0 0 1 19.92,10.49A3,3 0 0 1 17.4,15.12Z" />
+    <path
+        android:fillColor="@color/weather_snow"
+        android:pathData="M7.2,18.43A0.91,0.91 0 0 1 7.2,20.26A0.91,0.91 0 0 1 7.2,18.43ZM17.28,19.39A0.91,0.91 0 0 1 17.28,21.22A0.91,0.91 0 0 1 17.28,19.39Z" />
+    <path
+        android:fillColor="@color/weather_bolt"
+        android:pathData="M13.2,13.2L9.84,18.24L12,18.24L10.8,22.56L15.12,16.8L12.84,16.8L14.64,13.2Z"
+        android:strokeWidth="0.6"
+        android:strokeColor="@color/weather_bolt"
+        android:strokeLineJoin="round" />
+</vector>
