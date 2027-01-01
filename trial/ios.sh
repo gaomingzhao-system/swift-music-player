@@ -38,6 +38,9 @@ shot 05-japanese
 stop
 xcrun simctl ui "$UDID" appearance light
 
+# The sky never rests, and the test waits for a screen that does.
+xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool YES
+
 # Widgets and touches, driven by a test.
 SIMCTL_CHILD_X=1 xcodebuild test -quiet -project trial/ui/ui.xcodeproj -scheme UI -destination "id=$UDID" -derivedDataPath build/ui 2>&1 | tail -60
 cp -R "$HOME/shots/." "$SHOTS/" 2>/dev/null
@@ -48,13 +51,17 @@ sleep 10
 osascript -e 'tell application "Simulator" to activate' -e 'delay 1' \
   -e 'tell application "System Events" to tell process "Simulator" to get name of every menu item of menu "I/O" of menu bar 1'
 osascript -e 'tell application "System Events" to tell process "Simulator" to click menu item "CarPlay" of menu 1 of menu item "External Displays" of menu "I/O" of menu bar 1'
-sleep 15
-xcrun simctl io "$UDID" enumerate > "$SHOTS/displays.txt"
-xcrun simctl io "$UDID" screenshot --display=external "$SHOTS/30-carplay.png"
-screencapture -x "$SHOTS/31-desktop.png"
-osascript -e 'tell application "System Events" to tell process "Simulator" to get {name, position, size} of every window'
-
-xcrun simctl spawn "$UDID" log show --last 12m --style compact --predicate 'process == "Runner" OR process == "TempoWeatherWidget"' > "$SHOTS/log.txt"
+sleep 12
+xcrun simctl terminate "$UDID" $ID
+swiftc trial/click.swift -o build/click
+read -r left top <<< "$(osascript -e 'tell application "System Events" to tell process "Simulator" to get position of window 1' | tr -d ,)"
+# The screen of the car is drawn at half its size, 27 and 60 points into the window.
+car() { build/click $((left + 27 + $1 / 2)) $((top + 60 + $2 / 2)); sleep "$3"; xcrun simctl io "$UDID" screenshot --display=external "$SHOTS/$4.png"; }
+car 202 282 20 30-car-start
+car 400 430 6 31-car-city
+screencapture -x "$SHOTS/32-desktop.png"
+xcrun simctl spawn "$UDID" log show --last 15m --style compact --predicate 'process == "Runner" OR process == "TempoWeatherWidget"' > "$SHOTS/log.txt"
+xcrun simctl spawn "$UDID" log show --last 15m --style compact --predicate '(eventMessage CONTAINS[c] "tempoweather" OR eventMessage CONTAINS "TempoWeatherWidget") AND process != "Runner"' > "$SHOTS/log-system.txt"
 grep -i "error\|exception\|fault" "$SHOTS/log.txt" | head -40
 find ~/Library/Logs/DiagnosticReports -name "*.ips" -exec cp {} "$SHOTS/" \;
 ls -la "$SHOTS"

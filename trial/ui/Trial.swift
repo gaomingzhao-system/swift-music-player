@@ -21,34 +21,68 @@ final class Trial: XCTestCase {
     try? Data(element.debugDescription.utf8).write(to: folder.appending(path: "\(name).txt"))
   }
 
+  private func look(_ name: String, at element: XCUIApplication) {
+    sleep(2)
+    shot(name)
+    dump(element, name)
+  }
+
+  private func tap(_ label: String, in element: XCUIApplication) {
+    let match = element.descendants(matching: .any)
+      .matching(NSPredicate(format: "label CONTAINS[c] %@", label)).allElementsBoundByIndex
+      .first { $0.isHittable }
+    print("tap \(label): \(match?.debugDescription.prefix(160) ?? "not found")")
+    match?.tap()
+  }
+
   func test1App() {
     app.launch()
-    sleep(12)
-    shot("10-app")
-    dump(app, "10-app")
+    sleep(10)
+    tap("Settings", in: app)
+    look("10-settings", at: app)
+    tap("Close", in: app)
+    sleep(1)
+    tap("Places", in: app)
+    look("11-places", at: app)
+    tap("Sapporo", in: app)
+    look("12-sapporo", at: app)
     app.swipeUp()
     sleep(2)
-    shot("11-scrolled")
-    dump(app, "11-scrolled")
     app.swipeUp()
     sleep(2)
-    shot("12-further")
+    tap("Wind", in: app)
+    look("13-wind", at: app)
+    app.swipeUp()
+    look("14-wind-further", at: app)
   }
 
   func test2Widgets() {
     XCUIDevice.shared.press(.home)
-    sleep(3)
-    shot("20-home")
-    dump(springboard, "20-home")
-    let icon = springboard.icons["Tempo"].firstMatch
-    if !icon.exists || !icon.isHittable {
-      springboard.swipeLeft()
-      sleep(2)
-      shot("20-home-2")
-    }
-    icon.press(forDuration: 1.5)
     sleep(2)
-    shot("21-menu")
-    dump(springboard, "21-menu")
+    springboard.icons["Tempo"].firstMatch.press(forDuration: 1.5)
+    look("20-icon-menu", at: springboard)
+    springboard.buttons["Edit Home Screen"].firstMatch.tap()
+    look("21-editing", at: springboard)
+    springboard.buttons["Edit"].firstMatch.tap()
+    look("22-edit-menu", at: springboard)
+    springboard.buttons["Add Widget"].firstMatch.tap()
+    sleep(4)
+    look("23-gallery", at: springboard)
+    let search = springboard.searchFields.firstMatch
+    search.tap()
+    search.typeText("Tempo")
+    sleep(3)
+    look("24-search", at: springboard)
+    let result = springboard.cells.containing(NSPredicate(format: "label CONTAINS 'Tempo'")).firstMatch
+    if result.exists { result.tap() } else { tap("Tempo", in: springboard) }
+    sleep(4)
+    look("25-small", at: springboard)
+    springboard.swipeLeft()
+    look("26-medium", at: springboard)
+    springboard.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).firstMatch.tap()
+    look("27-added", at: springboard)
+    springboard.buttons["Done"].firstMatch.tap()
+    sleep(5)
+    look("28-home", at: springboard)
   }
 }
