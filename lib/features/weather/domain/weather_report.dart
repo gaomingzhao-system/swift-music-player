@@ -67,26 +67,25 @@ sealed class const WeatherReport._() with _$WeatherReport {
   /// The next [count] hours, beginning with the hour that contains [now].
   List<HourlyForecast> hoursFrom(DateTime now, {required int count}) {
     final start = now.subtract(const Duration(hours: 1));
-    final hours = [
-      ...hourly.where((hour) => hour.time.isAfter(start)).take(count),
+    return [
+      ...hourly
+          .where((hour) => hour.time.isAfter(start))
+          .take(count)
+          .map(_settled),
     ];
-    if (hours.firstOrNull case final running? when !running.time.isAfter(now)) {
-      hours.first = _settled(running, now);
-    }
-    return hours;
   }
 
-  /// The running [hour], without the rain that did not come.
+  /// The [hour], without the rain that did not come.
   ///
-  /// What is reported beats what was forecast for the same hour, unless most of
-  /// that hour is still to come.
-  HourlyForecast _settled(HourlyForecast hour, DateTime now) {
-    final present = conditionsAt(now).condition;
-    if (present.isWet || now.minute < 30) return hour;
+  /// A dry report from the second half of an hour beats what was forecast for
+  /// it. After an earlier one, most of that rain could still come.
+  HourlyForecast _settled(HourlyForecast hour) {
+    final reported = current.time.difference(hour.time).inMinutes;
+    if (current.condition.isWet || reported < 30 || reported >= 60) return hour;
     // What the models don't know stays unknown.
     double? none(double? value) => value == null ? null : 0;
     return hour.copyWith(
-      condition: present,
+      condition: current.condition,
       precipitationProbability: none(hour.precipitationProbability),
       precipitation: none(hour.precipitation),
       rain: none(hour.rain),

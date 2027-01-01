@@ -260,34 +260,33 @@ void main() {
 
     test('gives up on rain that has not come halfway through its hour', () {
       final today = report.daily.first;
-      WeatherReport reporting(WeatherCondition condition) => report.copyWith(
-        current: report.current.copyWith(condition: condition),
-        hourly: [
-          for (final hour in report.hourly)
-            if (hour.time.isBefore(DateTime.utc(2026, 12, 31, 10)))
-              hour.copyWith(
-                condition: .rain,
-                precipitationProbability: 96,
-                precipitation: 2,
-              )
-            else
-              hour.copyWith(
-                condition: .clear,
-                precipitationProbability: 0,
-                precipitation: 0,
-              ),
-        ],
-      );
+      WeatherReport reporting(WeatherCondition condition, {DateTime? time}) =>
+          report.copyWith(
+            current: report.current.copyWith(
+              condition: condition,
+              time: time ?? report.current.time,
+            ),
+            hourly: [
+              for (final hour in report.hourly)
+                if (hour.time.isBefore(DateTime.utc(2026, 12, 31, 10)))
+                  hour.copyWith(
+                    condition: .rain,
+                    precipitationProbability: 96,
+                    precipitation: 2,
+                  )
+                else
+                  hour.copyWith(
+                    condition: .clear,
+                    precipitationProbability: 0,
+                    precipitation: 0,
+                  ),
+            ],
+          );
       final dry = reporting(.clear);
       const nothing = (condition: WeatherCondition.clear, chance: 0);
       const rain = (condition: WeatherCondition.rain, chance: 96);
 
-      // At the beginning of the hour it may still come.
-      final early = DateTime.utc(2026, 12, 31, 9, 20);
-      expect(dry.restOf(today, now: early), rain);
-      expect(PrecipitationOutlook.of(dry, early), isA<WetAhead>());
-
-      expect(now.minute, greaterThan(30));
+      expect(dry.current.time.minute, 45);
       expect(dry.restOf(today, now: now), nothing);
       expect(PrecipitationOutlook.of(dry, now), isA<DryAhead>());
       final running = dry.hoursFrom(now, count: 3).first;
@@ -297,6 +296,17 @@ void main() {
 
       // While it falls, the forecast counts until the hour is over.
       expect(reporting(.drizzle).restOf(today, now: now), rain);
+
+      // A report from the beginning of the hour does not rule out the rest of
+      // it, and neither does one from last night.
+      for (final time in [
+        DateTime.utc(2026, 12, 31, 9, 15),
+        DateTime.utc(2026, 12, 31, 1, 45),
+      ]) {
+        final older = reporting(.clear, time: time);
+        expect(older.restOf(today, now: now), rain, reason: '$time');
+        expect(PrecipitationOutlook.of(older, now), isA<WetAhead>());
+      }
     });
 
     test('knows when the sun is low', () {

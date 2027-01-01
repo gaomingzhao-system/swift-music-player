@@ -5,12 +5,13 @@ import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 
 import '../../support/fixtures.dart';
 
-/// Half past nine, and one letter per hour from nine on: `.` is dry, the
-/// others are rain, snow, a thunderstorm or freezing rain.
+/// Reported at half past nine, with one letter per hour from nine on: `.` is
+/// dry, the others are rain, snow, a thunderstorm or freezing rain.
 WeatherReport _report(
   String hours, {
   WeatherCondition now = .clear,
   double temperature = 5,
+  DateTime? time,
 }) {
   const conditions = <String, WeatherCondition>{
     '.': .overcast,
@@ -21,7 +22,7 @@ WeatherReport _report(
   };
   return weatherOf(tokyo).copyWith(
     current: CurrentConditions(
-      time: _now,
+      time: time ?? _now,
       condition: now,
       isDay: true,
       temperature: temperature,
@@ -98,13 +99,17 @@ void main() {
     test('warns of rain in the hour that has just begun', () {
       final now = _now.subtract(const Duration(minutes: 20));
       expect(
-        PrecipitationOutlook.of(_report('rr..'), now, hours: 4),
+        PrecipitationOutlook.of(_report('rr..', time: now), now, hours: 4),
         isA<WetFrom>()
             .having((wet) => wet.time, 'time', _at(9))
             .having((wet) => wet.probability, 'probability', 51),
       );
       expect(
-        PrecipitationOutlook.of(_report('rr..', now: .rain), now, hours: 4),
+        PrecipitationOutlook.of(
+          _report('rr..', now: .rain, time: now),
+          now,
+          hours: 4,
+        ),
         isA<WetUntil>().having((wet) => wet.time, 'time', _at(11)),
       );
     });
