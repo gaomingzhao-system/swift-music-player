@@ -2,14 +2,19 @@
 # Starts the app in the emulator and looks at it.
 set -x
 export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
+# Otherwise avdmanager and the emulator look in different folders.
+export ANDROID_AVD_HOME=$HOME/.android/avd
 ID=com.example.tempoweather
-mkdir -p shots
+mkdir -p shots "$ANDROID_AVD_HOME"
 tail -3 emulator.log
 avdmanager list device -c | grep -i pixel | tail -5
 echo no | avdmanager create avd -n trial -k "system-images;android-37.0;google_apis;x86_64" -d pixel_8
 (emulator -avd trial -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > shots/emulator.log 2>&1 &)
-timeout 300 adb wait-for-device
-timeout 600 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+sleep 5
+grep -q ERROR shots/emulator.log && { cat shots/emulator.log; exit 1; }
+set +x
+timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2> /dev/null | tr -d "\r")" = 1 ]; do sleep 3; done' || { tail -30 shots/emulator.log; exit 1; }
+set -x
 sleep 20
 shot() { adb exec-out screencap -p > "shots/$1.png"; }
 dump() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null; adb exec-out cat /sdcard/ui.xml > "shots/$1.xml"; }
