@@ -13,6 +13,7 @@ import 'package:tempo_weather_app/core/ui/charts/moon_disc.dart';
 import 'package:tempo_weather_app/core/ui/failure_text.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
+import 'package:tempo_weather_app/core/ui/unit_text.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_notifier.dart';
@@ -122,7 +123,8 @@ class const _MetricTile({
                     ),
                   ),
                 ],
-                if (_detail case final detail?) Text(detail, style: caption),
+                if (_detail case final detail?)
+                  UnitText(detail, style: caption),
               ],
             ],
           ),

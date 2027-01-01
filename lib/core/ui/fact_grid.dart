@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
+import 'package:tempo_weather_app/core/ui/unit_text.dart';
 
 /// A labelled value.
 typedef Fact = ({IconData icon, String label, String value});
@@ -53,7 +54,7 @@ class const _FactView({required final Fact fact}) extends StatelessWidget {
                   fact.label,
                   style: text.bodySmall?.copyWith(color: colors.inkSecondary),
                 ),
-                Text(
+                UnitText(
                   fact.value,
                   style: text.bodyMedium?.copyWith(
                     color: colors.ink,

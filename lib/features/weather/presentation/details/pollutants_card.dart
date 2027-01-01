@@ -4,6 +4,7 @@ import 'package:tempo_weather_app/core/formatting/weather_format.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/beside_or_below.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
+import 'package:tempo_weather_app/core/ui/unit_text.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_colors.dart';
@@ -109,7 +110,7 @@ class const _Row({
                 end: Column(
                   crossAxisAlignment: .end,
                   children: [
-                    Text(
+                    UnitText(
                       value,
                       style: text.bodyMedium?.copyWith(
                         fontWeight: .w700,

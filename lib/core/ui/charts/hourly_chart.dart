@@ -8,6 +8,7 @@ import 'package:tempo_weather_app/core/ui/arrow_keys.dart';
 import 'package:tempo_weather_app/core/ui/charts/chart_axis.dart';
 import 'package:tempo_weather_app/core/ui/charts/smooth_curve.dart';
 import 'package:tempo_weather_app/core/ui/haptics.dart';
+import 'package:tempo_weather_app/core/ui/unit_text.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 /// Values of one kind, hour by hour.
@@ -207,7 +208,7 @@ class _HourlyChartState extends State<HourlyChart> {
     Widget cell(String value, TextStyle? style, {TextAlign align = .end}) =>
         Padding(
           padding: const .symmetric(vertical: 7, horizontal: 4),
-          child: Text(value, textAlign: align, style: style),
+          child: UnitText(value, textAlign: align, style: style),
         );
     final columns = [
       for (final panel in widget.panels)
@@ -289,7 +290,7 @@ class const _PanelView({
                           Flexible(child: Text(series.label, style: label)),
                         ],
                       ),
-                    Text(switch (series.values.elementAtOrNull(picked)) {
+                    UnitText(switch (series.values.elementAtOrNull(picked)) {
                       final now? => panel.format(now),
                       null => '–',
                     }, style: value),

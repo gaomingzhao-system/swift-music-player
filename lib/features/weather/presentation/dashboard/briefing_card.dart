@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
+import 'package:tempo_weather_app/core/ui/unit_text.dart';
 import 'package:tempo_weather_app/features/local_ai/presentation/weather_insight_provider.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
@@ -39,7 +40,7 @@ class const BriefingCard({required final Place place, super.key})
           Semantics(
             // Otherwise it belongs to the card and is read before the title.
             container: true,
-            child: Text(
+            child: UnitText(
               insight.text,
               style: text.bodyLarge?.copyWith(color: colors.ink, height: 1.45),
             ),
