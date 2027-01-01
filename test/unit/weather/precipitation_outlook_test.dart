@@ -143,6 +143,38 @@ void main() {
     });
   });
 
+  test('a fair chance under a sunny icon is possible rain, not a dry day', () {
+    PrecipitationOutlook outlook(List<double> chances) {
+      final report = _report('.' * chances.length);
+      return PrecipitationOutlook.of(
+        report.copyWith(
+          hourly: [
+            for (final (i, hour) in report.hourly.indexed)
+              hour.copyWith(precipitationProbability: chances[i]),
+          ],
+        ),
+        _now,
+        hours: chances.length,
+      );
+    }
+
+    expect(outlook([8, 14, 22, 29, 25, 20]), isA<DryAhead>());
+    expect(
+      outlook([8, 14, 22, 35, 50, 55]),
+      isA<WetFrom>()
+          .having((wet) => wet.time, 'time', _at(12))
+          .having((wet) => wet.probability, 'probability', 55)
+          .having((wet) => wet.isLikely, 'isLikely', isFalse),
+    );
+    // What is likely matters more than what is possible.
+    expect(
+      outlook([8, 40, 10, 10, 70, 20]),
+      isA<WetFrom>()
+          .having((wet) => wet.time, 'time', _at(13))
+          .having((wet) => wet.isLikely, 'isLikely', isTrue),
+    );
+  });
+
   test('spells are listed one by one', () {
     final spells = _report(
       'r.r...ss...t',

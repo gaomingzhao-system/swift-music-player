@@ -59,16 +59,28 @@ final class const PrecipitationSpell({
 }
 
 extension PrecipitationSpells on WeatherReport {
-  /// The spells of the next [hours], from the wall clock time [now].
+  /// The spells of the next [hours], from the wall clock time [now]. If none is
+  /// likely, these are the ones that are at least possible.
   List<PrecipitationSpell> precipitationSpells(DateTime now, {int hours = 24}) {
+    final likely = _spells(now, hours, (hour) => hour.isWet);
+    return likely.isEmpty
+        ? _spells(now, hours, (hour) => hour.mayBeWet)
+        : likely;
+  }
+
+  List<PrecipitationSpell> _spells(
+    DateTime now,
+    int hours,
+    bool Function(HourlyForecast hour) counts,
+  ) {
     final ahead = hoursFrom(now, count: hours);
     final falling = _fallingAt(now);
     bool isWet(int i) => switch (i) {
       _ when i >= ahead.length => false,
       // What is reported beats what was forecast for the same hour, unless
       // most of that hour is still to come.
-      0 => falling != null || (now.minute < 30 && ahead.first.isWet),
-      _ => ahead[i].isWet,
+      0 => falling != null || (now.minute < 30 && counts(ahead.first)),
+      _ => counts(ahead[i]),
     };
     final spells = <PrecipitationSpell>[];
     var end = 0;
@@ -134,7 +146,7 @@ final class const WetFrom(
   required final double probability,
 }) extends WetAhead {
   /// Whether to say "expected" rather than "possible".
-  bool get isLikely => probability >= 50;
+  bool get isLikely => probability >= _likely;
 }
 
 /// It has started and ends at [time].
@@ -144,10 +156,19 @@ final class const WetUntil(final DateTime time, {required super.kind})
 /// It has started, and no end is in sight.
 final class const WetThroughout({required super.kind}) extends WetAhead;
 
+/// From these chances on, in percent, meteorologists speak of likely and of
+/// possible rain. Only below them it is fair to call an hour dry.
+const _likely = 60;
+const _possible = 30;
+
 extension WetHour on HourlyForecast {
-  /// Whether something may fall during this hour.
+  /// Whether something will probably fall during this hour.
   ///
   /// The condition comes from one run of the model and the probability from
   /// many, so they can disagree. An hour with a rain icon never counts as dry.
-  bool get isWet => condition.isWet || (precipitationProbability ?? 0) >= 60;
+  bool get isWet =>
+      condition.isWet || (precipitationProbability ?? 0) >= _likely;
+
+  /// Whether something may fall during this hour.
+  bool get mayBeWet => isWet || (precipitationProbability ?? 0) >= _possible;
 }
