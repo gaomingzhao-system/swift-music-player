@@ -77,6 +77,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get feelsLikeHigh => 'Feels-like high';
+
+  @override
+  String get feelsLikeLow => 'Feels-like low';
+
+  @override
   String highLow(String high, String low) {
     return 'H:$high L:$low';
   }

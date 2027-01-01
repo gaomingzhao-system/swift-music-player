@@ -313,6 +313,30 @@ void main() {
     await app.close();
   });
 
+  testWidgets('an opened day says what it feels like', (tester) async {
+    final app = await TestApp.pump(
+      tester,
+      size: TestApp.tablet,
+      places: _onlyTokyo,
+    );
+    await tester.tap(find.text('Fri 1'));
+    await app.settle();
+    for (final (label, value) in [
+      ('Feels-like high', '10°'),
+      ('Feels-like low', '−2°'),
+    ]) {
+      final fact = find.ancestor(
+        of: find.text(label),
+        matching: find.byType(MergeSemantics),
+      );
+      expect(
+        find.descendant(of: fact.first, matching: find.text(value)),
+        findsOneWidget,
+      );
+    }
+    await app.close();
+  });
+
   testWidgets('reduced motion: everything is there at once and stands still', (
     tester,
   ) async {

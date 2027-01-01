@@ -221,6 +221,18 @@ abstract class AppLocalizations {
   /// **'Feels like {temperature}'**
   String feelsLike(String temperature);
 
+  /// No description provided for @feelsLikeHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels-like high'**
+  String get feelsLikeHigh;
+
+  /// No description provided for @feelsLikeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Feels-like low'**
+  String get feelsLikeLow;
+
   /// Today's highest and lowest temperature, very short.
   ///
   /// In en, this message translates to:

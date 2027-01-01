@@ -77,6 +77,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get feelsLikeHigh => '最高体感温度';
+
+  @override
+  String get feelsLikeLow => '最低体感温度';
+
+  @override
   String highLow(String high, String low) {
     return '最高$high 最低$low';
   }

@@ -24,6 +24,8 @@
   "tomorrow": "明日",
   "hourTomorrow": "明日{time}",
   "feelsLike": "体感 {temperature}",
+  "feelsLikeHigh": "最高体感温度",
+  "feelsLikeLow": "最低体感温度",
   "highLow": "最高{high} 最低{low}",
   "high": "最高",
   "low": "最低",

@@ -310,6 +310,18 @@ class const _DayDetails({
   List<Fact> get _facts {
     final l10n = format.l10n;
     return [
+      if (day.apparentHigh case final high?)
+        (
+          icon: AppIcons.temperature,
+          label: l10n.feelsLikeHigh,
+          value: format.temperature(high),
+        ),
+      if (day.apparentLow case final low?)
+        (
+          icon: AppIcons.temperature,
+          label: l10n.feelsLikeLow,
+          value: format.temperature(low),
+        ),
       if (day.precipitation case final amount?)
         (
           icon: AppIcons.precipitation,

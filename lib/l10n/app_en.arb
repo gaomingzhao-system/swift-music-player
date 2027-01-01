@@ -26,6 +26,8 @@
   "@hourTomorrow": {"placeholders": {"time": {"type": "String"}}},
   "feelsLike": "Feels like {temperature}",
   "@feelsLike": {"placeholders": {"temperature": {"type": "String"}}},
+  "feelsLikeHigh": "Feels-like high",
+  "feelsLikeLow": "Feels-like low",
   "highLow": "H:{high} L:{low}",
   "@highLow": {
     "description": "Today's highest and lowest temperature, very short.",

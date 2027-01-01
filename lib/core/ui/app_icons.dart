@@ -60,6 +60,8 @@ abstract final class AppIcons {
       isApple ? CupertinoIcons.sunrise : Icons.wb_twilight_rounded;
   static IconData get moon =>
       isApple ? CupertinoIcons.moon : Icons.nightlight_outlined;
+  static IconData get temperature =>
+      isApple ? CupertinoIcons.thermometer : Icons.thermostat_rounded;
   static IconData get humidity =>
       isApple ? CupertinoIcons.drop_triangle : Icons.water_outlined;
   static IconData get pressure =>
