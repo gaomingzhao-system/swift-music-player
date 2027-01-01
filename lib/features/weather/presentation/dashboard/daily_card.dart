@@ -11,6 +11,7 @@ import 'package:tempo_weather_app/core/ui/fact_grid.dart';
 import 'package:tempo_weather_app/core/ui/glyph/condition_icon.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
+import 'package:tempo_weather_app/core/wmo/weather_condition.dart';
 import 'package:tempo_weather_app/features/settings/presentation/locale_provider.dart';
 import 'package:tempo_weather_app/features/weather/domain/scales.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
@@ -48,6 +49,7 @@ class const DailyCard({
               child: _DayRow(
                 key: ValueKey(day.date),
                 day: day,
+                rest: report.restOf(day, now: now),
                 hours: report.hoursOf(day),
                 now: now,
                 current: day.isSameDay(now) ? report.conditionsAt(now) : null,
@@ -62,8 +64,13 @@ class const DailyCard({
   }
 }
 
+typedef _Rest = ({WeatherCondition condition, double? chance});
+
 class const _DayRow({
   required final DailyForecast day,
+
+  /// What is still to come on this day.
+  required final _Rest rest,
   required final List<HourlyForecast> hours,
   required final DateTime now,
 
@@ -109,6 +116,7 @@ class _DayRowState extends State<_DayRow> {
             padding: const .symmetric(horizontal: 16, vertical: 7),
             child: _Overview(
               day: widget.day,
+              rest: widget.rest,
               now: widget.now,
               current: widget.current,
               scaleLow: widget.scaleLow,
@@ -133,18 +141,18 @@ class _DayRowState extends State<_DayRow> {
   );
 
   String get _spoken {
-    final _DayRow(:day, :format) = widget;
+    final _DayRow(:day, :rest, :format) = widget;
     return [
       if (day.isSameDay(widget.now))
         format.l10n.today
       else
         format.fullDate(day.date),
-      format.condition(day.condition, isDay: true),
+      format.condition(rest.condition, isDay: true),
       format.l10n.highLowSpoken(
         format.temperature(day.high),
         format.temperature(day.low),
       ),
-      if (day.precipitationProbability case final chance?)
+      if (rest.chance case final chance?)
         format.l10n.chanceSpoken(format.percent(chance)),
     ].join(', ');
   }
@@ -153,6 +161,7 @@ class _DayRowState extends State<_DayRow> {
 /// The part of a day that is always visible.
 class const _Overview({
   required final DailyForecast day,
+  required final _Rest rest,
   required final DateTime now,
 
   /// The present weather, if this is today.
@@ -172,7 +181,7 @@ class const _Overview({
       fontWeight: .w600,
       fontFeatures: const [.tabularFigures()],
     );
-    final chance = day.precipitationProbability ?? 0;
+    final chance = rest.chance ?? 0;
 
     final name = Text.rich(
       TextSpan(
@@ -194,7 +203,7 @@ class const _Overview({
       style: text.bodyLarge?.copyWith(color: colors.ink, fontWeight: .w600),
     );
     final weather = [
-      ConditionIcon(condition: day.condition, isDay: true),
+      ConditionIcon(condition: rest.condition, isDay: true),
       const SizedBox(width: 6),
       SizedBox(
         width: 40 * scale,

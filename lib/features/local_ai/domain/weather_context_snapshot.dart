@@ -119,10 +119,10 @@ sealed class const WeatherContextSnapshot._() with _$WeatherContextSnapshot {
     'amount_mm': _tenths(spell.amount),
   };
 
-  static Map<String, Object>? _describeDay(DailyForecast? day) => day == null
+  Map<String, Object>? _describeDay(DailyForecast? day) => day == null
       ? null
       : {
-          'condition': day.condition.name,
+          'condition': report.restOf(day, now: now).condition.name,
           'low_c': day.low.round(),
           'high_c': day.high.round(),
           if (day.precipitation case final amount?)

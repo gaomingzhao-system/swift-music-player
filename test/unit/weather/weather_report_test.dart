@@ -219,6 +219,44 @@ void main() {
       expect(days, hasLength(14));
     });
 
+    test('leaves the rain of last night out of the rest of today', () {
+      final today = report.daily.first;
+      final wetNight = report.copyWith(
+        hourly: [
+          for (final hour in report.hourly)
+            switch (hour.time.difference(today.date).inHours) {
+              < 6 => hour.copyWith(
+                condition: .rain,
+                precipitationProbability: 96,
+              ),
+              < 15 => hour.copyWith(
+                condition: .clear,
+                precipitationProbability: 20,
+              ),
+              < 24 => hour.copyWith(
+                condition: .overcast,
+                precipitationProbability: 35,
+              ),
+              _ => hour,
+            },
+        ],
+      );
+      expect(wetNight.restOf(today, now: now), (
+        condition: WeatherCondition.overcast,
+        chance: 35,
+      ));
+      // A wet hour that has begun still counts, and other days count whole.
+      expect(wetNight.restOf(today, now: .utc(2026, 12, 31, 5, 30)), (
+        condition: WeatherCondition.rain,
+        chance: 96,
+      ));
+      final tomorrow = wetNight.daily[1];
+      expect(wetNight.restOf(tomorrow, now: now), (
+        condition: tomorrow.condition,
+        chance: tomorrow.precipitationProbability,
+      ));
+    });
+
     test('knows when the sun is low', () {
       final today = report.daily.first;
       expect(today.isGoldenHour(.utc(2026, 12, 31, 16)), isTrue);

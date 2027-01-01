@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tempo_weather_app/core/wmo/weather_condition.dart';
 
@@ -78,6 +79,33 @@ sealed class const WeatherReport._() with _$WeatherReport {
   List<DailyForecast> daysFrom(DateTime now) {
     final today = DateTime.utc(now.year, now.month, now.day);
     return [...daily.where((day) => !day.date.isBefore(today))];
+  }
+
+  /// The sky and the highest chance of rain for what is left of [day].
+  ///
+  /// The daily forecast covers the whole day. At noon, the rain of last night
+  /// would still look like something to come.
+  ({WeatherCondition condition, double? chance}) restOf(
+    DailyForecast day, {
+    required DateTime now,
+  }) {
+    final hours = [
+      ...hoursFrom(now, count: 24).where((hour) => day.isSameDay(hour.time)),
+    ];
+    if (!day.isSameDay(now) || hours.isEmpty) {
+      return (condition: day.condition, chance: day.precipitationProbability);
+    }
+    return (
+      // The most severe one stands for the day, as it does in the API.
+      condition: [
+        conditionsAt(now).condition,
+        for (final hour in hours) hour.condition,
+      ].reduce((a, b) => b.code > a.code ? b : a),
+      chance: hours
+          .map((hour) => hour.precipitationProbability)
+          .nonNulls
+          .maxOrNull,
+    );
   }
 }
 
