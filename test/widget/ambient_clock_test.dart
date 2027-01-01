@@ -66,9 +66,43 @@ void main() {
   ) async {
     for (final widget in [page(isCovered: true), page(prefersLess: true)]) {
       await tester.pumpWidget(widget);
+      final start = clock.value;
       await second(tester);
-      expect((clock.value, paints), (0, 0));
+      expect((clock.value, paints), (start, 0));
     }
+    expect(clock.value, 0);
+  });
+
+  testWidgets('rests below a sheet and goes on from there', (tester) async {
+    final navigator = GlobalKey<NavigatorState>();
+    final widget = WidgetsApp(
+      navigatorKey: navigator,
+      color: const Color(0xFF000000),
+      pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, _, _) => builder(context),
+      ),
+      home: page(),
+    );
+    await tester.pumpWidget(widget);
+    await second(tester);
+    final start = clock.value;
+    expect(start, greaterThan(0));
+
+    navigator.currentState!.push(
+      RawDialogRoute<void>(pageBuilder: (_, _, _) => const SizedBox()),
+    );
+    await tester.pump();
+    expect(clock.value, start);
+    await second(tester);
+    await second(tester);
+    expect((clock.value, paints), (start, 0));
+
+    navigator.currentState!.pop();
+    await tester.pump();
+    expect(clock.value, start);
+    await second(tester);
+    expect(clock.value - start, closeTo(1, 0.05));
   });
 
   testWidgets('rests while the app is out of sight', (tester) async {

@@ -23,17 +23,19 @@ class AmbientClock._(final Duration _rest)
   /// The clock for motion in [context]. Things that cross the screen within a
   /// second need [isFast].
   ///
-  /// It stands still on a page that is covered, and for people who prefer less
-  /// motion.
+  /// It stands still for people who prefer less motion, and on a page that has
+  /// something on top. A sheet leaves a strip of that page in sight, so the
+  /// motion stops where it is.
   static ValueListenable<double> of(
     BuildContext context, {
     bool isFast = false,
   }) {
-    if (prefersReducedMotion(context) ||
-        !TickerMode.valuesOf(context).enabled) {
-      return const AlwaysStoppedAnimation(0);
-    }
-    return isFast ? _fast : _slow;
+    if (prefersReducedMotion(context)) return const AlwaysStoppedAnimation(0);
+    final clock = isFast ? _fast : _slow;
+    final isInFront =
+        TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.isCurrentOf(context) ?? true);
+    return isInFront ? clock : AlwaysStoppedAnimation(clock.value);
   }
 
   double _seconds = 0;
