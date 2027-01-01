@@ -1,10 +1,14 @@
-import 'package:flutter/rendering.dart';
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tempo_weather_app/core/network/api_failure.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
+import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
+import 'package:tempo_weather_app/features/air_quality/domain/air_quality_repository.dart';
+import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/briefing_card.dart';
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashboard_skeleton.dart';
@@ -16,6 +20,24 @@ import '../support/test_app.dart';
 import '../support/test_scope.dart';
 
 const _onlyTokyo = SavedPlaces(cities: [tokyo]);
+
+/// Answers the latest request when the test says so.
+final class _LateAirQuality implements AirQualityRepository {
+  Completer<Result<Snapshot<AirQualityReport>>>? _request;
+
+  void answer(Result<Snapshot<AirQualityReport>> result) =>
+      _request!.complete(result);
+
+  @override
+  Snapshot<AirQualityReport>? peek(Place place) => null;
+
+  @override
+  Future<Snapshot<AirQualityReport>?> cached(Place place) async => null;
+
+  @override
+  Future<Result<Snapshot<AirQualityReport>>> fetch(Place place) =>
+      (_request = .new()).future;
+}
 
 void main() {
   testWidgets('the first start: a placeholder, then the weather', (
@@ -138,7 +160,10 @@ void main() {
       expect(
         tester.getSemantics(find.text('Try again')),
         isSemantics(
-          label: 'Can’t reach the weather service\nUpdated 35 minutes ago\nTry again',
+          label:
+              'Can’t reach the weather service\n'
+              'Updated 35 minutes ago\n'
+              'Try again',
           isButton: true,
           isLiveRegion: true,
           hasTapAction: true,
@@ -163,6 +188,47 @@ void main() {
       ),
     );
     expect(find.text('No air quality data for this place'), findsOneWidget);
+    await app.close();
+  });
+
+  testWidgets('air quality that is not there yet is not missing', (
+    tester,
+  ) async {
+    final missing = find.text('No air quality data for this place');
+    final failure = find.text('Can’t reach the weather service');
+    final air = _LateAirQuality();
+    final app = await TestApp.pump(
+      tester,
+      size: TestApp.desktop,
+      platform: .linux,
+      places: _onlyTokyo,
+      airQuality: air,
+    );
+    expect(missing, findsNothing);
+    expect(failure, findsNothing);
+
+    air.answer(const Failure(UnreachableFailure()));
+    await app.settle();
+    expect(missing, findsNothing);
+    expect(failure, findsOneWidget);
+
+    // The page of the tile offers to try again.
+    await tester.tap(failure);
+    await app.settle();
+    expect(app.location, '/weather/${tokyo.id}/air-quality');
+    await tester.tap(find.text('Try again'));
+    await app.settle();
+    air.answer(
+      Success((
+        data: airQualityOfTokyo(),
+        fetchedAt: captured,
+        isElsewhere: false,
+      )),
+    );
+    await app.settle();
+    expect(failure, findsNothing);
+    expect(missing, findsNothing);
+    expect(find.text('Pollutants'), findsOneWidget);
     await app.close();
   });
 

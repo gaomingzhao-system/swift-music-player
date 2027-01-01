@@ -10,6 +10,7 @@ import 'package:tempo_weather_app/core/ui/bento_grid.dart';
 import 'package:tempo_weather_app/core/ui/charts/level_scale.dart';
 import 'package:tempo_weather_app/core/ui/charts/mini_bars.dart';
 import 'package:tempo_weather_app/core/ui/charts/moon_disc.dart';
+import 'package:tempo_weather_app/core/ui/failure_text.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
@@ -36,9 +37,7 @@ class const MetricTiles(
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final format = ref.watch(weatherFormatProvider);
-    final air = ref.watch(
-      airQualityProvider(place).select((state) => state.value?.data),
-    );
+    final air = ref.watch(airQualityProvider(place));
     return BentoGrid(
       tiles: [
         for (final metric in metrics)
@@ -51,7 +50,8 @@ class const MetricTiles(
                 place: place,
                 report: report,
                 now: now,
-                air: air?.at(now),
+                air: air.value?.data.at(now),
+                airState: air,
                 format: format,
               ),
             ),
@@ -67,6 +67,9 @@ class const _MetricTile({
   required final WeatherReport report,
   required final DateTime now,
   required final AirQuality? air,
+
+  /// Tells why there is no [air].
+  required final AsyncValue<Object> airState,
   required final WeatherFormat format,
 }) extends StatelessWidget {
   AirQualityScale get _airScale =>
@@ -86,27 +89,25 @@ class const _MetricTile({
     );
     final caption = text.bodySmall?.copyWith(color: colors.inkSecondary);
     final title = metric.title(format.l10n);
+    final hasPage = summary != null || _failure != null;
 
-    return Semantics(
-      button: summary != null,
-      hint: summary == null ? null : format.l10n.actionShowDetails,
-      child: MergeSemantics(
+    return MergeSemantics(
+      child: Semantics(
+        button: hasPage,
+        hint: hasPage ? format.l10n.actionShowDetails : null,
         child: TempoCard(
-          onTap: summary == null
-              ? null
-              : () => unawaited(
+          onTap: hasPage
+              ? () => unawaited(
                   MetricRoute(placeId: place.id, metric: metric).push(context),
-                ),
+                )
+              : null,
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
               CardHeader(icon: metric.icon, title: title),
               const SizedBox(height: 8),
               if (summary == null)
-                Text(
-                  metric == .airQuality ? format.l10n.airQualityMissing : '–',
-                  style: caption,
-                )
+                Text(_missing, style: caption)
               else ...[
                 _figure(context, summary),
                 const Spacer(),
@@ -129,6 +130,21 @@ class const _MetricTile({
       ),
     );
   }
+
+  /// Why there is no air quality. Its page offers to try again.
+  String? get _failure => switch (airState) {
+    AsyncError(hasValue: false, :final error) when metric == .airQuality =>
+      failureText(error, format.l10n).$1,
+    _ => null,
+  };
+
+  /// Stands in for a value that is not there.
+  String get _missing => switch (metric) {
+    .airQuality when airState.hasValue => format.l10n.airQualityMissing,
+    // It may still arrive, so there is nothing to say yet.
+    .airQuality => _failure ?? '',
+    _ => '–',
+  };
 
   Widget _figure(BuildContext context, MetricSummary summary) {
     final isDrawing = MetricFigure.isDrawing(metric);

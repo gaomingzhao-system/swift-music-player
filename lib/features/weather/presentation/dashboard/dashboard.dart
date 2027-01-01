@@ -7,12 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
-import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/covered_scroll_view.dart';
-import 'package:tempo_weather_app/core/ui/failure_text.dart';
+import 'package:tempo_weather_app/core/ui/failure_view.dart';
 import 'package:tempo_weather_app/core/ui/focus_group.dart';
 import 'package:tempo_weather_app/core/ui/haptics.dart';
-import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
 import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_notifier.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
@@ -27,7 +25,6 @@ import 'package:tempo_weather_app/features/weather/presentation/dashboard/dashbo
 import 'package:tempo_weather_app/features/weather/presentation/dashboard/hourly_card.dart';
 import 'package:tempo_weather_app/features/weather/presentation/tiles/metric_tiles.dart';
 import 'package:tempo_weather_app/features/weather/presentation/weather_notifier.dart';
-import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 /// Everything about the weather at one [place], in one scrolling page.
 class const Dashboard({
@@ -66,15 +63,7 @@ class _DashboardState extends ConsumerState<Dashboard> {
     final weather = ref.watch(weatherProvider(_place));
     if (weather.value case final snapshot?) return _forecast(snapshot);
     if (weather case AsyncError(:final error)) {
-      final l10n = AppLocalizations.of(context);
-      final (title, hint) = failureText(error, l10n);
-      return MessageView(
-        icon: AppIcons.offline,
-        title: title,
-        message: hint,
-        action: l10n.actionRetry,
-        onAction: _refresh,
-      );
+      return FailureView(error: error, onRetry: _refresh);
     }
     return const DashboardSkeleton();
   }

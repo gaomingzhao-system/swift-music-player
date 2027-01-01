@@ -11,7 +11,7 @@ import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/breakpoints.dart';
 import 'package:tempo_weather_app/core/ui/charts/hourly_chart.dart';
 import 'package:tempo_weather_app/core/ui/fact_grid.dart';
-import 'package:tempo_weather_app/core/ui/failure_text.dart';
+import 'package:tempo_weather_app/core/ui/failure_view.dart';
 import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
@@ -66,11 +66,11 @@ class const MetricPage({
                     metric: metric,
                     report: value.data,
                   ),
-                  AsyncError(:final error) => _failure(
-                    context,
-                    ref,
-                    error,
-                    place,
+                  AsyncError(:final error) => FailureView(
+                    error: error,
+                    onRetry: () => unawaited(
+                      ref.read(weatherProvider(place).notifier).refresh(),
+                    ),
                   ),
                   _ => const Center(
                     child: CircularProgressIndicator.adaptive(),
@@ -81,24 +81,6 @@ class const MetricPage({
           ),
         ),
       ),
-    );
-  }
-
-  Widget _failure(
-    BuildContext context,
-    WidgetRef ref,
-    Object error,
-    Place place,
-  ) {
-    final l10n = ref.watch(weatherFormatProvider).l10n;
-    final (title, hint) = failureText(error, l10n);
-    return MessageView(
-      icon: AppIcons.offline,
-      title: title,
-      message: hint,
-      action: l10n.actionRetry,
-      onAction: () =>
-          unawaited(ref.read(weatherProvider(place).notifier).refresh()),
     );
   }
 }
@@ -182,9 +164,8 @@ class _BodyState extends ConsumerState<_Body> {
     final _Body(:place, :metric, :report) = widget;
     final now = report.localTime(ref.watch(currentMinuteProvider));
     final format = ref.watch(weatherFormatProvider);
-    final air = ref.watch(
-      airQualityProvider(place).select((state) => state.value?.data),
-    );
+    final airState = ref.watch(airQualityProvider(place));
+    final air = airState.value?.data;
     final airScale = AirQualityScale.forCountry(
       place.countryCode,
       timezone: report.timezone,
@@ -209,6 +190,17 @@ class _BodyState extends ConsumerState<_Body> {
             .any((panel) => panel.series.any((s) => s.values.any(_isKnown)));
     final days = [...report.daysFrom(now).where(hasData)];
     if (days.isEmpty) {
+      if (metric == .airQuality && !airState.hasValue) {
+        return switch (airState) {
+          AsyncError(:final error) => FailureView(
+            error: error,
+            onRetry: () => unawaited(
+              ref.read(airQualityProvider(place).notifier).refresh(),
+            ),
+          ),
+          _ => const Center(child: CircularProgressIndicator.adaptive()),
+        };
+      }
       return MessageView(
         icon: metric.icon,
         title: metric == .airQuality
