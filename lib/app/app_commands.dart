@@ -27,6 +27,9 @@ class const AppCommands({required final Widget child, super.key})
 
     // Opening a page twice would put two copies of it on top of each other.
     void open(String location) {
+      final pages = router.routerDelegate.currentConfiguration;
+      // A link that leads nowhere has no page to put another one on top of.
+      if (pages.isEmpty) return router.go(location);
       if (router.state.uri.path != location) unawaited(router.push(location));
     }
 

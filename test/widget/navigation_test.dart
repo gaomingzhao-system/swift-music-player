@@ -78,6 +78,31 @@ void main() {
     });
   });
 
+  testWidgets('the shortcuts work on a page that is not there', (tester) async {
+    final app = await TestApp.pump(
+      tester,
+      size: TestApp.desktop,
+      platform: .windows,
+    );
+    for (final (key, page) in [
+      (LogicalKeyboardKey.keyK, find.byType(SearchPage)),
+      (LogicalKeyboardKey.comma, find.byType(SettingsPage)),
+    ]) {
+      app.scope.read(routerProvider).go('/nowhere');
+      await app.settle();
+      expect(find.text('There’s nothing here'), findsOneWidget);
+      await tester.sendKeyDownEvent(.controlLeft);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(.controlLeft);
+      await app.settle();
+      expect(page, findsOneWidget);
+      await tester.tap(find.byTooltip('Close'));
+      await app.settle();
+      expect(app.location, '/weather/${tokyo.id}');
+    }
+    await app.close();
+  });
+
   testWidgets('a link opens a place while the app is running', (tester) async {
     final app = await TestApp.pump(tester);
     expect(app.location, '/weather/${tokyo.id}');
