@@ -34,6 +34,9 @@ jobs:
         run: dart analyze --fatal-infos
       - name: Test
         run: flutter test --coverage
+        env:
+          # Runners live in UTC, where mistakes with time zones don't show.
+          TZ: America/New_York
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

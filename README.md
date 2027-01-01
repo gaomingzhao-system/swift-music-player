@@ -91,7 +91,7 @@ test/unit, test/widget          tests on captured answers in test/fixtures
 
 - **`domain`** is plain Dart. **`data`** implements its interfaces. **`presentation`** holds Riverpod notifiers and widgets.
 - **Network:** Dio on top of the system's own HTTP stack: Cronet on Android, `NSURLSession` on Apple platforms, `dart:io` elsewhere and wherever Cronet is missing. A call returns `Success` or `Failure` with a typed reason instead of throwing.
-- **Cache:** the raw answer of the server is stored for each place together with its time, in `SharedPreferencesAsync`. Notifiers show it first and replace it when a newer one arrives.
+- **Cache:** the raw answer of the server is stored for each place together with its time, in `SharedPreferencesAsync`. Notifiers show it first and replace it when a newer one arrives. On Windows and Linux the preferences are a file that a power cut can damage. `PreferencesFile` then keeps whatever is still readable.
 - **Units:** values travel in metric units through the whole app. `WeatherFormat` converts them right before somebody reads them, which is also what widgets and cars use.
 - **Weather codes:** `lib/core/wmo` maps every WMO code to a label, an icon and the mood of the sky.
 - **Routes** are typed (`go_router`). Links look like `tempoweather://app/weather/geo-1850147/air-quality`; the place that follows the device is called `here`.
@@ -162,7 +162,7 @@ To try it with the [Desktop Head Unit](https://developer.android.com/training/ca
 
 ### What the pages in the car look like
 
-The first page has the same rows whatever happens: the weather now, rain or snow in the next three hours, wind and visibility, then the saved cities. A tap on a city opens temperature, feels-like, chance of rain, gusts and air quality. The one button refreshes everything, and all texts are short enough to be read out.
+The first page has the same rows whatever happens: the weather now, rain or snow in the next three hours, wind and visibility, then the saved cities in the order of the app. Picking a city on the phone does not change it. A tap on a city opens temperature, feels-like, chance of rain, gusts and air quality. The one button refreshes everything, and all texts are short enough to be read out.
 
 Android Auto closes an app after five new pages and only counts a page as unchanged if its title, the number of its rows and their titles stay the same. That is why values are in the second line of a row and never in the title.
 
@@ -178,7 +178,7 @@ npx skills add vercel/components.build --skill building-components --yes
 npx skills add vercel-labs/skills --skill find-skills --yes
 ```
 
-`building-components` has moved from `vercel-labs/agent-skills` to its own repository. `dart run skills@ get --all` looks for skills that ship with packages; none of the packages in use has any at the moment. The Dart MCP server is set up in `.mcp.json` and `.vscode/mcp.json`.
+`building-components` has moved from `vercel-labs/agent-skills` to its own repository. `npx skills list` shows what is installed. The Dart tool (`dart run skills@ get --all`, `dart run skills@ list`) only knows skills that ship with packages, and none of the packages in use has any at the moment. The Dart MCP server is set up in `.mcp.json` and `.vscode/mcp.json`.
 
 ## Tests
 
@@ -207,8 +207,9 @@ CI (`.github/workflows/ci.yml`) checks the generated code, formats, analyzes and
 - **Only the newest systems.** There are no version checks or fallbacks for older ones. The minimum follows the newest SDK that CI has.
 - **The name** under the icon and of the window is "Tempo". "Tempo Weather App" does not fit there.
 - **Units** start with what is common in the region of the device, for example miles per hour in the UK and metres per second in Japan.
+- **Hours:** Open-Meteo reports rain, gusts and the UV index for the hour that has just ended. The app shows them with the hour they fall in, so 3 PM stands for the time from three to four.
 - **Air quality** uses the European index in Europe and the US index elsewhere, because that is what people there know.
-- **Refresh:** open pages renew forecasts older than 30 minutes, which can be changed or switched off. After a failure the app waits five minutes. Nothing runs in the background, and the widgets live on the 48 hours of forecast they were given.
+- **Refresh:** whatever is on the screen is renewed when it is older than 30 minutes, which can be changed or switched off. After a failure the app waits five minutes, or until you come back to it. Nothing runs in the background, and the widgets live on the 48 hours of forecast they were given. Only an open app on a Mac goes on behind other windows, to keep its widgets up to date.
 - **Position:** the app asks for the approximate position only, and only after a tap. Without permission everything else works.
 - **Names of cities** stay in the language in which they were found.
 - **Warnings** in the car come from the forecast itself. Open-Meteo has no official weather alerts.
