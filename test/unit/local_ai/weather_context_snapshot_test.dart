@@ -64,7 +64,7 @@ void main() {
       'condition': 'rain',
       'low_c': 2,
       'high_c': 9,
-      'precipitation_mm': 6.4,
+      'precipitation_whole_day_mm': 6.4,
       'uv_index': 3,
     });
     expect(context['tomorrow'], contains('high_c'));

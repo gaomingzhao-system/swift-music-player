@@ -125,8 +125,9 @@ sealed class const WeatherContextSnapshot._() with _$WeatherContextSnapshot {
           'condition': report.restOf(day, now: now).condition.name,
           'low_c': day.low.round(),
           'high_c': day.high.round(),
+          // The condition of today leaves out the hours that are over.
           if (day.precipitation case final amount?)
-            'precipitation_mm': _tenths(amount),
+            'precipitation_whole_day_mm': _tenths(amount),
           'uv_index': ?day.uvIndex?.round(),
         };
 
