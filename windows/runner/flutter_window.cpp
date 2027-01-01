@@ -1,5 +1,6 @@
 #include "flutter_window.h"
 
+#include <flutter/standard_message_codec.h>
 #include <flutter_windows.h>
 
 #include <algorithm>
@@ -17,6 +18,13 @@ constexpr const wchar_t kPlacementValue[] = L"WindowPlacement";
 // The smallest phone the interface is made for, in logical pixels.
 constexpr int kMinimumWidth = 360;
 constexpr int kMinimumHeight = 480;
+
+// Whether "Animation effects" is switched off in the settings of Windows.
+flutter::EncodableValue ReducesMotion() {
+  BOOL has_animations = TRUE;
+  ::SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, &has_animations, 0);
+  return flutter::EncodableValue(has_animations == FALSE);
+}
 
 }  // namespace
 
@@ -42,6 +50,12 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
+  reduced_motion_ =
+      std::make_unique<flutter::BasicMessageChannel<flutter::EncodableValue>>(
+          flutter_controller_->engine()->messenger(), "tempo/reduced-motion",
+          &flutter::StandardMessageCodec::GetInstance());
+  reduced_motion_->SetMessageHandler(
+      [](const auto&, const auto& reply) { reply(ReducesMotion()); });
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -105,6 +119,7 @@ void FlutterWindow::SavePlacement() {
 }
 
 void FlutterWindow::OnDestroy() {
+  reduced_motion_ = nullptr;
   if (flutter_controller_) {
     flutter_controller_ = nullptr;
   }
@@ -129,6 +144,12 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   switch (message) {
     case WM_FONTCHANGE:
       flutter_controller_->engine()->ReloadSystemFonts();
+      break;
+
+    case WM_SETTINGCHANGE:
+      if (reduced_motion_) {
+        reduced_motion_->Send(ReducesMotion());
+      }
       break;
 
     case WM_GETMINMAXINFO: {

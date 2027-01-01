@@ -1,7 +1,9 @@
 #ifndef RUNNER_FLUTTER_WINDOW_H_
 #define RUNNER_FLUTTER_WINDOW_H_
 
+#include <flutter/basic_message_channel.h>
 #include <flutter/dart_project.h>
+#include <flutter/encodable_value.h>
 #include <flutter/flutter_view_controller.h>
 
 #include <memory>
@@ -38,6 +40,11 @@ class FlutterWindow : public Win32Window {
 
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
+
+  // Tells Dart whether Windows is set to show no animations, which Flutter
+  // does not. The other side is lib/core/platform/reduced_motion.dart.
+  std::unique_ptr<flutter::BasicMessageChannel<flutter::EncodableValue>>
+      reduced_motion_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

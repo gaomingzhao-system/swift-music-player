@@ -8,6 +8,7 @@ import 'package:tempo_weather_app/app/refresh.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/app/theme/app_theme.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
+import 'package:tempo_weather_app/core/platform/reduced_motion.dart';
 import 'package:tempo_weather_app/features/settings/presentation/locale_provider.dart';
 import 'package:tempo_weather_app/features/settings/presentation/settings_notifier.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
@@ -19,7 +20,7 @@ class const TempoApp({super.key}) extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(appLocaleProvider);
     final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
-    return DynamicColorBuilder(
+    final app = DynamicColorBuilder(
       builder: (light, dark) {
         final schemes = AppSchemes.resolve(
           systemLight: usesSystemPalette ? light : null,
@@ -48,6 +49,23 @@ class const TempoApp({super.key}) extends ConsumerWidget {
           builder: (context, child) => _Frame(child: child!),
         );
       },
+    );
+    return _SystemMotion(child: app);
+  }
+}
+
+/// Adds the wish for less motion to what Flutter knows about the system.
+class const _SystemMotion({required final Widget child})
+    extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final system = MediaQuery.of(context);
+    final reducesMotion = ref.watch(desktopReducesMotionProvider);
+    return MediaQuery(
+      data: system.copyWith(
+        disableAnimations: system.disableAnimations || reducesMotion,
+      ),
+      child: child,
     );
   }
 }
