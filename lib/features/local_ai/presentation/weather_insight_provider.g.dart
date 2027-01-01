@@ -75,7 +75,7 @@ final class WeatherInsightProvider
   }
 }
 
-String _$weatherInsightHash() => r'e0621b5c650c564541252c5b08d42e3c5dbe3fc0';
+String _$weatherInsightHash() => r'b8200535447e76c7c679521e461999b467701ede';
 
 /// The summary for [place], or null if there is nothing to say: no forecast
 /// yet, or one that is too old.

@@ -25,14 +25,19 @@ Future<WeatherInsight?> weatherInsight(Ref ref, Place place) async {
   );
   if (report == null) return null;
   // Twice an hour is enough: nothing in the summary is finer than that, and a
-  // language model is expensive to run.
-  final now = ref.watch(
+  // language model is expensive to run. It also starts over when the reported
+  // conditions have grown old, because the rest of the page does so, too.
+  ref.watch(
     currentMinuteProvider.select((minute) {
       final now = report.localTime(minute);
       final half = now.minute < 30 ? 0 : 30;
-      return DateTime.utc(now.year, now.month, now.day, now.hour, half);
+      return (
+        DateTime.utc(now.year, now.month, now.day, now.hour, half),
+        report.conditionsAt(now) == report.current,
+      );
     }),
   );
+  final now = report.localTime(ref.read(currentMinuteProvider));
   final insight = await service.summarize(
     WeatherContextSnapshot(
       place: place,
