@@ -556,7 +556,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get moonPhaseLabel => '月齢';
+  String get moonPhaseLabel => '月の満ち欠け';
 
   @override
   String pressureTrend(String trend) {

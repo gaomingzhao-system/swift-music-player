@@ -119,7 +119,7 @@
   "polarDay": "今日は太陽が沈みません",
   "polarNight": "今日は太陽が昇りません",
   "moonPhase": "{phase, select, newMoon{新月} waxingCrescent{三日月} firstQuarter{上弦の月} waxingGibbous{十三夜月} fullMoon{満月} waningGibbous{寝待月} lastQuarter{下弦の月} waningCrescent{有明月} other{}}",
-  "moonPhaseLabel": "月齢",
+  "moonPhaseLabel": "月の満ち欠け",
 
   "pressureTrend": "{trend, select, rising{上昇中} falling{下降中} steady{安定} other{}}",
   "pressureAtSurface": "地上気圧",
