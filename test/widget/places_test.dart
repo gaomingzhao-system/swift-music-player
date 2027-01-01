@@ -42,6 +42,31 @@ void main() {
       await app.close();
     });
 
+    testWidgets('the offer to undo goes away, but not for a screen reader', (
+      tester,
+    ) async {
+      for (final hasScreenReader in [false, true]) {
+        final app = await TestApp.pump(
+          tester,
+          location: '/places',
+          accessibility: FakeAccessibilityFeatures(
+            accessibleNavigation: hasScreenReader,
+          ),
+        );
+        await tester.fling(_tile(tromso), const Offset(-300, 0), 1200);
+        await app.settle();
+        await app.settle();
+        expect(find.text('Undo'), findsOneWidget);
+        await tester.pump(const Duration(seconds: 10));
+        await app.settle();
+        expect(
+          find.text('Undo'),
+          hasScreenReader ? findsOneWidget : findsNothing,
+        );
+        await app.close();
+      }
+    });
+
     testWidgets('the place on the screen makes room for another one', (
       tester,
     ) async {

@@ -42,8 +42,9 @@ class SavedPlacesNotifier extends _$SavedPlacesNotifier {
     );
   }
 
-  /// Brings back what the list looked like before something was removed.
-  void restore(SavedPlaces places) => _store(places);
+  /// Brings back a [place] that was removed from the list [before].
+  void restore(Place place, {required SavedPlaces before}) =>
+      _store(state.withRestored(place, before: before));
 
   void moveCity({required int from, required int to}) =>
       _store(state.withCityMoved(from: from, to: to));

@@ -81,7 +81,7 @@ void main() {
       expect(cache.peek('forecast/${tokyo.id}'), isNull);
       expect(cache.peek('forecast/${tromso.id}'), isNotNull);
 
-      places.restore(before);
+      places.restore(tokyo, before: before);
       expect(ref.read(savedPlacesProvider), before);
     });
   });

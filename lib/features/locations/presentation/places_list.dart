@@ -123,8 +123,11 @@ class const PlacesList({
           content: Text(l10n.placeDeleted(place.displayName(l10n))),
           action: SnackBarAction(
             label: l10n.actionUndo,
-            onPressed: () => notifier.restore(before),
+            onPressed: () => notifier.restore(place, before: before),
           ),
+          duration: const Duration(seconds: 6),
+          // With a screen reader it takes a while to get there.
+          persist: MediaQuery.accessibleNavigationOf(context),
         ),
       );
   }

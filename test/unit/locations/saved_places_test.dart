@@ -38,6 +38,39 @@ void main() {
     );
   });
 
+  test('bring back a removed place and nothing else', () {
+    final kyoto = tokyo.copyWith(id: 'geo-1857910', name: 'Kyoto');
+    final now = cities.without(tromso.id).withCity(kyoto);
+    expect(now.withRestored(tromso, before: cities).cities, [
+      tokyo,
+      tromso,
+      sapporo,
+      kyoto,
+    ]);
+    // It is there already, or the list has become shorter.
+    expect(cities.withRestored(tromso, before: cities), cities);
+    expect(
+      const SavedPlaces(cities: [tokyo])
+          .withRestored(sapporo, before: cities)
+          .cities,
+      [tokyo, sapporo],
+    );
+    expect(all.without(here.id).withRestored(here, before: all), all);
+  });
+
+  test('select a restored place only if no other one was chosen', () {
+    final before = cities.copyWith(selectedId: tromso.id);
+    final after = before.without(tromso.id);
+    expect(after.withRestored(tromso, before: before), before);
+    expect(
+      after
+          .copyWith(selectedId: tokyo.id)
+          .withRestored(tromso, before: before)
+          .selected,
+      tokyo,
+    );
+  });
+
   test('stop following the device when its place goes', () {
     final rest = all.without(Place.deviceId);
     expect(rest.device, isNull);

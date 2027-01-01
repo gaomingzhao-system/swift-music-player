@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
@@ -50,6 +52,30 @@ sealed class const SavedPlaces._() with _$SavedPlaces {
       selectedId: selected?.id == id
           ? rest.elementAtOrNull(index)?.id ?? rest.lastOrNull?.id
           : selectedId,
+    );
+  }
+
+  /// Takes back that [place] was removed from the list [before].
+  ///
+  /// What has changed since then stays. The place gets the selection back only
+  /// if nobody has chosen another one.
+  SavedPlaces withRestored(Place place, {required SavedPlaces before}) {
+    if (contains(place)) return this;
+    final isUntouched = selected == before.without(place.id).selected;
+    final selectedId = before.selected == place && isUntouched
+        ? before.selectedId
+        : this.selectedId;
+    if (place.id == before.device?.id) {
+      return copyWith(
+        device: place,
+        followsDevice: before.followsDevice,
+        selectedId: selectedId,
+      );
+    }
+    final index = math.min(before.cities.indexOf(place), cities.length);
+    return copyWith(
+      cities: [...cities]..insert(index, place),
+      selectedId: selectedId,
     );
   }
 
