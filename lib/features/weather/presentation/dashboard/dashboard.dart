@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:cupertino_ui/cupertino_ui.dart'
-    show CupertinoSliverRefreshControl;
+    show CupertinoSliverRefreshControl, RefreshIndicatorMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/core/network/snapshot.dart';
@@ -86,7 +86,10 @@ class _DashboardState extends ConsumerState<Dashboard> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   if (isApple && !isDesktop)
-                    CupertinoSliverRefreshControl(onRefresh: _refresh),
+                    CupertinoSliverRefreshControl(
+                      onRefresh: _refresh,
+                      builder: _spinner,
+                    ),
                   SliverSafeArea(
                     bottom: false,
                     minimum: .fromLTRB(
@@ -138,6 +141,25 @@ class _DashboardState extends ConsumerState<Dashboard> {
     ),
   );
 }
+
+/// The spinner of iOS, below the status bar and the Dynamic Island. The list
+/// starts behind them, and so does what appears above its first line.
+Widget _spinner(
+  BuildContext context,
+  RefreshIndicatorMode mode,
+  double pulled,
+  double triggerDistance,
+  double indicatorExtent,
+) => Transform.translate(
+  offset: Offset(0, MediaQuery.paddingOf(context).top),
+  child: CupertinoSliverRefreshControl.buildRefreshIndicator(
+    context,
+    mode,
+    pulled,
+    triggerDistance,
+    indicatorExtent,
+  ),
+);
 
 /// Pulling down spins a wheel on Android. iOS has its own control inside the
 /// list, and nobody pulls with a mouse.

@@ -20,7 +20,7 @@ Future<void> loadRoboto(WidgetTester tester) => tester.runAsync(() async {
     final loader = FontLoader(family);
     for (final weight in ['Light', 'Regular', 'Medium', 'Bold']) {
       final bytes = File('$folder/Roboto-$weight.ttf').readAsBytesSync();
-      loader.addFont(Future.value(ByteData.sublistView(bytes)));
+      loader.addFont(Future.syncValue(ByteData.sublistView(bytes)));
     }
     await loader.load();
   }

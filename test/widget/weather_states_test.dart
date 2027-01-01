@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoActivityIndicator;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/core/network/api_failure.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
 import 'package:tempo_weather_app/core/network/snapshot.dart';
@@ -246,6 +247,36 @@ void main() {
       await app.settle();
       await app.settle();
       expect(weather.requested, ['Tokyo'], reason: platform.name);
+      await app.close();
+    }
+  });
+
+  testWidgets('the spinner appears below the status bar', (tester) async {
+    for (final (platform, spinner) in [
+      (TargetPlatform.iOS, find.byType(CupertinoActivityIndicator)),
+      (TargetPlatform.android, find.byType(RefreshProgressIndicator)),
+    ]) {
+      final app = await TestApp.pump(
+        tester,
+        platform: platform,
+        places: _onlyTokyo,
+      );
+      tester.view
+        ..padding = const FakeViewPadding(top: 59, bottom: 34)
+        ..viewPadding = const FakeViewPadding(top: 59, bottom: 34);
+      await app.settle();
+      final finger = await tester.startGesture(const Offset(200, 300));
+      for (var i = 0; i < 20; i++) {
+        await finger.moveBy(const Offset(0, 20));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      final title = tester.getRect(app.on(tokyo, find.text('Tokyo')).first);
+      final wheel = tester.getRect(spinner);
+      expect(wheel.top, greaterThan(59), reason: platform.name);
+      if (platform == .iOS) expect(wheel.bottom, lessThan(title.top));
+      await finger.up();
+      await app.settle();
+      await app.settle();
       await app.close();
     }
   });
