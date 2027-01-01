@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tempo_weather_app/app/theme/motion.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/formatting/weather_format.dart';
 import 'package:tempo_weather_app/core/ui/charts/arc_gauge.dart';
@@ -155,7 +156,7 @@ class _CompassState extends State<_Compass> {
     final l10n = widget.format.l10n;
     return TweenAnimationBuilder(
       tween: Tween(end: _turns),
-      duration: MediaQuery.disableAnimationsOf(context)
+      duration: prefersReducedMotion(context)
           ? .zero
           : const Duration(milliseconds: 900),
       curve: Curves.easeOutBack,

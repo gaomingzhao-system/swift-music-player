@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/router/routes.dart';
+import 'package:tempo_weather_app/app/theme/motion.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/glass.dart';
@@ -105,7 +106,9 @@ class const _Dots({required final List<Place> places, required final int index})
             )
           else
             AnimatedContainer(
-              duration: Durations.short4,
+              duration: prefersReducedMotion(context)
+                  ? .zero
+                  : Durations.short4,
               width: i == index ? 18 : 7,
               height: 7,
               decoration: ShapeDecoration(
