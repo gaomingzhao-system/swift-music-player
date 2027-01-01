@@ -12,6 +12,7 @@ import 'package:tempo_weather_app/core/ui/breakpoints.dart';
 import 'package:tempo_weather_app/core/ui/charts/hourly_chart.dart';
 import 'package:tempo_weather_app/core/ui/fact_grid.dart';
 import 'package:tempo_weather_app/core/ui/failure_view.dart';
+import 'package:tempo_weather_app/core/ui/heading.dart';
 import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
@@ -99,8 +100,8 @@ class const _Bar({required final Place place, required final Metric metric})
     final title = Column(
       crossAxisAlignment: isCentred ? .center : .start,
       children: [
-        Semantics(
-          headingLevel: 1,
+        Heading(
+          level: 1,
           namesRoute: true,
           child: WholeWords(
             child: Text(

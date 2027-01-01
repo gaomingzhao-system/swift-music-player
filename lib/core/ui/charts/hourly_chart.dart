@@ -149,7 +149,6 @@ class _HourlyChartState extends State<HourlyChart> {
   Widget _chart(BuildContext context) => ArrowKeys(
     onMove: (offset) => _pick(widget.picked + offset),
     child: Semantics(
-      container: true,
       slider: true,
       label: widget.panels.map((panel) => panel.title).join(', '),
       value: _spoken(widget.picked),

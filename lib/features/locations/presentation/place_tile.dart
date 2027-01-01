@@ -53,8 +53,7 @@ class const PlaceTile({
       button: true,
       selected: isShown,
       label: _spoken(format, moment, problem),
-      onTap: onTap,
-      excludeSemantics: trailing == null,
+      container: true,
       child: Material(
         color: hasSky
             ? Colors.transparent
@@ -88,23 +87,25 @@ class const PlaceTile({
                 spacing: 8,
                 children: [
                   Expanded(
-                    child: BesideOrBelow(
-                      spacing: 8,
-                      staysAtEnd: true,
-                      start: _Texts(
-                        place: place,
-                        moment: moment,
-                        problem: problem,
-                        format: format,
-                        isLarge: hasSky,
+                    child: ExcludeSemantics(
+                      child: BesideOrBelow(
+                        spacing: 8,
+                        staysAtEnd: true,
+                        start: _Texts(
+                          place: place,
+                          moment: moment,
+                          problem: problem,
+                          format: format,
+                          isLarge: hasSky,
+                        ),
+                        end: moment == null || trailing != null
+                            ? null
+                            : _Weather(
+                                moment: moment,
+                                format: format,
+                                isLarge: hasSky,
+                              ),
                       ),
-                      end: moment == null || trailing != null
-                          ? null
-                          : _Weather(
-                              moment: moment,
-                              format: format,
-                              isLarge: hasSky,
-                            ),
                     ),
                   ),
                   ?trailing,

@@ -104,7 +104,7 @@ class const _MetricTile({
           child: Column(
             crossAxisAlignment: .stretch,
             children: [
-              CardHeader(icon: metric.icon, title: title),
+              CardHeader(icon: metric.icon, title: title, isHeading: false),
               const SizedBox(height: 8),
               if (summary == null)
                 Text(_missing, style: caption)

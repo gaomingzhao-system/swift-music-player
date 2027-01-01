@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/beside_or_below.dart';
+import 'package:tempo_weather_app/core/ui/heading.dart';
 import 'package:tempo_weather_app/core/ui/whole_words.dart';
 
 /// A titled group of settings in the style of the platform.
@@ -18,8 +19,8 @@ class const SettingsSection({
     final color = theme.brightness == .dark
         ? theme.colorScheme.surfaceContainerHigh
         : theme.colorScheme.surfaceContainerLowest;
-    final heading = Semantics(
-      headingLevel: 2,
+    final heading = Heading(
+      level: 2,
       child: Text(
         title,
         style: theme.textTheme.titleSmall?.copyWith(
@@ -90,8 +91,11 @@ class const SettingsSegments<T extends Object>({
       crossAxisAlignment: .stretch,
       spacing: 8,
       children: [
-        WholeWords(
-          child: Text(title, style: Theme.of(context).textTheme.bodyLarge),
+        // The group below has it as its name.
+        ExcludeSemantics(
+          child: WholeWords(
+            child: Text(title, style: Theme.of(context).textTheme.bodyLarge),
+          ),
         ),
         Semantics(
           container: true,

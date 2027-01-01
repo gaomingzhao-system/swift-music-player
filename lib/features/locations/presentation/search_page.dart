@@ -6,6 +6,7 @@ import 'package:tempo_weather_app/app/router/sheet_scaffold.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/failure_text.dart';
+import 'package:tempo_weather_app/core/ui/heading.dart';
 import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/whole_words.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
@@ -215,8 +216,8 @@ class const _Heading(final String text) extends StatelessWidget {
     final theme = Theme.of(context);
     return Padding(
       padding: const .fromLTRB(16, 12, 16, 4),
-      child: Semantics(
-        headingLevel: 2,
+      child: Heading(
+        level: 2,
         child: Text(
           text,
           style: theme.textTheme.labelLarge?.copyWith(

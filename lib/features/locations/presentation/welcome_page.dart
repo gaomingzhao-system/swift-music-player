@@ -6,6 +6,7 @@ import 'package:tempo_weather_app/app/router/routes.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/glyph/condition_icon.dart';
+import 'package:tempo_weather_app/core/ui/heading.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
@@ -47,8 +48,8 @@ class const WelcomePage({super.key}) extends ConsumerWidget {
                       const SizedBox(height: 12),
                       Reveal(
                         order: 1,
-                        child: Semantics(
-                          headingLevel: 1,
+                        child: Heading(
+                          level: 1,
                           child: Text(
                             l10n.welcomeTitle,
                             textAlign: .center,

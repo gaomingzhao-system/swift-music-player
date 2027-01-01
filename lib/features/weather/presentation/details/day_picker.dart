@@ -51,6 +51,7 @@ class _DayPickerState extends State<DayPicker> {
   @override
   Widget build(BuildContext context) => ArrowKeys(
     onMove: _move,
+    label: widget.format.fullDate(widget.picked),
     child: ScrollConfiguration(
       behavior: const DragScrollBehavior(),
       child: SingleChildScrollView(

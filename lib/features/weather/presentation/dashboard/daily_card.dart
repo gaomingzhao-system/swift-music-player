@@ -99,21 +99,23 @@ class _DayRowState extends State<_DayRow> {
     headerBuilder: (context, animation) => Semantics(
       button: true,
       expanded: _controller.isExpanded,
+      container: true,
       label: _spoken,
-      onTap: _controller.toggle,
-      excludeSemantics: true,
+      // The button and the focus come from the `InkWell`.
       child: InkWell(
         onTap: _controller.toggle,
-        child: Padding(
-          padding: const .symmetric(horizontal: 16, vertical: 7),
-          child: _Overview(
-            day: widget.day,
-            now: widget.now,
-            current: widget.current,
-            scaleLow: widget.scaleLow,
-            scaleHigh: widget.scaleHigh,
-            format: widget.format,
-            expansion: animation,
+        child: ExcludeSemantics(
+          child: Padding(
+            padding: const .symmetric(horizontal: 16, vertical: 7),
+            child: _Overview(
+              day: widget.day,
+              now: widget.now,
+              current: widget.current,
+              scaleLow: widget.scaleLow,
+              scaleHigh: widget.scaleHigh,
+              format: widget.format,
+              expansion: animation,
+            ),
           ),
         ),
       ),

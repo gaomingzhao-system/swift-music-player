@@ -41,6 +41,7 @@ class const CurrentSummary({
       children: [
         Semantics(
           container: true,
+          header: true,
           headingLevel: 1,
           label: [
             name,

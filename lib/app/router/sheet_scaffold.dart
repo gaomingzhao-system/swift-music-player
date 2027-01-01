@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/router/close_on_escape.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/heading.dart';
 import 'package:tempo_weather_app/core/ui/whole_words.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
@@ -31,8 +32,8 @@ class const SheetScaffold({
                 child: Row(
                   children: [
                     Expanded(
-                      child: Semantics(
-                        headingLevel: 1,
+                      child: Heading(
+                        level: 1,
                         namesRoute: true,
                         child: WholeWords(
                           child: Text(

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -136,8 +137,15 @@ class _HourStripState extends ConsumerState<HourStrip> {
       ),
     );
     if (widget.onPick == null) return strip;
+    final picked = hours.firstWhereOrNull(
+      (hour) =>
+          widget.picked == null ? _isNow(hour) : hour.time == widget.picked,
+    );
     return ArrowKeys(
       onMove: (offset) => _move(offset, metrics.columnWidth),
+      label: picked == null
+          ? null
+          : _spoken(picked, format, isNow: _isNow(picked)),
       onCancel: widget.picked == null ? null : () => widget.onPick?.call(null),
       child: strip,
     );
@@ -231,12 +239,7 @@ class const _HourColumn({
     return Semantics(
       button: onTap != null,
       selected: isPicked,
-      label: format.l10n.hourSpoken(
-        isNow ? time : format.dayAndHour(hour.time),
-        temperature,
-        format.condition(hour.condition, isDay: hour.isDay),
-        format.l10n.chanceSpoken(format.percent(chance)),
-      ),
+      label: _spoken(hour, format, isNow: isNow),
       onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
@@ -305,6 +308,17 @@ class const _HourColumn({
     );
   }
 }
+
+String _spoken(
+  HourlyForecast hour,
+  WeatherFormat format, {
+  required bool isNow,
+}) => format.l10n.hourSpoken(
+  isNow ? format.l10n.now : format.dayAndHour(hour.time),
+  format.temperature(hour.temperature),
+  format.condition(hour.condition, isDay: hour.isDay),
+  format.l10n.chanceSpoken(format.percent(hour.precipitationProbability ?? 0)),
+);
 
 class _CurvePainter({
   required final List<double> temperatures,

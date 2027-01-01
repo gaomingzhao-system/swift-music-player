@@ -36,9 +36,13 @@ class const BriefingCard({required final Place place, super.key})
                 : null,
           ),
           const SizedBox(height: 8),
-          Text(
-            insight.text,
-            style: text.bodyLarge?.copyWith(color: colors.ink, height: 1.45),
+          Semantics(
+            // Otherwise it belongs to the card and is read before the title.
+            container: true,
+            child: Text(
+              insight.text,
+              style: text.bodyLarge?.copyWith(color: colors.ink, height: 1.45),
+            ),
           ),
         ],
       ),
