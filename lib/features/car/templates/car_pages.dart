@@ -31,18 +31,16 @@ const _hoursAhead = 4;
 /// Stands in for a value nobody knows.
 const _none = '–';
 
-/// The places on the first page. The first one is where the car is, or else
-/// the one selected in the app.
+/// The places on the first page, in the order of the app. Where the car is
+/// comes first.
+///
+/// What is selected on the phone makes no difference: the list must not change
+/// under the eyes of the driver because somebody looks at another city.
 @riverpod
 List<Place> carPlaces(Ref ref) {
   // CarPlay takes twelve rows at most, and the first place needs three.
   const limit = 9;
-  final places = ref.watch(savedPlacesProvider);
-  final main = places.device ?? places.selected;
-  return [
-    ?main,
-    ...places.all.where((place) => place.id != main?.id),
-  ].take(limit).toList();
+  return ref.watch(savedPlacesProvider).all.take(limit).toList();
 }
 
 /// The first page: the weather here, what it means for the drive, and the

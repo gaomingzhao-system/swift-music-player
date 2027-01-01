@@ -12,20 +12,29 @@ part of 'car_pages.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The places on the first page. The first one is where the car is, or else
-/// the one selected in the app.
+/// The places on the first page, in the order of the app. Where the car is
+/// comes first.
+///
+/// What is selected on the phone makes no difference: the list must not change
+/// under the eyes of the driver because somebody looks at another city.
 
 @ProviderFor(carPlaces)
 final carPlacesProvider = CarPlacesProvider._();
 
-/// The places on the first page. The first one is where the car is, or else
-/// the one selected in the app.
+/// The places on the first page, in the order of the app. Where the car is
+/// comes first.
+///
+/// What is selected on the phone makes no difference: the list must not change
+/// under the eyes of the driver because somebody looks at another city.
 
 final class CarPlacesProvider
     extends $FunctionalProvider<List<Place>, List<Place>, List<Place>>
     with $Provider<List<Place>> {
-  /// The places on the first page. The first one is where the car is, or else
-  /// the one selected in the app.
+  /// The places on the first page, in the order of the app. Where the car is
+  /// comes first.
+  ///
+  /// What is selected on the phone makes no difference: the list must not change
+  /// under the eyes of the driver because somebody looks at another city.
   CarPlacesProvider._()
     : super(
         from: null,
@@ -59,7 +68,7 @@ final class CarPlacesProvider
   }
 }
 
-String _$carPlacesHash() => r'3176e7917b9d4d3028c70ffd92a80d3c7b74ce40';
+String _$carPlacesHash() => r'0d4ff61ae6df77cb76f59dce111468e0b4e2fd83';
 
 /// The first page: the weather here, what it means for the drive, and the
 /// other places to choose from.

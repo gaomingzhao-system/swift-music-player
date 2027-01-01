@@ -25,11 +25,15 @@ class CarAppService extends _$CarAppService {
   /// How often to look where the car has got to.
   static const _locatingPause = Duration(minutes: 10);
 
+  /// How long a page takes at most to cover the one below it.
+  static const _transition = Duration(seconds: 1);
+
   late CarDisplay _display;
   DateTime? _locatedAt;
 
   /// The place whose page lies on top of the overview.
   Place? _openPlace;
+  bool _isOpening = false;
 
   // These run only as long as the driver sees the app.
   ProviderSubscription<DateTime>? _clock;
@@ -90,24 +94,31 @@ class CarAppService extends _$CarAppService {
 
   Future<void> _open(String placeId) async {
     final place = ref.read(savedPlacesProvider).byId(placeId);
-    if (place == null) return;
+    // A second tap must not put another page on top of the one on its way.
+    if (place == null || _isOpening) return;
+    _isOpening = true;
     final page = ref.read(carPlacePageProvider(place));
     final opening = _send(() => _display.open(page));
     _placePage?.close();
     _openPlace = place;
     _follow(place);
     await opening;
+    Timer(_transition, () => _isOpening = false);
   }
 
   /// Keeps the page about [place] up to date until the driver leaves it.
   void _follow(Place place, {bool fireImmediately = false}) {
-    _placePage = ref.listen(carPlacePageProvider(place), (_, page) async {
+    late final ProviderSubscription<CarPage> pages;
+    pages = ref.listen(carPlacePageProvider(place), (_, page) async {
       final isOpen = await _send(() => _display.update(page));
       if (isOpen ?? true) return;
-      _placePage?.close();
+      pages.close();
+      // The driver may have opened another page by now.
+      if (_placePage != pages) return;
       _placePage = null;
       _openPlace = null;
     }, fireImmediately: fireImmediately);
+    _placePage = pages;
   }
 
   /// Runs [action] after the one before it, because the display would mix them
@@ -120,7 +131,8 @@ class CarAppService extends _$CarAppService {
         return null;
       }
     });
-    _sending = result;
+    // Whatever goes wrong with one page must not hold up the next.
+    _sending = result.catchError((_) => null);
     return result;
   }
 }

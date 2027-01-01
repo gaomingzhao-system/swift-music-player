@@ -32,7 +32,7 @@ sealed class CarSection with _$CarSection {
 
 /// A line that can be taken in at a glance.
 @freezed
-sealed class CarRow with _$CarRow {
+sealed class const CarRow._() with _$CarRow {
   const factory({
     required String title,
     required String detail,
@@ -43,4 +43,8 @@ sealed class CarRow with _$CarRow {
     /// The place whose page opens when the driver picks this row.
     String? opensPlaceId,
   }) = _CarRow;
+
+  /// Stays the same when the row is updated. A tap that is on its way at that
+  /// moment would be lost otherwise.
+  String get id => '$opensPlaceId/$title';
 }

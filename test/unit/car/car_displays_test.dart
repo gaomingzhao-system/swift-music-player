@@ -168,6 +168,8 @@ void main() {
           1,
           '_elementId',
         ]);
+        // The tap comes from before this update.
+        await showOverview(_overview);
         calls.clear();
         await send(
           plugin,

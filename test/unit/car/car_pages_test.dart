@@ -7,6 +7,7 @@ import 'package:tempo_weather_app/features/car/templates/car_page.dart';
 import 'package:tempo_weather_app/features/car/templates/car_pages.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
+import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
 import 'package:tempo_weather_app/features/settings/domain/app_settings.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_report.dart';
 import 'package:tempo_weather_app/features/weather/domain/weather_repository.dart';
@@ -119,6 +120,14 @@ void main() {
       expect(page.sections.first.title, 'Current location');
       expect(page.sections.first.note, startsWith('Tromsdalen · Updated '));
       expect(page.sections.last.rows.single.title, 'Tokyo');
+    });
+
+    test('stays as it is when somebody picks a city on the phone', () async {
+      final scope = await start();
+      List<Place> places() => scope.read(carPlacesProvider);
+      expect(places(), [tokyo, tromso]);
+      scope.read(savedPlacesProvider.notifier).select(tromso.id);
+      expect(places(), [tokyo, tromso]);
     });
 
     test('warns about rain within three hours, not later', () async {

@@ -81,6 +81,7 @@ final class AndroidAutoDisplay(final CarChannel _channel)
     required String? note,
     required Future<void> Function(String placeId) onOpen,
   }) => AAListItem(
+    id: row.id,
     title: row.title,
     subtitle: [row.detail, ?note].join(' · '),
     image: row.image,

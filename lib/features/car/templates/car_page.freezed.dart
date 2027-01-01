@@ -388,8 +388,8 @@ as String?,
 /// @nodoc
 
 
-class _CarRow implements CarRow {
-  const _CarRow({required this.title, required this.detail, this.image, this.opensPlaceId});
+class _CarRow extends CarRow {
+  const _CarRow({required this.title, required this.detail, this.image, this.opensPlaceId}): super._();
   
 
 @override final  String title;

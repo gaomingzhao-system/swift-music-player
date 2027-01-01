@@ -115,6 +115,51 @@ void main() {
     });
   });
 
+  test('opens one page for two quick taps', () {
+    drive((async) {
+      display.appear();
+      async.elapse(const Duration(seconds: 1));
+      void tap() => unawaited(display.onOpen!(tromso.id));
+      tap();
+      tap();
+      async.elapse(const Duration(milliseconds: 500));
+      tap();
+      async.elapse(const Duration(seconds: 1));
+      expect(display.log, ['overview', 'open Tromsø']);
+
+      display.isPlacePageOpen = false;
+      tap();
+      async.elapse(const Duration(seconds: 1));
+      expect(display.log, ['overview', 'open Tromsø', 'open Tromsø']);
+    });
+  });
+
+  test('does not mistake the page that was left for the one just opened', () {
+    drive((async) {
+      display.appear();
+      async.elapse(const Duration(seconds: 1));
+      unawaited(display.onOpen!(tromso.id));
+      async.elapse(const Duration(seconds: 2));
+
+      // The driver leaves the page while an update is on its way, and opens
+      // another one before the car has answered.
+      display
+        ..isPlacePageOpen = false
+        ..delay = const Duration(seconds: 3);
+      while (display.running == 0) {
+        async.elapse(const Duration(seconds: 1));
+      }
+      expect(display.log.last, 'update Tromsø');
+      unawaited(display.onOpen!(tokyo.id));
+      async.elapse(const Duration(seconds: 10));
+      expect(display.log, contains('open Tokyo'));
+
+      display.log.clear();
+      async.elapse(const Duration(hours: 1));
+      expect(display.log, contains('update Tokyo'));
+    });
+  });
+
   test('ignores a place that was deleted in the meantime', () {
     drive((async) {
       display.appear();

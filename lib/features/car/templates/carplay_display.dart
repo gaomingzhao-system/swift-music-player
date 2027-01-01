@@ -79,6 +79,7 @@ final class CarPlayDisplay(final CarChannel _channel) implements CarDisplay {
     CarRow row,
     Future<void> Function(String placeId) onOpen,
   ) => CPListItem(
+    id: row.id,
     text: row.title,
     detailText: row.detail,
     image: row.image,
