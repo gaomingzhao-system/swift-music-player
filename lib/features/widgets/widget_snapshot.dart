@@ -203,10 +203,7 @@ final class const WidgetAirQuality({
     required WeatherFormat format,
   }) {
     final air = report.at(time);
-    // After its last hour, the report still answers with its first one.
-    if (time.difference(air.time).abs() > const Duration(minutes: 90)) {
-      return null;
-    }
+    if (air == null) return null;
     final scale = AirQualityScale.forCountry(
       place.countryCode,
       timezone: timezone,

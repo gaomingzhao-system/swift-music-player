@@ -19,8 +19,9 @@ sealed class const AirQualityReport._() with _$AirQualityReport {
 
   /// The air quality to show at the wall clock time [now].
   ///
-  /// Falls back to the forecast for that hour once the report has grown old.
-  AirQuality at(DateTime now) {
+  /// Once the report has grown old, the forecast for that hour takes over. It
+  /// runs out after five days, and then nobody knows.
+  AirQuality? at(DateTime now) {
     if (now.difference(current.time).abs() <= const Duration(minutes: 90)) {
       return current;
     }
@@ -28,7 +29,7 @@ sealed class const AirQualityReport._() with _$AirQualityReport {
       final passed = now.difference(hour.time);
       if (!passed.isNegative && passed < const Duration(hours: 1)) return hour;
     }
-    return current;
+    return null;
   }
 
   /// The hours from the one that contains [now] to the end of the forecast.

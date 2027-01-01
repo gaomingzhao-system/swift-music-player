@@ -23,17 +23,18 @@ import '../support/test_scope.dart';
 const _onlyTokyo = SavedPlaces(cities: [tokyo]);
 
 /// Answers the latest request when the test says so.
-final class _LateAirQuality implements AirQualityRepository {
+final class _LateAirQuality([final Snapshot<AirQualityReport>? _disk])
+    implements AirQualityRepository {
   Completer<Result<Snapshot<AirQualityReport>>>? _request;
 
   void answer(Result<Snapshot<AirQualityReport>> result) =>
       _request!.complete(result);
 
   @override
-  Snapshot<AirQualityReport>? peek(Place place) => null;
+  Snapshot<AirQualityReport>? peek(Place place) => _disk;
 
   @override
-  Future<Snapshot<AirQualityReport>?> cached(Place place) async => null;
+  Future<Snapshot<AirQualityReport>?> cached(Place place) async => _disk;
 
   @override
   Future<Result<Snapshot<AirQualityReport>>> fetch(Place place) =>
@@ -230,6 +231,37 @@ void main() {
     expect(failure, findsNothing);
     expect(missing, findsNothing);
     expect(find.text('Pollutants'), findsOneWidget);
+    await app.close();
+  });
+
+  testWidgets('air quality from last week is not the present one', (
+    tester,
+  ) async {
+    final failure = find.text('Can’t reach the weather service');
+    final air = _LateAirQuality((
+      data: airQualityOfTokyo(),
+      fetchedAt: captured,
+      isElsewhere: false,
+    ));
+    final app = await TestApp.pump(
+      tester,
+      size: TestApp.desktop,
+      platform: .linux,
+      places: _onlyTokyo,
+      clock: () => captured.add(const Duration(days: 6)),
+      airQuality: air,
+    );
+    expect(find.text('Air quality'), findsOneWidget);
+    expect(find.text('97'), findsNothing);
+    expect(failure, findsNothing);
+
+    air.answer(const Failure(UnreachableFailure()));
+    await app.settle();
+    expect(find.text('97'), findsNothing);
+    await tester.tap(failure);
+    await app.settle();
+    expect(app.location, '/weather/${tokyo.id}/air-quality');
+    expect(find.text('Try again'), findsOneWidget);
     await app.close();
   });
 

@@ -192,23 +192,23 @@ class _BodyState extends ConsumerState<_Body> {
             .any((panel) => panel.series.any((s) => s.values.any(_isKnown)));
     final days = [...report.daysFrom(now).where(hasData)];
     if (days.isEmpty) {
-      if (metric == .airQuality && !airState.hasValue) {
-        return switch (airState) {
-          AsyncError(:final error) => FailureView(
-            error: error,
-            onRetry: () => unawaited(
-              ref.read(airQualityProvider(place).notifier).refresh(),
-            ),
-          ),
-          _ => const Center(child: CircularProgressIndicator.adaptive()),
-        };
-      }
-      return MessageView(
-        icon: metric.icon,
-        title: metric == .airQuality
-            ? format.l10n.airQualityMissing
-            : metric.title(format.l10n),
-      );
+      final isMissing = metric == .airQuality && airNow == null;
+      return switch (airState) {
+        AsyncError(:final error) when isMissing => FailureView(
+          error: error,
+          onRetry: () =>
+              unawaited(ref.read(airQualityProvider(place).notifier).refresh()),
+        ),
+        AsyncLoading() when isMissing => const Center(
+          child: CircularProgressIndicator.adaptive(),
+        ),
+        _ => MessageView(
+          icon: metric.icon,
+          title: metric == .airQuality
+              ? format.l10n.airQualityMissing
+              : metric.title(format.l10n),
+        ),
+      };
     }
 
     final day = days.firstWhere(

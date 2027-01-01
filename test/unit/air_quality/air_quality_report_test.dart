@@ -32,8 +32,9 @@ void main() {
   test('uses the report while it is recent, then the forecast', () {
     expect(report.at(now), report.current);
     final evening = report.at(.utc(2026, 12, 31, 20, 15));
-    expect(evening.time, DateTime.utc(2026, 12, 31, 20));
-    expect(report.at(.utc(2027, 2)), report.current);
+    expect(evening?.time, DateTime.utc(2026, 12, 31, 20));
+    expect(report.at(.utc(2027, 1, 4, 22, 59)), isNotNull);
+    expect(report.at(.utc(2027, 1, 4, 23)), isNull);
   });
 
   test('starts the next hours with the running one', () {

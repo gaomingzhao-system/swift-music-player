@@ -135,17 +135,17 @@ class const _MetricTile({
 
   /// Why there is no air quality. Its page offers to try again.
   String? get _failure => switch (airState) {
-    AsyncError(hasValue: false, :final error) when metric == .airQuality =>
+    AsyncError(:final error) when metric == .airQuality && air == null =>
       failureText(error, format.l10n).$1,
     _ => null,
   };
 
   /// Stands in for a value that is not there.
-  String get _missing => switch (metric) {
-    .airQuality when airState.hasValue => format.l10n.airQualityMissing,
+  String get _missing => switch (airState) {
+    _ when metric != .airQuality => '–',
     // It may still arrive, so there is nothing to say yet.
-    .airQuality => _failure ?? '',
-    _ => '–',
+    AsyncLoading() when air == null => '',
+    _ => _failure ?? format.l10n.airQualityMissing,
   };
 
   Widget _figure(BuildContext context, MetricSummary summary) {
