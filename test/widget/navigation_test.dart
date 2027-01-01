@@ -94,6 +94,27 @@ void main() {
     await app.close();
   });
 
+  // Android brings back the page the user left when it starts the app again.
+  // MainActivity holds the link back until that page is drawn.
+  testWidgets('a link wins over the page that was restored', (tester) async {
+    final app = await TestApp.pump(tester, places: _both);
+    app.scope.read(routerProvider).go('/weather/${tokyo.id}/air-quality');
+    await app.settle();
+    final left = await tester.getRestorationData();
+    app.scope.read(routerProvider).go('/');
+    await app.settle();
+    await tester.restoreFrom(left);
+    await tester.pump();
+    expect(app.location, '/weather/${tokyo.id}/air-quality');
+
+    await tester.binding.handlePushRoute(
+      'tempoweather://app/weather/${tromso.id}',
+    );
+    await app.settle();
+    expect(app.location, '/weather/${tromso.id}');
+    await app.close();
+  });
+
   testWidgets('a link opens a place on macOS, where the app passes it on', (
     tester,
   ) async {
