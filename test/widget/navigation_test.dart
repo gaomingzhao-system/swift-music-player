@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart'
     show EditableText, PlatformProvidedMenuItemType, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tempo_weather_app/app/app.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/locations/presentation/places_page.dart';
@@ -320,6 +321,29 @@ void main() {
       expect(find.byType(SettingsPage), findsNothing);
       await app.close();
     }
+  });
+
+  testWidgets('above the sheet of an iPhone, the status bar lies on black', (
+    tester,
+  ) async {
+    final app = await TestApp.pump(tester, platform: .iOS);
+    Future<int> colorBehindStatusBar() async {
+      final pixels = await tester.runAsync(() async {
+        final image = await captureImage(tester.element(find.byType(TempoApp)));
+        return await image.toByteData();
+      });
+      return pixels!.getUint32((20 * TestApp.phone.width.toInt() + 60) * 4);
+    }
+
+    const black = 0x000000FF;
+    expect(await colorBehindStatusBar(), isNot(black));
+    await tester.tap(find.byTooltip('Settings'));
+    await app.settle();
+    expect(await colorBehindStatusBar(), black);
+    await tester.tap(find.byTooltip('Close'));
+    await app.settle();
+    expect(await colorBehindStatusBar(), isNot(black));
+    await app.close();
   });
 
   testWidgets('the welcome page leads to the search', (tester) async {

@@ -1,4 +1,5 @@
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSheetRoute;
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoSheetRoute, CupertinoSheetTransition;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/motion.dart';
@@ -90,7 +91,7 @@ class const ModalPage<T>({
             .modalBarrierDismissLabel,
         builder: content,
       ),
-      .iOS || .macOS => CupertinoSheetRoute(
+      .iOS => _SheetRoute(
         settings: this,
         scrollableBuilder: (context, controller) => PrimaryScrollController(
           controller: controller,
@@ -115,6 +116,33 @@ class const ModalPage<T>({
 /// page is found in the settings of the route.
 P _childOf<P extends Page<Object?>>(BuildContext context) =>
     ModalRoute.settingsOf(context)! as P;
+
+/// The sheet of an iPhone. The page below shrinks, like in every other app on a
+/// black ground, for which the status bar turns white.
+class _SheetRoute<T>({
+  required super.settings,
+  required super.scrollableBuilder,
+}) extends CupertinoSheetRoute<T> {
+  @override
+  DelegatedTransitionBuilder get delegatedTransition => _shrinkOnBlack;
+
+  static Widget _shrinkOnBlack(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    bool allowSnapshotting,
+    Widget? page,
+  ) => ColoredBox(
+    color: Colors.black,
+    child: CupertinoSheetTransition.delegateTransition(
+      context,
+      animation,
+      secondaryAnimation,
+      allowSnapshotting,
+      page,
+    ),
+  );
+}
 
 /// A panel floating over the page below.
 class _PanelRoute<T>({
