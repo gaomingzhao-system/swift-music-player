@@ -197,6 +197,47 @@ void main() {
       await app.close();
     });
 
+    testWidgets('Enter only opens a match for the text in the field', (
+      tester,
+    ) async {
+      final paris = tokyo.copyWith(id: 'geo-1', name: 'Paris');
+      final london = tokyo.copyWith(id: 'geo-2', name: 'London');
+      final app = await TestApp.pump(
+        tester,
+        size: TestApp.desktop,
+        platform: .linux,
+        places: const SavedPlaces(cities: [tokyo]),
+        found: [paris, london],
+        location: '/search',
+      );
+      final field = find.byType(EditableText);
+      Future<void> enter(String text) async {
+        await tester.enterText(field, text);
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.testTextInput.receiveAction(.search);
+        await tester.pump();
+      }
+
+      await tester.enterText(field, 'Paris');
+      await app.settle();
+      await enter('London');
+      // Another letter takes the Enter back.
+      await tester.enterText(field, 'Londo');
+      await app.settle();
+      expect(find.byType(SearchPage), findsOneWidget);
+      expect(placesOf(app).cities, [tokyo]);
+
+      await enter('Nowhere');
+      await app.settle();
+      expect(find.byType(SearchPage), findsOneWidget);
+
+      await enter('London');
+      await app.settle();
+      expect(find.byType(SearchPage), findsNothing);
+      expect(placesOf(app).cities, [tokyo, london]);
+      await app.close();
+    });
+
     testWidgets('says when there is nothing', (tester) async {
       final app = await TestApp.pump(tester, places: _none);
       await tester.tap(find.text('Search for a city'));

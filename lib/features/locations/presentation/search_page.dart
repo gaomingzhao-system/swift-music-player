@@ -31,6 +31,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   final Map<String, GlobalKey> _rows = {};
   int _highlighted = 0;
 
+  /// Whether Enter was pressed before the matches for the text were there.
+  bool _opensFirst = false;
+
   @override
   void dispose() {
     _text.dispose();
@@ -39,12 +42,32 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
   void _onChanged(String text) {
     setState(() => _highlighted = 0);
+    _opensFirst = false;
     ref.read(placeQueryProvider.notifier).type(text);
   }
 
   void _open(Place place) {
     ref.read(savedPlacesProvider.notifier).add(place);
     WeatherRoute(placeId: place.id).go(context);
+  }
+
+  /// Opens the highlighted place. Until the answer for the text in the field is
+  /// there, the list still shows places for an earlier one.
+  void _submit(List<Place> places) {
+    final isSearching =
+        ref.read(placeQueryProvider).isNotEmpty &&
+        ref.read(placeSuggestionsProvider).isLoading;
+    if (isSearching) {
+      _opensFirst = true;
+    } else if (places.elementAtOrNull(_highlighted) case final place?) {
+      _open(place);
+    }
+  }
+
+  void _onSuggestions(AsyncValue<List<Place>> suggestions) {
+    if (!_opensFirst || suggestions.isLoading) return;
+    _opensFirst = false;
+    if (suggestions case AsyncData(value: [final first, ...])) _open(first);
   }
 
   void _move(int offset, List<Place> places) {
@@ -60,6 +83,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final saved = ref.watch(savedPlacesProvider);
     final query = ref.watch(placeQueryProvider);
     final suggestions = ref.watch(placeSuggestionsProvider);
+    ref.listen(
+      placeSuggestionsProvider,
+      (_, suggestions) => _onSuggestions(suggestions),
+    );
     final places = query.isEmpty ? saved.all : suggestions.value ?? const [];
 
     return SheetScaffold(
@@ -78,10 +105,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 controller: _text,
                 hints: [l10n.searchHint, l10n.searchHintShort],
                 onChanged: _onChanged,
-                onSubmitted: () {
-                  final place = places.elementAtOrNull(_highlighted);
-                  if (place != null) _open(place);
-                },
+                onSubmitted: () => _submit(places),
               ),
             ),
             SizedBox(
