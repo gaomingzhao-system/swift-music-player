@@ -2,6 +2,14 @@
 
 A quiet weather app for iOS, Android, macOS, Windows and Linux, with widgets for the home screen and pages for CarPlay and Android Auto. It is written in Flutter and gets its forecasts from [Open-Meteo](https://open-meteo.com), without an account or an API key.
 
+![A desktop window with the saved places on the left and the weather in Tokyo on the right](docs/images/desktop.webp)
+
+<p>
+  <img src="docs/images/phone-light.webp" width="32%" alt="The same forecast on a phone, in one column">
+  <img src="docs/images/phone-tiles.webp" width="32%" alt="Further down: UV index, sun and moon, humidity and pressure">
+  <img src="docs/images/phone-dark-japanese.webp" width="32%" alt="Snow in Sapporo, dark and in Japanese">
+</p>
+
 - **Forecast:** the weather now, the next 48 hours and 16 days that open to show their hours, with details for wind, rain and snow, UV, humidity, pressure, visibility, clouds, sun and moon.
 - **Air quality:** the European or the US index, seven pollutants and a five day trend.
 - **Places:** search as you type, a list of saved cities that can be sorted, and the position of the device, if you allow it.
@@ -182,7 +190,7 @@ npx skills add vercel-labs/skills --skill find-skills --yes
 
 ## Tests
 
-`flutter test` runs almost 400 tests. They read answers captured from Open-Meteo and never use the network. The native side has tests of its own that read the same widget snapshot as the Dart tests, so both ends agree on the format:
+`flutter test` runs about 400 tests. They read answers captured from Open-Meteo and never use the network. The native side has tests of its own that read the same widget snapshot as the Dart tests, so both ends agree on the format:
 
 ```bash
 flutter build apk --config-only     # once after cloning, creates android/gradlew
