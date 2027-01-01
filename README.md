@@ -186,7 +186,7 @@ npx skills add vercel/components.build --skill building-components --yes
 npx skills add vercel-labs/skills --skill find-skills --yes
 ```
 
-`building-components` has moved from `vercel-labs/agent-skills` to its own repository. `npx skills list` shows what is installed. The Dart tool (`dart run skills@ get --all`, `dart run skills@ list`) only knows skills that ship with packages, and none of the packages in use has any at the moment. The Dart MCP server is set up in `.mcp.json` and `.vscode/mcp.json`.
+`building-components` has moved from `vercel-labs/agent-skills` to its own repository. `npx skills list` shows what is installed. The Dart tool (`dart run skills@ get --all`, `dart run skills@ list`) only knows skills that ship with the direct dependencies, and none of these has any at the moment. The Dart MCP server is set up in `.mcp.json` and `.vscode/mcp.json`.
 
 ## Tests
 
