@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/router/routes.dart';
 import 'package:tempo_weather_app/app/theme/motion.dart';
 import 'package:tempo_weather_app/core/ui/breakpoints.dart';
+import 'package:tempo_weather_app/core/ui/focus_group.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/core/wmo/sky_mood.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
@@ -145,15 +146,26 @@ class _PagerState extends State<_Pager> {
         onPageChanged: _show,
         // Loads the neighbours, so swiping leads to weather, not to a spinner.
         allowImplicitScrolling: true,
-        itemBuilder: (context, index) => Dashboard(
-          key: ValueKey(widget.places[index].id),
-          place: widget.places[index],
-          bottomInset: PlaceBar.height,
-        ),
+        itemBuilder: (context, index) {
+          final place = widget.places[index];
+          // Nobody sees the neighbours, so no key and no screen reader may
+          // lead there. Both have the bar to get to another place.
+          final isHidden = place != widget.place;
+          return ExcludeFocus(
+            key: ValueKey(place.id),
+            excluding: isHidden,
+            child: ExcludeSemantics(
+              excluding: isHidden,
+              child: Dashboard(place: place, bottomInset: PlaceBar.height),
+            ),
+          );
+        },
       ),
       Align(
         alignment: .bottomCenter,
-        child: PlaceBar(places: widget.places, index: _index, onShow: _show),
+        child: FocusGroup(
+          child: PlaceBar(places: widget.places, index: _index, onShow: _show),
+        ),
       ),
     ],
   );

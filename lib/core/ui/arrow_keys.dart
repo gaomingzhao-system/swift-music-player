@@ -29,7 +29,12 @@ class _ArrowKeysState extends State<ArrowKeys> {
     },
     actions: {
       _MoveIntent: CallbackAction<_MoveIntent>(
-        onInvoke: (intent) => widget.onMove(intent.offset),
+        onInvoke: (intent) {
+          widget.onMove(intent.offset);
+          // It may have been scrolled away since it got the focus.
+          context.findRenderObject()?.showOnScreen();
+          return null;
+        },
       ),
       _CancelIntent: CallbackAction<_CancelIntent>(
         onInvoke: (_) => widget.onCancel?.call(),

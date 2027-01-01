@@ -7,6 +7,7 @@ import 'package:tempo_weather_app/app/router/routes.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/focus_group.dart';
 import 'package:tempo_weather_app/features/locations/presentation/places_list.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
@@ -22,7 +23,7 @@ class const PlacesSidebar({
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final colors = TempoColors.of(context);
-    return FocusTraversalGroup(
+    return FocusGroup(
       child: SizedBox(
         width: width,
         child: Material(

@@ -26,6 +26,10 @@ class const CollapsedSummary({
   /// The part of the bar in which cards fade into the sky.
   static const _edge = 18.0;
 
+  /// How much of the page is under the summary.
+  static double heightOf(BuildContext context) =>
+      MediaQuery.paddingOf(context).top + _height + _edge;
+
   /// From 0, when the summary is in view, to 1.
   double _progress() {
     if (!scroll.hasClients) return 0;
@@ -46,7 +50,7 @@ class const CollapsedSummary({
     final style = Theme.of(context).textTheme.titleMedium
         ?.copyWith(color: colors.ink, fontWeight: .w600);
     final top = MediaQuery.paddingOf(context).top;
-    final height = top + _height + _edge;
+    final height = heightOf(context);
 
     // The same sky as behind the cards, so they seem to slip under it.
     final palette = Sky.of(context);

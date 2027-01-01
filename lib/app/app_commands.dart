@@ -8,6 +8,7 @@ import 'package:tempo_weather_app/app/refresh.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/app/router/routes.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
+import 'package:tempo_weather_app/core/ui/focus_group.dart';
 import 'package:tempo_weather_app/features/locations/presentation/saved_places_notifier.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
@@ -39,6 +40,7 @@ class const AppCommands({required final Widget child, super.key})
       }
     }
 
+    final content = FocusGroup(child: child);
     if (defaultTargetPlatform == .macOS) {
       return _MenuBar(
         onSearch: search,
@@ -46,7 +48,7 @@ class const AppCommands({required final Widget child, super.key})
         onSettings: settings,
         onPrevious: () => show((places) => places.selectRelative(-1)),
         onNext: () => show((places) => places.selectRelative(1)),
-        child: child,
+        child: content,
       );
     }
     return CallbackShortcuts(
@@ -62,7 +64,7 @@ class const AppCommands({required final Widget child, super.key})
       },
       // Key events start at the focused widget, so something in here has to
       // have the focus from the beginning.
-      child: Focus(autofocus: true, skipTraversal: true, child: child),
+      child: Focus(autofocus: true, skipTraversal: true, child: content),
     );
   }
 }

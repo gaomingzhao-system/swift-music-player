@@ -8,7 +8,9 @@ import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/core/platform/clock.dart';
 import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/covered_scroll_view.dart';
 import 'package:tempo_weather_app/core/ui/failure_text.dart';
+import 'package:tempo_weather_app/core/ui/focus_group.dart';
 import 'package:tempo_weather_app/core/ui/haptics.dart';
 import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/reveal.dart';
@@ -77,68 +79,74 @@ class _DashboardState extends ConsumerState<Dashboard> {
     return const DashboardSkeleton();
   }
 
-  Widget _forecast(Snapshot<WeatherReport> snapshot) => LayoutBuilder(
-    builder: (context, constraints) {
-      final layout = _Layout.of(constraints.maxWidth);
-      final page = Stack(
-        children: [
-          RevealScope(
-            child: CustomScrollView(
-              controller: _scroll,
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                if (isApple && !isDesktop)
-                  CupertinoSliverRefreshControl(onRefresh: _refresh),
-                SliverSafeArea(
-                  bottom: false,
-                  minimum: .fromLTRB(
-                    layout.margin,
-                    isDesktop ? 20 : 12,
-                    layout.margin,
-                    0,
+  Widget _forecast(Snapshot<WeatherReport> snapshot) => FocusGroup(
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        final layout = _Layout.of(constraints.maxWidth);
+        final bottom =
+            widget.bottomInset + MediaQuery.viewPaddingOf(context).bottom;
+        final page = Stack(
+          children: [
+            RevealScope(
+              child: CoveredScrollView(
+                covered: .only(
+                  top: CollapsedSummary.heightOf(context),
+                  bottom: bottom,
+                ),
+                controller: _scroll,
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: [
+                  if (isApple && !isDesktop)
+                    CupertinoSliverRefreshControl(onRefresh: _refresh),
+                  SliverSafeArea(
+                    bottom: false,
+                    minimum: .fromLTRB(
+                      layout.margin,
+                      isDesktop ? 20 : 12,
+                      layout.margin,
+                      0,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: _Header(
+                        key: _summary,
+                        place: _place,
+                        isWide: layout.isWide,
+                      ),
+                    ),
                   ),
-                  sliver: SliverToBoxAdapter(
-                    child: _Header(
-                      key: _summary,
+                  SliverPadding(
+                    padding: .fromLTRB(
+                      layout.margin,
+                      16,
+                      layout.margin,
+                      24 + bottom,
+                    ),
+                    sliver: _Cards(
                       place: _place,
+                      report: snapshot.data,
                       isWide: layout.isWide,
                     ),
                   ),
-                ),
-                SliverPadding(
-                  padding: .fromLTRB(
-                    layout.margin,
-                    16,
-                    layout.margin,
-                    24 +
-                        widget.bottomInset +
-                        MediaQuery.viewPaddingOf(context).bottom,
-                  ),
-                  sliver: _Cards(
-                    place: _place,
-                    report: snapshot.data,
-                    isWide: layout.isWide,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          CollapsedSummary(
-            place: _place,
-            scroll: _scroll,
-            summary: _summary,
-            margin: layout.margin,
-          ),
-        ],
-      );
-      return _hasRefreshIndicator
-          ? RefreshIndicator(
-              onRefresh: _refresh,
-              edgeOffset: MediaQuery.paddingOf(context).top,
-              child: page,
-            )
-          : page;
-    },
+            CollapsedSummary(
+              place: _place,
+              scroll: _scroll,
+              summary: _summary,
+              margin: layout.margin,
+            ),
+          ],
+        );
+        return _hasRefreshIndicator
+            ? RefreshIndicator(
+                onRefresh: _refresh,
+                edgeOffset: MediaQuery.paddingOf(context).top,
+                child: page,
+              )
+            : page;
+      },
+    ),
   );
 }
 
@@ -213,30 +221,42 @@ class const _Cards({
               children: [
                 // With the sun below the days, both columns are about as high.
                 Expanded(
-                  child: Column(
-                    spacing: _gap,
-                    children: [
-                      daily,
-                      tiles([.sunAndMoon]),
-                    ],
+                  child: FocusGroup(
+                    child: Column(
+                      spacing: _gap,
+                      children: [
+                        daily,
+                        tiles([.sunAndMoon]),
+                      ],
+                    ),
                   ),
                 ),
                 Expanded(
-                  child: tiles([
-                    for (final metric in Metric.values)
-                      if (metric != .sunAndMoon) metric,
-                  ]),
+                  child: FocusGroup(
+                    child: tiles([
+                      for (final metric in Metric.values)
+                        if (metric != .sunAndMoon) metric,
+                    ]),
+                  ),
                 ),
               ],
             ),
           ]
         : [BriefingCard(place: place), hourly, daily, tiles(Metric.values)];
     return SliverList.separated(
-      itemCount: cards.length + 1,
+      itemCount: cards.length,
       separatorBuilder: (_, _) => const SizedBox(height: _gap),
-      itemBuilder: (context, index) => index < cards.length
-          ? Reveal(order: index + 2, child: cards[index])
-          : const AttributionFooter(),
+      itemBuilder: (context, index) {
+        final card = Reveal(order: index + 2, child: cards[index]);
+        if (index < cards.length - 1) return card;
+        // Comes with the last card, because the Tab key only finds what the
+        // list has built.
+        return Column(
+          crossAxisAlignment: .stretch,
+          spacing: _gap,
+          children: [card, const AttributionFooter()],
+        );
+      },
     );
   }
 }
