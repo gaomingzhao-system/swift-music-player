@@ -128,7 +128,7 @@ void main() {
       final app = await TestApp.pump(
         tester,
         places: _none,
-        found: const [tokyo],
+        search: FakePlaceSearch(places: const [tokyo]),
       );
       await tester.tap(find.text('Use my location'));
       await app.settle();
@@ -169,11 +169,13 @@ void main() {
         size: TestApp.desktop,
         platform: .linux,
         places: const SavedPlaces(cities: [tokyo]),
-        found: [
-          tokyo,
-          tromso,
-          tromso.copyWith(id: 'geo-9', name: 'Trondheim'),
-        ],
+        search: FakePlaceSearch(
+          places: [
+            tokyo,
+            tromso,
+            tromso.copyWith(id: 'geo-9', name: 'Trondheim'),
+          ],
+        ),
       );
       await tester.tap(find.text('Search for a city'));
       await app.settle();
@@ -207,7 +209,7 @@ void main() {
         size: TestApp.desktop,
         platform: .linux,
         places: const SavedPlaces(cities: [tokyo]),
-        found: [paris, london],
+        search: FakePlaceSearch(places: [paris, london]),
         location: '/search',
       );
       final field = find.byType(EditableText);
@@ -238,6 +240,40 @@ void main() {
       await app.close();
     });
 
+    testWidgets('Enter tries a failed search again', (tester) async {
+      final paris = tokyo.copyWith(id: 'geo-1', name: 'Paris');
+      final london = tokyo.copyWith(id: 'geo-2', name: 'London');
+      final search = FakePlaceSearch(places: [paris, london]);
+      final app = await TestApp.pump(
+        tester,
+        places: const SavedPlaces(cities: [tokyo]),
+        search: search,
+        location: '/search',
+      );
+      final field = find.byType(EditableText);
+      await tester.enterText(field, 'Paris');
+      await app.settle();
+      expect(find.text('Paris'), findsNWidgets(2));
+
+      search.isOffline = true;
+      await tester.enterText(field, 'London');
+      await app.settle();
+      expect(find.text('The search didn’t work'), findsOneWidget);
+      await tester.testTextInput.receiveAction(.search);
+      await tester.pump();
+      expect(find.text('Paris'), findsNothing);
+      await app.settle();
+      expect(find.text('The search didn’t work'), findsOneWidget);
+      expect(placesOf(app).cities, [tokyo]);
+
+      search.isOffline = false;
+      await tester.testTextInput.receiveAction(.search);
+      await app.settle();
+      expect(find.byType(SearchPage), findsNothing);
+      expect(placesOf(app).cities, [tokyo, london]);
+      await app.close();
+    });
+
     testWidgets('says when there is nothing', (tester) async {
       final app = await TestApp.pump(tester, places: _none);
       await tester.tap(find.text('Search for a city'));
@@ -252,7 +288,7 @@ void main() {
       final app = await TestApp.pump(
         tester,
         size: TestApp.tablet,
-        found: const [tokyo],
+        search: FakePlaceSearch(places: const [tokyo]),
       );
       await tester.tap(find.text('Search for a city'));
       await app.settle();

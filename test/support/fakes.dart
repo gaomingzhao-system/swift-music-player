@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:tempo_weather_app/core/network/api_failure.dart';
 import 'package:tempo_weather_app/core/network/result.dart';
 import 'package:tempo_weather_app/core/network/snapshot.dart';
 import 'package:tempo_weather_app/features/locations/domain/device_locator.dart';
@@ -66,11 +67,12 @@ final class FakePlaceNamer(var PlaceName? name) implements PlaceNamer {
   }) async => name;
 }
 
-/// Finds [places] after [delay].
+/// Finds [places] after [delay], unless it [isOffline].
 final class FakePlaceSearch({
   final List<Place> places = const [],
   final Duration delay = Duration.zero,
 }) implements PlaceSearch {
+  bool isOffline = false;
   final List<String> queries = [];
   final List<String> cancelled = [];
 
@@ -89,6 +91,7 @@ final class FakePlaceSearch({
     );
     return Future.delayed(delay, () {
       isDone = true;
+      if (isOffline) return const Failure(UnreachableFailure());
       return Success([
         for (final place in places)
           if (place.name.toLowerCase().startsWith(query.toLowerCase())) place,

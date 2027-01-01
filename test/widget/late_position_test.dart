@@ -16,7 +16,7 @@ void main() {
       tester,
       places: places,
       deviceFix: const DeviceFound(latitude: 34.69, longitude: 135.5),
-      found: const [tromso],
+      search: FakePlaceSearch(places: const [tromso]),
     );
     (app.scope.read(deviceLocatorProvider) as FakeDeviceLocator).delay =
         const Duration(seconds: 14);

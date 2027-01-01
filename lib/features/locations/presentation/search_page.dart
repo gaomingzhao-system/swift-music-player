@@ -52,13 +52,14 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   }
 
   /// Opens the highlighted place. Until the answer for the text in the field is
-  /// there, the list still shows places for an earlier one.
+  /// there, the list still shows places for an earlier one. After a failure
+  /// there is no list, and the search starts over.
   void _submit(List<Place> places) {
-    final isSearching =
-        ref.read(placeQueryProvider).isNotEmpty &&
-        ref.read(placeSuggestionsProvider).isLoading;
-    if (isSearching) {
+    final isSearch = ref.read(placeQueryProvider).isNotEmpty;
+    final suggestions = ref.read(placeSuggestionsProvider);
+    if (isSearch && (suggestions.isLoading || suggestions.hasError)) {
       _opensFirst = true;
+      if (!suggestions.isLoading) ref.invalidate(placeSuggestionsProvider);
     } else if (places.elementAtOrNull(_highlighted) case final place?) {
       _open(place);
     }
@@ -87,7 +88,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       placeSuggestionsProvider,
       (_, suggestions) => _onSuggestions(suggestions),
     );
-    final places = query.isEmpty ? saved.all : suggestions.value ?? const [];
+    final places = switch (suggestions) {
+      _ when query.isEmpty => saved.all,
+      // Next to an error, the value is the answer to an earlier text.
+      AsyncValue(hasError: false, :final value?) => value,
+      _ => const <Place>[],
+    };
 
     return SheetScaffold(
       title: l10n.actionSearch,

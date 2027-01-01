@@ -13,6 +13,7 @@ import 'package:tempo_weather_app/features/weather/presentation/details/metric_p
 import 'package:tempo_weather_app/features/weather/presentation/metric_summary.dart';
 import 'package:tempo_weather_app/features/weather/presentation/tiles/metric_tiles.dart';
 
+import '../support/fakes.dart';
 import '../support/fixtures.dart';
 import '../support/test_app.dart';
 import '../support/test_scope.dart';
@@ -284,7 +285,11 @@ void main() {
   });
 
   testWidgets('the welcome page leads to the search', (tester) async {
-    final app = await TestApp.pump(tester, places: _none, found: const [tokyo]);
+    final app = await TestApp.pump(
+      tester,
+      places: _none,
+      search: FakePlaceSearch(places: const [tokyo]),
+    );
     expect(find.byType(WelcomePage), findsOneWidget);
     await tester.tap(find.text('Search for a city'));
     await app.settle();

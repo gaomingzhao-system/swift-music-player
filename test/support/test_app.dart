@@ -10,6 +10,7 @@ import 'package:tempo_weather_app/features/air_quality/domain/air_quality_reposi
 import 'package:tempo_weather_app/features/locations/domain/device_locator.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/domain/place_namer.dart';
+import 'package:tempo_weather_app/features/locations/domain/place_search.dart';
 import 'package:tempo_weather_app/features/locations/domain/saved_places.dart';
 import 'package:tempo_weather_app/features/settings/domain/app_settings.dart';
 import 'package:tempo_weather_app/features/settings/presentation/locale_provider.dart';
@@ -36,7 +37,7 @@ final class TestApp._(
     AirQualityRepository? airQuality,
     DeviceFix deviceFix = const DeviceNotFound(.denied),
     PlaceName? deviceName,
-    List<Place> found = const [],
+    PlaceSearch? search,
     Clock? clock,
     String? location,
     double textScale = 1,
@@ -68,7 +69,7 @@ final class TestApp._(
       airQuality: airQuality,
       locator: FakeDeviceLocator(deviceFix),
       deviceName: deviceName,
-      search: FakePlaceSearch(places: found),
+      search: search,
       clock: clock,
     );
     await tester.pumpWidget(
