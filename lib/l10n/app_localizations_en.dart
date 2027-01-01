@@ -646,6 +646,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchHint => 'Search for a city';
 
   @override
+  String get searchHintShort => 'City';
+
+  @override
   String searchNoResults(String query) {
     return 'Nothing found for “$query”';
   }

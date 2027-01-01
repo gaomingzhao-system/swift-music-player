@@ -4,8 +4,10 @@ import 'package:tempo_weather_app/app/theme/sky_palette.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/formatting/weather_format.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/beside_or_below.dart';
 import 'package:tempo_weather_app/core/ui/glyph/condition_icon.dart';
 import 'package:tempo_weather_app/core/ui/gradient_fill.dart';
+import 'package:tempo_weather_app/core/ui/whole_words.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/presentation/device_location_notifier.dart';
 import 'package:tempo_weather_app/features/locations/presentation/location_problem_text.dart';
@@ -86,16 +88,25 @@ class const PlaceTile({
                 spacing: 8,
                 children: [
                   Expanded(
-                    child: _Texts(
-                      place: place,
-                      moment: moment,
-                      problem: problem,
-                      format: format,
-                      isLarge: hasSky,
+                    child: BesideOrBelow(
+                      spacing: 8,
+                      staysAtEnd: true,
+                      start: _Texts(
+                        place: place,
+                        moment: moment,
+                        problem: problem,
+                        format: format,
+                        isLarge: hasSky,
+                      ),
+                      end: moment == null || trailing != null
+                          ? null
+                          : _Weather(
+                              moment: moment,
+                              format: format,
+                              isLarge: hasSky,
+                            ),
                     ),
                   ),
-                  if (moment != null && trailing == null)
-                    _Weather(moment: moment, format: format, isLarge: hasSky),
                   ?trailing,
                 ],
               ),
@@ -146,41 +157,30 @@ class const _Texts({
             if (place.isDeviceLocation)
               Icon(AppIcons.device, size: 14, color: colors.ink),
             Flexible(
-              child: Text(
-                place.displayName(format.l10n),
-                maxLines: 1,
-                overflow: .ellipsis,
-                style: (isLarge ? text.titleMedium : text.bodyLarge)?.copyWith(
-                  color: colors.ink,
-                  fontWeight: .w600,
+              child: WholeWords(
+                child: Text(
+                  place.displayName(format.l10n),
+                  style: (isLarge ? text.titleMedium : text.bodyLarge)
+                      ?.copyWith(color: colors.ink, fontWeight: .w600),
                 ),
               ),
             ),
           ],
         ),
         if (problem case final problem?)
-          Text(
-            problem,
-            maxLines: 2,
-            overflow: .ellipsis,
-            style: secondary?.copyWith(color: colors.caution),
-          )
+          Text(problem, style: secondary?.copyWith(color: colors.caution))
         else
           Text(
             [
               if (moment case final moment?) format.time(moment.time),
               if (where.isNotEmpty) where,
             ].join(' · '),
-            maxLines: 1,
-            overflow: .ellipsis,
             style: secondary,
           ),
         if (isLarge && conditions != null) ...[
           const SizedBox(height: 10),
           Text(
             format.condition(conditions.condition, isDay: conditions.isDay),
-            maxLines: 1,
-            overflow: .ellipsis,
             style: secondary?.copyWith(color: colors.ink),
           ),
         ],

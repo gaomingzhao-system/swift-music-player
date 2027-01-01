@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/router/close_on_escape.dart';
 import 'package:tempo_weather_app/app/router/router_provider.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/whole_words.dart';
 import 'package:tempo_weather_app/l10n/app_localizations.dart';
 
 /// The frame of a sheet or panel: a title, a close button and the content.
@@ -33,16 +34,17 @@ class const SheetScaffold({
                       child: Semantics(
                         headingLevel: 1,
                         namesRoute: true,
-                        child: Text(
-                          title,
-                          maxLines: 1,
-                          overflow: .ellipsis,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: .w700,
+                        child: WholeWords(
+                          child: Text(
+                            title,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontWeight: .w700,
+                            ),
                           ),
                         ),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     ...actions,
                     IconButton(
                       onPressed: context.close,

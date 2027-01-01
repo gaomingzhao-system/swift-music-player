@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
+import 'package:tempo_weather_app/core/ui/whole_words.dart';
 
 /// A translucent surface on the sky.
 class const TempoCard({
@@ -48,12 +49,12 @@ class const CardHeader({
         Expanded(
           child: Semantics(
             headingLevel: 2,
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: .ellipsis,
-              style: Theme.of(context).textTheme.labelLarge
-                  ?.copyWith(color: colors.inkSecondary, fontWeight: .w600),
+            child: WholeWords(
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: colors.inkSecondary, fontWeight: .w600),
+              ),
             ),
           ),
         ),

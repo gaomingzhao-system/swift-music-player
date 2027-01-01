@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tempo_weather_app/app/theme/tempo_colors.dart';
 import 'package:tempo_weather_app/core/formatting/weather_format.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
+import 'package:tempo_weather_app/core/ui/beside_or_below.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
@@ -95,26 +96,30 @@ class const _Row({
               ),
             ),
             Expanded(
-              child: Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(title, style: text.bodyMedium),
-                  if (formula.isNotEmpty) Text(formula, style: secondary),
-                ],
-              ),
-            ),
-            Column(
-              crossAxisAlignment: .end,
-              children: [
-                Text(
-                  value,
-                  style: text.bodyMedium?.copyWith(
-                    fontWeight: .w700,
-                    fontFeatures: const [.tabularFigures()],
-                  ),
+              child: BesideOrBelow(
+                spacing: 10,
+                staysAtEnd: true,
+                start: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(title, style: text.bodyMedium),
+                    if (formula.isNotEmpty) Text(formula, style: secondary),
+                  ],
                 ),
-                if (level case final level?) Text(level, style: secondary),
-              ],
+                end: Column(
+                  crossAxisAlignment: .end,
+                  children: [
+                    Text(
+                      value,
+                      style: text.bodyMedium?.copyWith(
+                        fontWeight: .w700,
+                        fontFeatures: const [.tabularFigures()],
+                      ),
+                    ),
+                    if (level case final level?) Text(level, style: secondary),
+                  ],
+                ),
+              ),
             ),
           ],
         ),

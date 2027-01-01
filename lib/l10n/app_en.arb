@@ -213,6 +213,7 @@
   "tableTime": "Time",
 
   "searchHint": "Search for a city",
+  "searchHintShort": "City",
   "searchNoResults": "Nothing found for “{query}”",
   "@searchNoResults": {"placeholders": {"query": {"type": "String"}}},
   "searchNoResultsHint": "Check the spelling or try a bigger city nearby.",

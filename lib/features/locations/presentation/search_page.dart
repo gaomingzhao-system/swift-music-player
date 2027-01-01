@@ -7,6 +7,7 @@ import 'package:tempo_weather_app/core/platform/platform_capabilities.dart';
 import 'package:tempo_weather_app/core/ui/app_icons.dart';
 import 'package:tempo_weather_app/core/ui/failure_text.dart';
 import 'package:tempo_weather_app/core/ui/message_view.dart';
+import 'package:tempo_weather_app/core/ui/whole_words.dart';
 import 'package:tempo_weather_app/features/locations/domain/place.dart';
 import 'package:tempo_weather_app/features/locations/presentation/place_name.dart';
 import 'package:tempo_weather_app/features/locations/presentation/place_suggestions.dart';
@@ -74,7 +75,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
               padding: const .fromLTRB(16, 4, 16, 8),
               child: _SearchField(
                 controller: _text,
-                hint: l10n.searchHint,
+                hints: [l10n.searchHint, l10n.searchHintShort],
                 onChanged: _onChanged,
                 onSubmitted: () {
                   final place = places.elementAtOrNull(_highlighted);
@@ -148,12 +149,31 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
 class const _SearchField({
   required final TextEditingController controller,
-  required final String hint,
+
+  /// From the best to the shortest. The first one that fits is shown.
+  required final List<String> hints,
   required final ValueChanged<String> onChanged,
   required final VoidCallback onSubmitted,
 }) extends StatelessWidget {
+  /// Icons and padding at both ends of the field.
+  static const _margins = 72.0;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final style = Theme.of(context).textTheme.bodyLarge;
+      final room = constraints.maxWidth - _margins;
+      return _field(
+        context,
+        hint: hints.firstWhere(
+          (hint) => widthOfText(context, hint, style) <= room,
+          orElse: () => hints.last,
+        ),
+      );
+    },
+  );
+
+  Widget _field(BuildContext context, {required String hint}) {
     final scheme = Theme.of(context).colorScheme;
     if (isApple) {
       return CupertinoSearchTextField(

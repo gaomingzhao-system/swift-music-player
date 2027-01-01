@@ -269,29 +269,31 @@ class const _PanelView({
             crossAxisAlignment: .center,
             children: [
               for (final series in panel.series)
-                Row(
-                  mainAxisSize: .min,
+                Wrap(
                   spacing: 6,
+                  crossAxisAlignment: .center,
                   children: [
-                    if (hasKey)
-                      Container(
-                        width: 10,
-                        height: 10,
-                        decoration: ShapeDecoration(
-                          shape: const CircleBorder(),
-                          color: series.color,
-                        ),
-                      ),
                     if (hasKey || hasTitle)
-                      Flexible(child: Text(series.label, style: label)),
-                    Flexible(
-                      child: Text(switch (series.values.elementAtOrNull(
-                        picked,
-                      )) {
-                        final now? => panel.format(now),
-                        null => '–',
-                      }, style: value),
-                    ),
+                      Row(
+                        mainAxisSize: .min,
+                        spacing: 6,
+                        children: [
+                          if (hasKey)
+                            Container(
+                              width: 10,
+                              height: 10,
+                              decoration: ShapeDecoration(
+                                shape: const CircleBorder(),
+                                color: series.color,
+                              ),
+                            ),
+                          Flexible(child: Text(series.label, style: label)),
+                        ],
+                      ),
+                    Text(switch (series.values.elementAtOrNull(picked)) {
+                      final now? => panel.format(now),
+                      null => '–',
+                    }, style: value),
                   ],
                 ),
             ],

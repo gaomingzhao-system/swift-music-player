@@ -15,6 +15,7 @@ import 'package:tempo_weather_app/core/ui/failure_view.dart';
 import 'package:tempo_weather_app/core/ui/message_view.dart';
 import 'package:tempo_weather_app/core/ui/sky/sky_backdrop.dart';
 import 'package:tempo_weather_app/core/ui/tempo_card.dart';
+import 'package:tempo_weather_app/core/ui/whole_words.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_level.dart';
 import 'package:tempo_weather_app/features/air_quality/domain/air_quality_report.dart';
 import 'package:tempo_weather_app/features/air_quality/presentation/air_quality_notifier.dart';
@@ -101,20 +102,20 @@ class const _Bar({required final Place place, required final Metric metric})
         Semantics(
           headingLevel: 1,
           namesRoute: true,
-          child: Text(
-            metric.title(l10n),
-            maxLines: 1,
-            overflow: .ellipsis,
-            style: text.titleMedium?.copyWith(
-              color: colors.ink,
-              fontWeight: .w700,
+          child: WholeWords(
+            child: Text(
+              metric.title(l10n),
+              textAlign: isCentred ? .center : null,
+              style: text.titleMedium?.copyWith(
+                color: colors.ink,
+                fontWeight: .w700,
+              ),
             ),
           ),
         ),
         Text(
           place.displayName(l10n),
-          maxLines: 1,
-          overflow: .ellipsis,
+          textAlign: isCentred ? .center : null,
           style: text.bodySmall?.copyWith(color: colors.inkSecondary),
         ),
       ],

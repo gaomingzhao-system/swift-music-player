@@ -139,6 +139,7 @@
   "tableTime": "時刻",
 
   "searchHint": "都市を検索",
+  "searchHintShort": "都市名",
   "searchNoResults": "「{query}」は見つかりませんでした",
   "searchNoResultsHint": "表記を確認するか、近くの大きな都市でお試しください。",
   "searchFailed": "検索できませんでした",

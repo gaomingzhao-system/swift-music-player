@@ -638,6 +638,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchHint => '都市を検索';
 
   @override
+  String get searchHintShort => '都市名';
+
+  @override
   String searchNoResults(String query) {
     return '「$query」は見つかりませんでした';
   }

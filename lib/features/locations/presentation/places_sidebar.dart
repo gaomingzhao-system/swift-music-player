@@ -100,8 +100,6 @@ class const _SearchButton() extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l10n.searchHint,
-                    maxLines: 1,
-                    overflow: .ellipsis,
                     style: text.bodyMedium?.copyWith(
                       color: colors.inkSecondary,
                     ),

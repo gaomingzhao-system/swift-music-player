@@ -826,6 +826,12 @@ abstract class AppLocalizations {
   /// **'Search for a city'**
   String get searchHint;
 
+  /// No description provided for @searchHintShort.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get searchHintShort;
+
   /// No description provided for @searchNoResults.
   ///
   /// In en, this message translates to:
